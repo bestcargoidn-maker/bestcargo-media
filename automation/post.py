@@ -49,6 +49,26 @@ def post_threads(image_url, text):
     return call("POST", f"{TH}/{uid}/threads_publish", {"creation_id": c["id"], "access_token": tok})
 
 
+def post_threads_utas(image_url, parts):
+    """Threads chain (utas): first part with image, each next part as a reply to the previous one."""
+    tok = os.environ["THREADS_ACCESS_TOKEN"]
+    uid = call("GET", f"{TH}/me", {"fields": "id", "access_token": tok})["id"]
+    ids, prev = [], None
+    for i, text in enumerate(parts):
+        params = {"text": text, "access_token": tok}
+        if i == 0 and image_url:
+            params.update(media_type="IMAGE", image_url=image_url)
+        else:
+            params["media_type"] = "TEXT"
+        if prev:
+            params["reply_to_id"] = prev
+        c = call("POST", f"{TH}/{uid}/threads", params)
+        time.sleep(30)
+        prev = call("POST", f"{TH}/{uid}/threads_publish", {"creation_id": c["id"], "access_token": tok})["id"]
+        ids.append(prev)
+    return ids
+
+
 def post_instagram_reel(video_url, caption):
     tok = os.environ["IG_ACCESS_TOKEN"]
     uid = call("GET", f"{IG}/me", {"fields": "user_id", "access_token": tok})["user_id"]
@@ -81,4 +101,7 @@ if __name__ == "__main__":
         print("DRY RUN\nimage:", url, "\nIG:\n", ig_cap, "\nThreads:\n", th_cap)
         sys.exit(0)
     print("instagram:", post_instagram(url, ig_cap))
-    print("threads:", post_threads(url, th_cap))
+    if "\n---\n" in th_cap:  # utas: parts separated by a line with ---
+        print("threads utas:", post_threads_utas(url, [x.strip() for x in th_cap.split("\n---\n") if x.strip()]))
+    else:
+        print("threads:", post_threads(url, th_cap))
