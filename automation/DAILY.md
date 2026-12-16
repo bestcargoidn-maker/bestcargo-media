@@ -4,12 +4,14 @@ Repo ini publik. Jangan pernah commit token, harga, atau data pelanggan.
 
 ## HARI BESAR (cek paling awal)
 - Kalau tanggal hari ini (WIB) ada di `data/hari_besar.csv`: posting HANYA ucapan hari besar itu. TIDAK ada promosi/jualan kargo, tidak ada ajakan cek ongkir. Hanya logo + nomor WA (sudah ada di template).
-- Render: `python3 -I automation/render_html.py greeting spec.json out.png` dengan spec `{"pre":"SELAMAT","title":"Hari Ibu","sub":"1-2 kalimat hangat","emoji":"<1 emoji sesuai hari>","bg1":"<warna gelap>","bg2":"<warna terang>","accent":"#FFDE59"}`. Pilih warna yang cocok dengan suasana hari itu (mis. hijau-merah Natal, hijau Idulfitri, merah-putih 17 Agustus).
+- Desain: buat file HTML baru di `automation/templates/<tanggal>.html` meniru gaya `templates/hari-ibu.html` dan `templates/natal.html`: ilustrasi flat ORISINAL (SVG buatan sendiri) sesuai hari besar, judul tulisan tangan (font Script + Brush), tanggal, 1 kutipan santai, logo, dan `{{FOOTER_NAVY}}` atau `{{FOOTER_YELLOW}}`. Tetap pakai palet brand (jangan ganti ke warna lain). Render: `python3 -I automation/render_page.py automation/templates/<tanggal>.html posts/<tanggal>.png`. Lihat hasilnya dan rapikan kalau ada yang menumpuk.
 - Caption: ucapan hangat, hormat, tidak menyinggung; tutup dengan "Salam hangat dari keluarga besar Best Cargo" + WA. Hashtag hanya seputar hari besar + #bestcargo.
 
 ## Aturan konten
 - Bahasa Indonesia, gaya santai. 1 topik per hari. Baca `brand.json`.
-- JANGAN tampilkan harga pasti (Rp/kg, Rp/CBM). Pakai "harga termurah", "harga bersaing", ajak cek harga via WA 0851-8818-8122 (wa.me/6285188188122).
+- JANGAN tampilkan harga pasti (Rp/kg, Rp/CBM). Pakai "harga termurah", "harga bersaing", ajak cek harga via WA.
+- WAJIB 2 nomor di setiap gambar dan caption: 📦 Kirim barang / Logistik 0813-8138-9388 (wa.me/6281381389388) dan 💱 Tukar uang / Money changer 0851-8818-8122 (wa.me/6285188188122).
+- Palet tetap: navy #003479, kuning #FFDE59, krem #F6F3EA. Selang-seling latar navy / krem / kuning supaya grid 3 kolom menyatu.
 - Topik kargo setiap hari sampai info penukaran uang ditambahkan ke `brand.json` (setelah itu selang-seling kargo / penukaran uang).
 - Data rute & estimasi: `data/rute.csv`; kategori barang jalur laut China: `data/kategori_laut_china.txt`.
 - Lihat `log.csv`; jangan ulangi topik/rute yang sama dalam 14 hari terakhir.

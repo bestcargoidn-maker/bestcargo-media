@@ -1,5 +1,24 @@
-{"brand": "Best Cargo", "ig": "@bestcargo.id", "threads": "@bestcargo.id", "whatsapp": "+62 851-8818-8122",
- "wa_link": "https://wa.me/6285188188122", "tone": "santai", "post_time": "12:00 WIB",
- "rules": ["Jangan tampilkan harga pasti; cukup klaim 'harga termurah/bersaing' dan ajak cek harga via WA",
-           "Selang-seling topik kargo dan penukaran uang, 1 topik per hari"],
- "ads_daily_budget_idr": 100000, "reels_source": "folder reels_mentah"}
+{
+ "brand": "Best Cargo",
+ "ig": "@bestcargo.id",
+ "threads": "@bestcargo.id",
+ "tone": "santai",
+ "post_time": "12:00 WIB",
+ "rules": [
+  "Jangan tampilkan harga pasti; cukup klaim 'harga termurah/bersaing' dan ajak cek harga via WA",
+  "Selang-seling topik kargo dan penukaran uang, 1 topik per hari",
+  "Setiap posting (gambar + caption) wajib mencantumkan DUA nomor: Logistik 0813-8138-9388 dan Money changer 0851-8818-8122"
+ ],
+ "ads_daily_budget_idr": 100000,
+ "reels_source": "folder reels_mentah",
+ "whatsapp_logistik": {
+  "nomor": "0813-8138-9388",
+  "link": "https://wa.me/6281381389388",
+  "label": "Kirim barang / Logistik"
+ },
+ "whatsapp_money_changer": {
+  "nomor": "0851-8818-8122",
+  "link": "https://wa.me/6285188188122",
+  "label": "Tukar uang / Money changer"
+ }
+}

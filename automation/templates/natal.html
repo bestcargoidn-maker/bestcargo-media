@@ -1,0 +1,70 @@
+<style>
+.c{background:radial-gradient(circle at 70% 25%,#1557c9 0,#003479 50%,#021d4a 100%)}
+.logo{position:absolute;left:60px;top:50px;width:140px;height:140px;border-radius:50%;background:#fff url({{LOGO}}) center/88% no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.txt{position:absolute;left:60px;width:560px;top:300px}
+.s1{font-family:Script;color:#FFDE59;font-size:100px;line-height:1;transform:rotate(-4deg);transform-origin:left}
+.s2{font-family:Brush;color:#fff;font-size:150px;line-height:.95;margin-top:10px}
+.date{font-weight:800;color:#FFDE59;font-size:38px;margin-top:16px;letter-spacing:1px}
+.q{margin-top:40px;color:#dbe6ff;font-size:32px;font-weight:600;line-height:1.45;font-style:italic}
+.foot{position:absolute;left:0;right:0;bottom:0;height:110px;background:#FFDE59;display:flex;align-items:center;justify-content:center;gap:40px;color:#003479;font-weight:800;font-size:32px}
+.ground{position:absolute;left:-60px;right:-60px;bottom:130px;height:180px;background:#F6F3EA;border-radius:50% 50% 0 0/100% 100% 0 0}
+</style>
+<div class="c">
+  <!-- snow + stars -->
+  <svg style="position:absolute;inset:0" width="1080" height="1350">
+    <g fill="#fff" opacity=".85">
+      <circle cx="260" cy="230" r="6"/><circle cx="420" cy="120" r="4"/><circle cx="720" cy="90" r="5"/><circle cx="980" cy="200" r="7"/>
+      <circle cx="610" cy="260" r="4"/><circle cx="880" cy="330" r="5"/>
+      <circle cx="350" cy="1000" r="6"/><circle cx="90" cy="1040" r="4"/><circle cx="1010" cy="620" r="5"/>
+    </g>
+    <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55">
+      <g transform="translate(560 160)"><path d="M0-22V22M-19-11 19 11M-19 11 19-11"/></g>
+      
+      <g transform="translate(1000 760) scale(.7)"><path d="M0-22V22M-19-11 19 11M-19 11 19-11"/></g>
+    </g>
+  </svg>
+
+  <div class="ground"></div>
+
+  <!-- original illustration: tree + gift boxes -->
+  <svg style="position:absolute;right:20px;bottom:190px" width="480" height="900" viewBox="0 0 480 900">
+    <!-- star -->
+    <path d="M240 40l22 46 50 6-37 34 10 50-45-25-45 25 10-50-37-34 50-6z" fill="#FFDE59"/>
+    <circle cx="240" cy="110" r="70" fill="#FFDE59" opacity=".15"/>
+    <!-- tree tiers -->
+    <path d="M240 150 L340 300 L140 300Z" fill="#2f7be0"/>
+    <path d="M240 230 L380 430 L100 430Z" fill="#1f66c9"/>
+    <path d="M240 330 L420 580 L60 580Z" fill="#1557c9"/>
+    <path d="M240 450 L460 740 L20 740Z" fill="#0f4aa8"/>
+    <rect x="210" y="740" width="60" height="70" rx="8" fill="#7a4b2a"/>
+    <!-- garland -->
+    <path d="M160 300 Q 240 340 330 290" stroke="#FFDE59" stroke-width="7" fill="none"/>
+    <path d="M120 430 Q 240 480 370 420" stroke="#FFDE59" stroke-width="7" fill="none"/>
+    <path d="M80 580 Q 240 640 410 570" stroke="#FFDE59" stroke-width="7" fill="none"/>
+    <path d="M45 735 Q 240 800 445 730" stroke="#FFDE59" stroke-width="7" fill="none"/>
+    <!-- ornaments -->
+    <g fill="#FFDE59"><circle cx="200" cy="270" r="13"/><circle cx="300" cy="390" r="15"/><circle cx="160" cy="520" r="16"/>
+      <circle cx="330" cy="540" r="14"/><circle cx="110" cy="690" r="17"/><circle cx="380" cy="680" r="17"/></g>
+    <g fill="#fff"><circle cx="260" cy="360" r="11"/><circle cx="230" cy="480" r="13"/><circle cx="280" cy="650" r="14"/><circle cx="190" cy="610" r="10"/></g>
+  </svg>
+
+  <!-- gift / cargo boxes -->
+  <svg style="position:absolute;left:520px;bottom:160px" width="300" height="230" viewBox="0 0 300 230">
+    <rect x="10" y="80" width="150" height="140" rx="10" fill="#FFDE59"/>
+    <rect x="72" y="80" width="26" height="140" fill="#003479"/><rect x="10" y="135" width="150" height="24" fill="#003479"/>
+    <path d="M85 80 C 50 40, 30 70, 85 80 C 140 70, 120 40, 85 80Z" fill="#003479"/>
+    <rect x="170" y="130" width="115" height="90" rx="8" fill="#fff"/>
+    <rect x="218" y="130" width="20" height="90" fill="#FFB800"/>
+    <path d="M228 130 C 200 100, 185 122, 228 130 C 270 122, 256 100, 228 130Z" fill="#FFB800"/>
+  </svg>
+
+  <div class="logo"></div>
+  <div class="txt">
+    <div class="s1">Selamat</div>
+    <div class="s2">Hari Natal</div>
+    <div class="date">25 Desember 2026</div>
+    <div class="q">"Semoga damai dan sukacita Natal sampai ke rumahmu, lebih cepat dari paket mana pun 🎁"</div>
+  </div>
+
+  {{FOOTER_YELLOW}}
+</div>
