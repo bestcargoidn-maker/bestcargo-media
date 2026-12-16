@@ -20,5 +20,6 @@
   "nomor": "0851-8818-8122",
   "link": "https://wa.me/6285188188122",
   "label": "Tukar uang / Money changer"
- }
+ },
+ "design_style": "campur: urutan bold -> clean -> ticket bergantian (berdasarkan posting terakhir di log.csv)"
 }
