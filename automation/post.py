@@ -1,6 +1,7 @@
 """Publish one image post to Instagram and Threads via Meta's official APIs.
 
 Usage: python3 post.py <public_image_url> <caption_ig.txt> <caption_threads.txt> [--dry-run]
+       python3 post.py --reel <public_mp4_url> <caption_ig.txt> <caption_threads.txt> [--dry-run]
 Env: IG_ACCESS_TOKEN, THREADS_ACCESS_TOKEN (set in the project's cloud environment).
 """
 import json, os, sys, time, urllib.parse, urllib.request
@@ -48,7 +49,33 @@ def post_threads(image_url, text):
     return call("POST", f"{TH}/{uid}/threads_publish", {"creation_id": c["id"], "access_token": tok})
 
 
+def post_instagram_reel(video_url, caption):
+    tok = os.environ["IG_ACCESS_TOKEN"]
+    uid = call("GET", f"{IG}/me", {"fields": "user_id", "access_token": tok})["user_id"]
+    c = call("POST", f"{IG}/{uid}/media", {"media_type": "REELS", "video_url": video_url, "caption": caption,
+                                           "share_to_feed": "true", "access_token": tok})
+    wait_ready(IG, c["id"], tok)
+    return call("POST", f"{IG}/{uid}/media_publish", {"creation_id": c["id"], "access_token": tok})
+
+
+def post_threads_video(video_url, text):
+    tok = os.environ["THREADS_ACCESS_TOKEN"]
+    uid = call("GET", f"{TH}/me", {"fields": "id", "access_token": tok})["id"]
+    c = call("POST", f"{TH}/{uid}/threads",
+             {"media_type": "VIDEO", "video_url": video_url, "text": text, "access_token": tok})
+    wait_ready(TH, c["id"], tok, field="status")
+    return call("POST", f"{TH}/{uid}/threads_publish", {"creation_id": c["id"], "access_token": tok})
+
+
 if __name__ == "__main__":
+    if "--reel" in sys.argv:
+        a = [x for x in sys.argv[1:] if not x.startswith("--")]
+        url, ig_cap, th_cap = a[0], open(a[1]).read(), open(a[2]).read()
+        if "--dry-run" in sys.argv:
+            print("DRY RUN reel", url); sys.exit(0)
+        print("instagram reel:", post_instagram_reel(url, ig_cap))
+        print("threads video:", post_threads_video(url, th_cap))
+        sys.exit(0)
     url, ig_cap, th_cap = sys.argv[1], open(sys.argv[2]).read(), open(sys.argv[3]).read()
     if "--dry-run" in sys.argv:
         print("DRY RUN\nimage:", url, "\nIG:\n", ig_cap, "\nThreads:\n", th_cap)
