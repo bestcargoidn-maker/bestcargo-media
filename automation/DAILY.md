@@ -2,6 +2,11 @@
 
 Repo ini publik. Jangan pernah commit token, harga, atau data pelanggan.
 
+## HARI BESAR (cek paling awal)
+- Kalau tanggal hari ini (WIB) ada di `data/hari_besar.csv`: posting HANYA ucapan hari besar itu. TIDAK ada promosi/jualan kargo, tidak ada ajakan cek ongkir. Hanya logo + nomor WA (sudah ada di template).
+- Render: `python3 -I automation/render_html.py greeting spec.json out.png` dengan spec `{"pre":"SELAMAT","title":"Hari Ibu","sub":"1-2 kalimat hangat","emoji":"<1 emoji sesuai hari>","bg1":"<warna gelap>","bg2":"<warna terang>","accent":"#FFDE59"}`. Pilih warna yang cocok dengan suasana hari itu (mis. hijau-merah Natal, hijau Idulfitri, merah-putih 17 Agustus).
+- Caption: ucapan hangat, hormat, tidak menyinggung; tutup dengan "Salam hangat dari keluarga besar Best Cargo" + WA. Hashtag hanya seputar hari besar + #bestcargo.
+
 ## Aturan konten
 - Bahasa Indonesia, gaya santai. 1 topik per hari. Baca `brand.json`.
 - JANGAN tampilkan harga pasti (Rp/kg, Rp/CBM). Pakai "harga termurah", "harga bersaing", ajak cek harga via WA 0851-8818-8122 (wa.me/6285188188122).
@@ -19,7 +24,7 @@ Repo ini publik. Jangan pernah commit token, harga, atau data pelanggan.
 ## Langkah (jalankan dari root repo)
 1. Tanggal = hari ini WIB (`TZ=Asia/Jakarta date +%F`). Kalau tanggal itu sudah ada di `log.csv`, berhenti.
 2. Tulis spec JSON di /tmp: `{"tag","title","highlight","points"(maks 3, pendek),"cta"}`. Title maks ~8 kata, highlight maks ~3 kata.
-3. `python3 -I automation/render.py /tmp/spec.json posts/<tanggal>.png`, lalu lihat gambarnya; perbaiki kalau teks terpotong/menumpuk.
+3. Render dengan gaya yang dipilih (lihat brand.json `design_style`): `python3 -I automation/render_html.py <bold|clean|ticket> /tmp/spec.json posts/<tanggal>.png` (spec boleh berisi `from`, `to`, `icon`: plane|ship). Kalau Chrome tidak ada, pakai `automation/render.py`., lalu lihat gambarnya; perbaiki kalau teks terpotong/menumpuk.
 4. Tulis caption IG (/tmp/ig.txt, dengan 6-10 hashtag) dan Threads (/tmp/th.txt, maks 450 karakter, tanpa hashtag berlebihan).
 5. `git add posts/<tanggal>.png && git commit -m "post <tanggal>" && git push origin main`.
 6. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/posts/<tanggal>.png`. Cek `curl -sI` sampai 200.
