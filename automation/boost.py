@@ -79,7 +79,12 @@ def main():
         return
 
     tok, acct, page = os.environ["META_ADS_TOKEN"], "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", ""), os.environ["FB_PAGE_ID"]
-    ig_user = call("GET", f"{FB}/{page}", {"fields": "instagram_business_account", "access_token": tok})["instagram_business_account"]["id"]
+    ig_user = os.environ.get("IG_USER_ID")
+    if not ig_user:  # works with ads_management alone (no pages_read_engagement needed)
+        accts = call("GET", f"{FB}/{acct}/connected_instagram_accounts", {"fields": "id,username", "access_token": tok})["data"]
+        ig_user = next((a["id"] for a in accts if a.get("username") == "bestcargo.id"), accts[0]["id"] if accts else None)
+    if not ig_user:
+        raise RuntimeError("Akun IG @bestcargo.id belum terhubung ke akun iklan (Business Settings > Akun Instagram > Tetapkan akun iklan).")
 
     # campaign with hard cap (reuse if exists)
     camps = call("GET", f"{FB}/{acct}/campaigns", {"fields": "id,name,daily_budget,effective_status", "access_token": tok, "limit": 100})["data"]
