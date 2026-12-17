@@ -4,7 +4,7 @@ Usage: python3 boost.py [--dry-run]
 Env: IG_ACCESS_TOKEN (insights), META_ADS_TOKEN (ads_management), META_AD_ACCOUNT_ID (digits only), FB_PAGE_ID
 Rules:
 - One campaign "Best Cargo Auto Boost" with campaign budget (CBO) = DAILY_BUDGET_IDR. Never higher.
-- Every BOOST_EVERY_DAYS days pick the best cargo post from the last 7 days (not a holiday greeting,
+- Every BOOST_EVERY_DAYS days pick the best cargo REELS (only Reels, never feed posts) from the last 14 days (not a holiday greeting,
   not already boosted), pause the previous ad set, start a new ad set + ad for the winner.
 - State in boost_log.csv.
 """
@@ -16,7 +16,7 @@ IG = "https://graph.instagram.com/v23.0"
 FB = "https://graph.facebook.com/v23.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(HERE, "boost_log.csv")
-POSTLOG = os.path.join(HERE, "log.csv")
+POSTLOG = os.path.join(HERE, "reels_log.csv")  # owner: ONLY Reels videos are boosted
 DRY = "--dry-run" in sys.argv
 
 
@@ -63,13 +63,13 @@ def main():
             return
     boosted = {b["ig_media_id"] for b in boosts}
     holidays = {r["tanggal"] for r in read_csv(os.path.join(HERE, "data/hari_besar.csv"))}
-    week_ago = today() - dt.timedelta(days=7)
+    week_ago = today() - dt.timedelta(days=14)
     cands = [r for r in read_csv(POSTLOG)
              if r["ig_id"] and r["ig_id"] not in boosted and r["tanggal"] not in holidays
              and dt.date.fromisoformat(r["tanggal"]) >= week_ago and "money" not in r["topik"].lower()
              and "tukar" not in r["topik"].lower()]
     if not cands:
-        print("Tidak ada posting kargo baru yang layak di-boost.")
+        print("Tidak ada Reels kargo baru yang layak di-boost; boost yang sedang jalan dibiarkan.")
         return
     igtok = os.environ["IG_ACCESS_TOKEN"]
     scored = sorted(((score(r["ig_id"], igtok), r) for r in cands), key=lambda x: -x[0][0])
