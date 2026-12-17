@@ -1,0 +1,122 @@
+"""Auto-boost the best recent Best Cargo Instagram post with a hard daily budget cap.
+
+Usage: python3 boost.py [--dry-run]
+Env: IG_ACCESS_TOKEN (insights), META_ADS_TOKEN (ads_management), META_AD_ACCOUNT_ID (digits only), FB_PAGE_ID
+Rules:
+- One campaign "Best Cargo Auto Boost" with campaign budget (CBO) = DAILY_BUDGET_IDR. Never higher.
+- Every BOOST_EVERY_DAYS days pick the best cargo post from the last 7 days (not a holiday greeting,
+  not already boosted), pause the previous ad set, start a new ad set + ad for the winner.
+- State in boost_log.csv.
+"""
+import csv, datetime as dt, json, os, sys, urllib.parse, urllib.request
+
+DAILY_BUDGET_IDR = 100000          # approved by owner: max Rp100.000 per day, total
+BOOST_EVERY_DAYS = 3
+IG = "https://graph.instagram.com/v23.0"
+FB = "https://graph.facebook.com/v23.0"
+HERE = os.path.dirname(os.path.abspath(__file__))
+LOG = os.path.join(HERE, "boost_log.csv")
+POSTLOG = os.path.join(HERE, "log.csv")
+DRY = "--dry-run" in sys.argv
+
+
+def call(method, url, params):
+    data = urllib.parse.urlencode(params).encode()
+    req = urllib.request.Request(url + ("?" + data.decode() if method == "GET" else ""),
+                                 data=None if method == "GET" else data, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{method} {url.split('?')[0]} -> {e.code}: {e.read().decode()[:500]}")
+
+
+def ig_base(tok):
+    return FB if tok.startswith("EAA") else IG
+
+
+def today():
+    return (dt.datetime.utcnow() + dt.timedelta(hours=7)).date()
+
+
+def read_csv(p):
+    return list(csv.DictReader(open(p))) if os.path.exists(p) else []
+
+
+def score(media_id, tok):
+    base = ig_base(tok)
+    try:
+        d = call("GET", f"{base}/{media_id}/insights", {"metric": "reach,saved,shares,likes,comments", "access_token": tok})
+        m = {x["name"]: x["values"][0]["value"] if "values" in x else x.get("total_value", {}).get("value", 0) for x in d["data"]}
+    except RuntimeError:
+        m = call("GET", f"{base}/{media_id}", {"fields": "like_count,comments_count", "access_token": tok})
+        m = {"likes": m.get("like_count", 0), "comments": m.get("comments_count", 0)}
+    return m.get("reach", 0) * 0.02 + m.get("likes", 0) + 3 * m.get("comments", 0) + 4 * m.get("saved", 0) + 4 * m.get("shares", 0), m
+
+
+def main():
+    boosts = read_csv(LOG)
+    if boosts:
+        last = dt.date.fromisoformat(boosts[-1]["tanggal"])
+        if (today() - last).days < BOOST_EVERY_DAYS:
+            print(f"Boost terakhir {last}, belum {BOOST_EVERY_DAYS} hari. Tidak ada perubahan.")
+            return
+    boosted = {b["ig_media_id"] for b in boosts}
+    holidays = {r["tanggal"] for r in read_csv(os.path.join(HERE, "data/hari_besar.csv"))}
+    week_ago = today() - dt.timedelta(days=7)
+    cands = [r for r in read_csv(POSTLOG)
+             if r["ig_id"] and r["ig_id"] not in boosted and r["tanggal"] not in holidays
+             and dt.date.fromisoformat(r["tanggal"]) >= week_ago and "money" not in r["topik"].lower()
+             and "tukar" not in r["topik"].lower()]
+    if not cands:
+        print("Tidak ada posting kargo baru yang layak di-boost.")
+        return
+    igtok = os.environ["IG_ACCESS_TOKEN"]
+    scored = sorted(((score(r["ig_id"], igtok), r) for r in cands), key=lambda x: -x[0][0])
+    (best_score, metrics), best = scored[0]
+    print("Pemenang:", best["tanggal"], best["topik"], metrics)
+    if DRY:
+        return
+
+    tok, acct, page = os.environ["META_ADS_TOKEN"], "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", ""), os.environ["FB_PAGE_ID"]
+    ig_user = call("GET", f"{FB}/{page}", {"fields": "instagram_business_account", "access_token": tok})["instagram_business_account"]["id"]
+
+    # campaign with hard cap (reuse if exists)
+    camps = call("GET", f"{FB}/{acct}/campaigns", {"fields": "id,name,daily_budget,effective_status", "access_token": tok, "limit": 100})["data"]
+    camp = next((c for c in camps if c["name"] == "Best Cargo Auto Boost"), None)
+    if not camp:
+        camp = call("POST", f"{FB}/{acct}/campaigns", {
+            "name": "Best Cargo Auto Boost", "objective": "OUTCOME_ENGAGEMENT", "status": "ACTIVE",
+            "special_ad_categories": "[]", "daily_budget": DAILY_BUDGET_IDR,
+            "bid_strategy": "LOWEST_COST_WITHOUT_CAP", "access_token": tok})
+    elif int(camp.get("daily_budget") or 0) > DAILY_BUDGET_IDR:
+        call("POST", f"{FB}/{camp['id']}", {"daily_budget": DAILY_BUDGET_IDR, "access_token": tok})
+
+    # pause all running ad sets in this campaign so only the new winner spends
+    for a in call("GET", f"{FB}/{camp['id']}/adsets", {"fields": "id,effective_status", "access_token": tok, "limit": 100})["data"]:
+        if a["effective_status"] == "ACTIVE":
+            call("POST", f"{FB}/{a['id']}", {"status": "PAUSED", "access_token": tok})
+
+    adset = call("POST", f"{FB}/{acct}/adsets", {
+        "name": f"Boost {best['tanggal']} {best['topik']}"[:100], "campaign_id": camp["id"], "status": "ACTIVE",
+        "billing_event": "IMPRESSIONS", "optimization_goal": "POST_ENGAGEMENT",
+        "targeting": json.dumps({"geo_locations": {"countries": ["ID"]}, "age_min": 20, "age_max": 55,
+                                 "publisher_platforms": ["instagram"], "instagram_positions": ["stream", "explore", "reels"]}),
+        "access_token": tok})
+    creative = call("POST", f"{FB}/{acct}/adcreatives", {
+        "name": f"Creative {best['tanggal']}", "object_id": page, "instagram_user_id": ig_user,
+        "source_instagram_media_id": best["ig_id"], "access_token": tok})
+    ad = call("POST", f"{FB}/{acct}/ads", {"name": f"Ad {best['tanggal']}", "adset_id": adset["id"],
+                                          "creative": json.dumps({"creative_id": creative["id"]}), "status": "ACTIVE",
+                                          "access_token": tok})
+    new = not os.path.exists(LOG)
+    with open(LOG, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["tanggal", "ig_media_id", "post_tanggal", "topik", "adset_id", "ad_id"])
+        w.writerow([today().isoformat(), best["ig_id"], best["tanggal"], best["topik"], adset["id"], ad["id"]])
+    print(f"Boost aktif: {best['topik']} (ad {ad['id']}), budget kampanye maks Rp{DAILY_BUDGET_IDR:,}/hari")
+
+
+if __name__ == "__main__":
+    main()
