@@ -95,6 +95,9 @@ def main():
         return
 
     tok, acct, page = os.environ["META_ADS_TOKEN"], "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", ""), os.environ["FB_PAGE_ID"]
+    cur = call("GET", f"{FB}/{acct}", {"fields": "currency", "access_token": tok}).get("currency")
+    if cur != "IDR":
+        raise RuntimeError(f"Mata uang akun iklan {cur}, bukan IDR. Boost dibatalkan supaya batas Rp100rb/hari tidak salah.")
     ig_user = os.environ.get("IG_USER_ID")
     if not ig_user:  # works with ads_management alone (no pages_read_engagement needed)
         accts = call("GET", f"{FB}/{acct}/connected_instagram_accounts", {"fields": "id,username", "access_token": tok})["data"]
