@@ -6,7 +6,9 @@ Env: IG_ACCESS_TOKEN, THREADS_ACCESS_TOKEN (set in the project's cloud environme
 """
 import json, os, sys, time, urllib.parse, urllib.request
 
-IG = "https://graph.instagram.com/v23.0"
+IG_LOGIN = "https://graph.instagram.com/v23.0"  # token IGAA... (Instagram Login)
+IG_FB = "https://graph.facebook.com/v23.0"      # token EAA... (Facebook Login for Business / system user)
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841403530906197")  # @bestcargo.id
 TH = "https://graph.threads.net/v1.0"
 
 
@@ -31,10 +33,17 @@ def wait_ready(base, cid, token, field="status_code"):
     raise TimeoutError(cid)
 
 
+def ig_target():
+    """Pick the Instagram API host from the token type: EAA... -> graph.facebook.com, else graph.instagram.com."""
+    tok = os.environ["IG_ACCESS_TOKEN"].strip()
+    if tok.startswith("EA"):
+        return IG_FB, IG_USER_ID, tok
+    uid = call("GET", f"{IG_LOGIN}/me", {"fields": "user_id", "access_token": tok})["user_id"]
+    return IG_LOGIN, uid, tok
+
+
 def post_instagram(image_url, caption):
-    tok = os.environ["IG_ACCESS_TOKEN"]
-    me = call("GET", f"{IG}/me", {"fields": "user_id,username", "access_token": tok})
-    uid = me["user_id"]
+    IG, uid, tok = ig_target()
     c = call("POST", f"{IG}/{uid}/media", {"image_url": image_url, "caption": caption, "access_token": tok})
     wait_ready(IG, c["id"], tok)
     return call("POST", f"{IG}/{uid}/media_publish", {"creation_id": c["id"], "access_token": tok})
@@ -70,8 +79,7 @@ def post_threads_utas(image_url, parts):
 
 
 def post_instagram_reel(video_url, caption):
-    tok = os.environ["IG_ACCESS_TOKEN"]
-    uid = call("GET", f"{IG}/me", {"fields": "user_id", "access_token": tok})["user_id"]
+    IG, uid, tok = ig_target()
     c = call("POST", f"{IG}/{uid}/media", {"media_type": "REELS", "video_url": video_url, "caption": caption,
                                            "share_to_feed": "true", "access_token": tok})
     wait_ready(IG, c["id"], tok)

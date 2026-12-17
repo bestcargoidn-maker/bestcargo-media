@@ -34,4 +34,4 @@ Repo ini publik. Jangan pernah commit token, harga, atau data pelanggan.
 6. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/posts/<tanggal>.png`. Cek `curl -sI` sampai 200.
 7. `python3 -I automation/post.py <URL> /tmp/ig.txt /tmp/th.txt`.
 8. Tambah baris ke `automation/log.csv` (tanggal,topik,ig_id,threads_id), commit, push.
-9. Kalau error token (kode 190 / expired), laporkan bahwa token perlu dibuat ulang di Meta for Developers.
+9. Kalau error token (kode 190 / expired), laporkan bahwa token perlu dibuat ulang di Meta for Developers. post.py menerima token IG jenis EAA (graph.facebook.com, akun IG 17841403530906197) maupun IGAA (graph.instagram.com).
