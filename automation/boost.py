@@ -1,6 +1,6 @@
 """Auto-boost the best recent Best Cargo Instagram post with a hard daily budget cap.
 
-Usage: python3 boost.py [--dry-run]
+Usage: python3 boost.py [--dry-run | --check]
 Env: IG_ACCESS_TOKEN (insights), META_ADS_TOKEN (ads_management), META_AD_ACCOUNT_ID (digits only), FB_PAGE_ID
 Rules:
 - One campaign "Best Cargo Auto Boost" with campaign budget (CBO) = DAILY_BUDGET_IDR. Never higher.
@@ -52,6 +52,22 @@ def score(media_id, tok):
         m = call("GET", f"{base}/{media_id}", {"fields": "like_count,comments_count", "access_token": tok})
         m = {"likes": m.get("like_count", 0), "comments": m.get("comments_count", 0)}
     return m.get("reach", 0) * 0.02 + m.get("likes", 0) + 3 * m.get("comments", 0) + 4 * m.get("saved", 0) + 4 * m.get("shares", 0), m
+
+
+def check():
+    tok, acct = os.environ["META_ADS_TOKEN"], "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", "")
+    a = call("GET", f"{FB}/{acct}", {"fields": "name,currency,account_status,disable_reason,funding_source_details", "access_token": tok})
+    print("Akun iklan:", a.get("name"), "| mata uang:", a.get("currency"), "| status:", a.get("account_status"),
+          "(1=aktif) | metode bayar:", "ada" if a.get("funding_source_details") else "TIDAK TERBACA")
+    accts = call("GET", f"{FB}/{acct}/connected_instagram_accounts", {"fields": "id,username", "access_token": tok})["data"]
+    print("IG terhubung ke akun iklan:", [x.get("username") for x in accts] or "TIDAK ADA")
+    try:
+        pg = call("GET", f"{FB}/{os.environ['FB_PAGE_ID']}", {"fields": "name", "access_token": tok})
+        print("Page:", pg.get("name"))
+    except RuntimeError as e:
+        print("Page tidak terbaca:", e)
+    if a.get("currency") != "IDR":
+        print("PERINGATAN: mata uang bukan IDR, budget harus disesuaikan sebelum boost dijalankan.")
 
 
 def main():
@@ -124,4 +140,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    check() if "--check" in sys.argv else main()
