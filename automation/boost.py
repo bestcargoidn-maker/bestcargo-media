@@ -123,7 +123,8 @@ def main():
 
     adset = call("POST", f"{FB}/{acct}/adsets", {
         "name": f"Boost {best['tanggal']} {best['topik']}"[:100], "campaign_id": camp["id"], "status": "ACTIVE",
-        "billing_event": "IMPRESSIONS", "optimization_goal": "POST_ENGAGEMENT",
+        "billing_event": "IMPRESSIONS", "optimization_goal": "POST_ENGAGEMENT", "destination_type": "ON_POST",
+        "promoted_object": json.dumps({"page_id": page}),
         "targeting": json.dumps({"geo_locations": {"countries": ["ID"]}, "age_min": 20, "age_max": 55,
                                  "publisher_platforms": ["instagram"], "instagram_positions": ["stream", "reels"],
                                  "targeting_automation": {"advantage_audience": 0}}),
