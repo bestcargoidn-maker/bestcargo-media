@@ -32,7 +32,7 @@ def call(method, url, params):
 
 
 def ig_base(tok):
-    return FB if tok.startswith("EAA") else IG
+    return FB if tok.startswith("EA") else IG
 
 
 def today():
@@ -125,7 +125,7 @@ def main():
         "name": f"Boost {best['tanggal']} {best['topik']}"[:100], "campaign_id": camp["id"], "status": "ACTIVE",
         "billing_event": "IMPRESSIONS", "optimization_goal": "POST_ENGAGEMENT",
         "targeting": json.dumps({"geo_locations": {"countries": ["ID"]}, "age_min": 20, "age_max": 55,
-                                 "publisher_platforms": ["instagram"], "instagram_positions": ["stream", "explore", "reels"]}),
+                                 "publisher_platforms": ["instagram"], "instagram_positions": ["stream", "reels"]}),
         "access_token": tok})
     creative = call("POST", f"{FB}/{acct}/adcreatives", {
         "name": f"Creative {best['tanggal']}", "object_id": page, "instagram_user_id": ig_user,
