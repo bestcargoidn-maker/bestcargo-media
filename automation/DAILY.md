@@ -14,16 +14,17 @@ Repo ini publik. Jangan pernah commit token, harga, atau data pelanggan.
 - WAJIB 2 nomor di setiap gambar dan caption: 📦 Kirim barang / Logistik 0813-8138-9388 (wa.me/6281381389388) dan 💱 Tukar uang / Money changer 0851-8818-8122 (wa.me/6285188188122).
 - Palet tetap: navy #003479, kuning #FFDE59, krem #F6F3EA. Latar SELALU berurutan navy -> krem -> kuning (1 baris grid = 1 set senada).
 - TEMPLATE WAJIB BERGANTI SETIAP HARI: ada 9 layout (`bold, magazine, chat, split, steps, ticket, poster, clean, stamp`), diputar oleh `next_style.py`, jadi layout yang sama baru muncul lagi setelah 9 posting. Ganti juga elemennya: `icon` (plane|ship|box|globe|truck|money) jangan sama dengan kemarin, dan isi poin/judul harus baru.
-- Topik kargo setiap hari sampai info penukaran uang ditambahkan ke `brand.json` (setelah itu selang-seling kargo / penukaran uang).
+- TOPIK WAJIB BERGANTI SETIAP HARI dan mencakup SEMUA lini usaha (lihat Pilar). Ikuti `PILAR=` dari `next_style.py`; jangan 2 hari berturut-turut dengan lini usaha yang sama.
 - Data rute & estimasi: `data/rute.csv`; kategori barang jalur laut China: `data/kategori_laut_china.txt`.
 - Lihat `log.csv`; jangan ulangi topik/rute yang sama dalam 14 hari terakhir.
 
-## Pilar (putar)
-1. Promo rute (China, Bangkok, Jepang, Korea, Malaysia, Singapore, Vietnam, Hongkong, Taiwan, Filipina) ke Jakarta/Medan/Pekanbaru
-2. Edukasi: berat volume, kode marking, barang lartas, tips packing, udara vs laut
-3. Kepercayaan & layanan: aman, dibantu dari awal sampai barang diterima
-4. FAQ: berapa lama sampai, minimal kirim, cara order
-5. Jalur laut China per kategori barang (tanpa harga)
+## Pilar (putar otomatis lewat `next_style.py`, 1 lini usaha per hari)
+1. IMPORT kargo: promo rute (China, Bangkok, Jepang, Korea, Malaysia, Singapore, Vietnam, Hongkong, Taiwan, Filipina) ke Jakarta/Medan/Pekanbaru. Data: `data/rute.csv`. Icon plane/ship.
+2. Penukaran uang (money changer): tukar valas (CNY, HKD, MYR, SGD, THB, USD, VND, dll.), aman & resmi, kurs bersaing, cek kurs hari ini via WA money changer. JANGAN tulis angka kurs. Icon money/globe. CTA ke WA 0851-8818-8122.
+3. EXPORT: kirim barang dari Indonesia ke luar negeri, dibantu dokumen & packing, tujuan/estimasi tanya via WA logistik. Jangan klaim negara/estimasi yang tidak ada di data. Icon globe/box.
+4. Alipay: layanan Alipay Best Cargo (bantu pembayaran/top up Alipay untuk belanja & bayar supplier China). Jangan tulis rate/fee; ajak tanya via WA money changer. Icon money.
+5. Barang Import / edukasi: kategori jalur laut China (`data/kategori_laut_china.txt`), barang lartas, berat volume, kode marking, tips packing, udara vs laut. Icon box/ship.
+6. Ekspedisi terpercaya: aman, dibantu dari awal sampai barang diterima, FAQ (berapa lama, minimal kirim, cara order). Icon truck/box.
 
 ## Langkah (jalankan dari root repo)
 1. Tanggal = hari ini WIB (`TZ=Asia/Jakarta date +%F`). Kalau tanggal itu sudah ada di `log.csv`, berhenti.
@@ -32,7 +33,7 @@ Repo ini publik. Jangan pernah commit token, harga, atau data pelanggan.
    Render: `python3 -I automation/render_html.py <layout> /tmp/spec.json posts/<tanggal>.png` (spec boleh berisi `from`, `to`, `icon`, dan untuk layout `chat`: `question`). Lalu LIHAT gambarnya; perbaiki kalau teks terpotong/menumpuk (pendekkan judul/poin).
 4. Tulis caption IG (/tmp/ig.txt, dengan 6-10 hashtag) dan Threads (/tmp/th.txt).
    Gaya Threads: santai, ngobrol, SELALU tutup dengan pertanyaan yang memancing komentar (mis. "Kalian biasanya belanja dari negara mana? 👇", "Tim udara atau tim laut?"). Tiap bagian maks 450 karakter. JANGAN pakai hashtag di Threads (hashtag pertama otomatis jadi topik "Best Cargo").
-   TOPIK THREADS WAJIB: baris PERTAMA /tmp/th.txt = `TOPIK: <pilihan>`, pilih sesuai isi konten dari daftar ini (ejaan persis): `IMPORT` (promo rute/jasa import dari luar negeri), `EXPORT` (kirim barang ke luar negeri), `Barang Import` (kategori barang, jalur laut China, lartas, tips belanja barang luar), `Ekpedisi Terpercaya` (kepercayaan, layanan, FAQ, testimoni, ucapan hari besar). post.py membaca baris itu dan mengirimnya sebagai topic_tag, baris itu tidak ikut tampil.
+   TOPIK THREADS WAJIB: baris PERTAMA /tmp/th.txt = `TOPIK: <pilihan>`, pakai `TOPIK_THREADS=` dari `next_style.py` (ejaan persis): `IMPORT` (pilar 1), `Penukaran Uang` (pilar 2), `EXPORT` (pilar 3), `Alipay` (pilar 4), `Barang Import` (pilar 5), `Ekpedisi Terpercaya` (pilar 6 & ucapan hari besar). post.py membaca baris itu dan mengirimnya sebagai topic_tag, baris itu tidak ikut tampil.
    UTAS: untuk topik tips/edukasi/FAQ (dan boleh 2-3x seminggu), buat utas 3-5 bagian, pisahkan tiap bagian dengan baris `---`. Bagian 1 = hook + gambar, bagian tengah = isi (1 poin per bagian, beri nomor 1/4, 2/4 ...), bagian terakhir = pertanyaan pemancing komentar + 2 nomor WA. post.py otomatis memposting sebagai utas.
 5. `git add posts/<tanggal>.png && git commit -m "post <tanggal>" && git push origin main`.
 6. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/posts/<tanggal>.png`. Cek `curl -sI` sampai 200.

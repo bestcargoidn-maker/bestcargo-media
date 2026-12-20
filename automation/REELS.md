@@ -9,7 +9,7 @@ Repo publik: jangan commit token, harga, atau data pelanggan.
   💱 Tukar uang / Money changer 0851-8818-8122 (wa.me/6285188188122)
 - Musik: hanya musik yang dibuat sendiri (`reels/music.py`), bukan lagu berhak cipta.
 - Kalau hari ini hari besar (`data/hari_besar.csv`), Reels berisi ucapan hari besar saja, tanpa jualan.
-- Jangan ulangi topik Reels dalam 4 minggu terakhir (`reels_log.csv`). Ide: rute negara, tips packing, berat volume, udara vs laut, cara order, barang lartas, jalur laut China per kategori, FAQ.
+- Jangan ulangi topik Reels dalam 4 minggu terakhir (`reels_log.csv`). Topik Reels juga harus memutar semua lini usaha: import, export, penukaran uang, Alipay, edukasi barang import, ekspedisi terpercaya. Ide: rute negara, tips packing, berat volume, udara vs laut, cara order, barang lartas, jalur laut China per kategori, FAQ.
 - Kalau ada video mentah asli di `footage/`, utamakan dipakai (potong, teks, logo, nomor).
 
 ## Wajib beda gaya tiap Reels (permintaan ELTON, 20 Des 2026). SATU-SATUNYA aturan rotasi gaya Reels
@@ -35,7 +35,7 @@ Setiap Reels HARUS beda template/gaya dan elemen visual dari Reels sebelumnya, s
 1. Setup sekali per sesi: `pip install playwright numpy` (pakai Chrome sistem, tidak perlu download browser).
 2. Tanggal = `TZ=Asia/Jakarta date +%F`. Kalau sudah ada di `automation/reels_log.csv`, berhenti.
 3. Dari folder `automation/reels/`: pilih gaya sesuai aturan rotasi di atas, buat/pakai skrip scene gaya itu (render lewat `engine.py`), buat musik dengan `music.py`, render ke `../../reels_out/<tanggal>.mp4`. Cek beberapa frame (pratinjau still) sebelum render penuh.
-4. Caption IG (/tmp/ig.txt) + Threads (/tmp/th.txt), contoh di `reels/contoh-caption.md`. Threads: tanpa hashtag, baris pertama `TOPIK: <IMPORT|EXPORT|Barang Import|Ekpedisi Terpercaya>` sesuai isi (lihat DAILY.md langkah 4).
+4. Caption IG (/tmp/ig.txt) + Threads (/tmp/th.txt), contoh di `reels/contoh-caption.md`. Threads: tanpa hashtag, baris pertama `TOPIK: <IMPORT|EXPORT|Barang Import|Ekpedisi Terpercaya|Penukaran Uang|Alipay>` sesuai isi (lihat DAILY.md langkah 4).
 5. Commit & push mp4 ke `reels_out/`, URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/reels_out/<tanggal>.mp4`.
 6. `python3 -I automation/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt`.
 7. Catat di `automation/reels_log.csv` (tanggal,topik,ig_id,threads_id) dengan topik berformat `gaya | topik`, commit, push.

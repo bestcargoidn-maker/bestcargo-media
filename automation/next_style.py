@@ -12,6 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SEQ = ["bold", "magazine", "chat", "split", "steps", "ticket", "poster", "clean", "stamp"]
 COLOR = {"bold": "navy", "split": "navy", "poster": "navy", "clean": "krem", "magazine": "krem", "steps": "krem",
          "ticket": "kuning", "chat": "kuning", "stamp": "kuning"}
+PILAR = [("IMPORT kargo (promo rute)", "IMPORT"), ("Penukaran uang / money changer", "Penukaran Uang"),
+         ("EXPORT (kirim ke luar negeri)", "EXPORT"), ("Alipay", "Alipay"),
+         ("Barang Import / edukasi", "Barang Import"), ("Ekspedisi terpercaya / FAQ", "Ekpedisi Terpercaya")]
+PILAR_START = "2026-12-20"  # hari pertama rotasi 6 lini usaha (20 Des = IMPORT)
 HEX = {"navy": "#003479", "krem": "#F6F3EA", "kuning": "#FFDE59"}
 FOOT = {"navy": "{{FOOTER_YELLOW}}", "krem": "{{FOOTER_NAVY}}", "kuning": "{{FOOTER_NAVY}}"}
 
@@ -30,9 +34,11 @@ def main():
     color = COLOR[nxt]
     hb = {r["tanggal"]: r["hari_besar"] for r in csv.DictReader(open(os.path.join(HERE, "data/hari_besar.csv")))}
     if today in hb:
-        print(f"HARI_BESAR={hb[today]}\nWARNA={color} {HEX[color]}\nFOOTER={FOOT[color]}\nLOG_TOPIK=hari besar {color} | {hb[today]}")
+        print(f"HARI_BESAR={hb[today]}\nWARNA={color} {HEX[color]}\nFOOTER={FOOT[color]}\nTOPIK_THREADS=Ekpedisi Terpercaya\nLOG_TOPIK=hari besar {color} | {hb[today]}")
     else:
-        print(f"LAYOUT={nxt}\nWARNA={color} {HEX[color]}\nLOG_TOPIK={nxt} | <topik>")
+        n = sum(1 for r in rows if r["tanggal"] >= PILAR_START and r["tanggal"] not in hb)
+        p, t = PILAR[n % len(PILAR)]
+        print(f"LAYOUT={nxt}\nWARNA={color} {HEX[color]}\nPILAR={p}\nTOPIK_THREADS={t}\nLOG_TOPIK={nxt} | {p}: <topik>")
 
 
 if __name__ == "__main__":
