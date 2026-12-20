@@ -10,6 +10,7 @@ Repo publik: jangan commit token, harga, atau data pelanggan.
 - Musik: hanya musik yang dibuat sendiri (`reels/music.py`), bukan lagu berhak cipta.
 - Kalau hari ini hari besar (`data/hari_besar.csv`), Reels berisi ucapan hari besar saja, tanpa jualan.
 - Jangan ulangi topik Reels dalam 4 minggu terakhir (`reels_log.csv`). Ide: rute negara, tips packing, berat volume, udara vs laut, cara order, barang lartas, jalur laut China per kategori, FAQ.
+- TEMPLATE REELS WAJIB BERBEDA-BEDA: jangan pakai susunan scene, transisi, animasi teks, dan gaya musik yang sama dengan Reels sebelumnya. Lihat kolom topik `reels_log.csv`, tulis juga gayanya (mis. `kinetic-type | tips packing`). Putar gaya: kinetic-type (teks besar beranimasi), chat-wa (simulasi percakapan), countdown/listicle (3 poin bernomor), peta-rute (pesawat/kapal bergerak antar negara), split-before-after, kuis/tebak (jawab di akhir). Gaya yang sama baru boleh dipakai lagi setelah 4 Reels lain. Palet tetap brand.
 - Kalau ada video mentah asli di `footage/`, utamakan dipakai (potong, teks, logo, nomor).
 
 ## Wajib beda gaya tiap Reels (permintaan ELTON, 20 Des 2026)
