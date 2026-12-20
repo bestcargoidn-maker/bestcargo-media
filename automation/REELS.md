@@ -35,7 +35,7 @@ Setiap Reels HARUS beda template/gaya dan elemen visual dari Reels sebelumnya, s
 1. Setup sekali per sesi: `pip install playwright numpy` (pakai Chrome sistem, tidak perlu download browser).
 2. Tanggal = `TZ=Asia/Jakarta date +%F`. Kalau sudah ada di `automation/reels_log.csv`, berhenti.
 3. Dari folder `automation/reels/`: pilih gaya sesuai aturan rotasi di atas, buat/pakai skrip scene gaya itu (render lewat `engine.py`), buat musik dengan `music.py`, render ke `../../reels_out/<tanggal>.mp4`. Cek beberapa frame (pratinjau still) sebelum render penuh.
-4. Caption IG (/tmp/ig.txt) + Threads (/tmp/th.txt), contoh di `reels/contoh-caption.md`.
+4. Caption IG (/tmp/ig.txt) + Threads (/tmp/th.txt), contoh di `reels/contoh-caption.md`. Threads: tanpa hashtag, baris pertama `TOPIK: <IMPORT|EXPORT|Barang Import|Ekpedisi Terpercaya>` sesuai isi (lihat DAILY.md langkah 4).
 5. Commit & push mp4 ke `reels_out/`, URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/reels_out/<tanggal>.mp4`.
 6. `python3 -I automation/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt`.
 7. Catat di `automation/reels_log.csv` (tanggal,topik,ig_id,threads_id) dengan topik berformat `gaya | topik`, commit, push.

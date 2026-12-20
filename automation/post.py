@@ -10,6 +10,24 @@ IG_LOGIN = "https://graph.instagram.com/v23.0"  # token IGAA... (Instagram Login
 IG_FB = "https://graph.facebook.com/v23.0"      # token EAA... (Facebook Login for Business / system user)
 IG_USER_ID = os.environ.get("IG_USER_ID", "17841403530906197")  # @bestcargo.id
 TH = "https://graph.threads.net/v1.0"
+# Topik Threads yang diizinkan (ejaan persis dari pemilik). Baris pertama th.txt: "TOPIK: <salah satu>".
+THREADS_TOPICS = ["IMPORT", "EXPORT", "Barang Import", "Ekpedisi Terpercaya"]
+TOPIC = {}
+
+
+def split_topic(text):
+    """Ambil baris 'TOPIK: ...' dari awal caption Threads; kembalikan (topik, teks tanpa baris itu)."""
+    first, _, rest = text.lstrip().partition("\n")
+    if first.upper().startswith("TOPIK:"):
+        t = first.split(":", 1)[1].strip()
+        if t not in THREADS_TOPICS:
+            raise ValueError(f"topik Threads '{t}' tidak ada di daftar {THREADS_TOPICS}")
+        return t, rest.lstrip("\n")
+    return None, text
+
+
+def topic_params():
+    return {"topic_tag": TOPIC["t"]} if TOPIC.get("t") else {}
 
 
 def call(method, url, params):
@@ -53,7 +71,7 @@ def post_threads(image_url, text):
     tok = os.environ["THREADS_ACCESS_TOKEN"]
     uid = call("GET", f"{TH}/me", {"fields": "id", "access_token": tok})["id"]
     c = call("POST", f"{TH}/{uid}/threads",
-             {"media_type": "IMAGE", "image_url": image_url, "text": text, "access_token": tok})
+             {"media_type": "IMAGE", "image_url": image_url, "text": text, "access_token": tok, **topic_params()})
     time.sleep(30)  # Meta recommends waiting before publishing
     return call("POST", f"{TH}/{uid}/threads_publish", {"creation_id": c["id"], "access_token": tok})
 
@@ -65,6 +83,8 @@ def post_threads_utas(image_url, parts):
     ids, prev = [], None
     for i, text in enumerate(parts):
         params = {"text": text, "access_token": tok}
+        if i == 0:
+            params.update(topic_params())
         if i == 0 and image_url:
             params.update(media_type="IMAGE", image_url=image_url)
         else:
@@ -90,7 +110,7 @@ def post_threads_video(video_url, text):
     tok = os.environ["THREADS_ACCESS_TOKEN"]
     uid = call("GET", f"{TH}/me", {"fields": "id", "access_token": tok})["id"]
     c = call("POST", f"{TH}/{uid}/threads",
-             {"media_type": "VIDEO", "video_url": video_url, "text": text, "access_token": tok})
+             {"media_type": "VIDEO", "video_url": video_url, "text": text, "access_token": tok, **topic_params()})
     wait_ready(TH, c["id"], tok, field="status")
     return call("POST", f"{TH}/{uid}/threads_publish", {"creation_id": c["id"], "access_token": tok})
 
@@ -99,14 +119,16 @@ if __name__ == "__main__":
     if "--reel" in sys.argv:
         a = [x for x in sys.argv[1:] if not x.startswith("--")]
         url, ig_cap, th_cap = a[0], open(a[1]).read(), open(a[2]).read()
+        TOPIC["t"], th_cap = split_topic(th_cap)
         if "--dry-run" in sys.argv:
             print("DRY RUN reel", url); sys.exit(0)
         print("instagram reel:", post_instagram_reel(url, ig_cap))
         print("threads video:", post_threads_video(url, th_cap))
         sys.exit(0)
     url, ig_cap, th_cap = sys.argv[1], open(sys.argv[2]).read(), open(sys.argv[3]).read()
+    TOPIC["t"], th_cap = split_topic(th_cap)
     if "--dry-run" in sys.argv:
-        print("DRY RUN\nimage:", url, "\nIG:\n", ig_cap, "\nThreads:\n", th_cap)
+        print("DRY RUN\nimage:", url, "\nIG:\n", ig_cap, "\nThreads topik:", TOPIC.get("t"), "\nThreads:\n", th_cap)
         sys.exit(0)
     print("instagram:", post_instagram(url, ig_cap))
     if "\n---\n" in th_cap:  # utas: parts separated by a line with ---
