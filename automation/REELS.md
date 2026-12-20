@@ -12,6 +12,14 @@ Repo publik: jangan commit token, harga, atau data pelanggan.
 - Jangan ulangi topik Reels dalam 4 minggu terakhir (`reels_log.csv`). Ide: rute negara, tips packing, berat volume, udara vs laut, cara order, barang lartas, jalur laut China per kategori, FAQ.
 - Kalau ada video mentah asli di `footage/`, utamakan dipakai (potong, teks, logo, nomor).
 
+## Wajib beda gaya tiap Reels (permintaan ELTON, 20 Des 2026)
+Setiap Reels HARUS beda template/gaya dan elemen visual dari Reels sebelumnya, supaya tidak membosankan. Tidak cukup hanya ganti teks/topik.
+- Cek `reels_log.csv`: kolom topik ditulis `gaya | topik` (mis. `split-vs | udara vs laut`). Gaya yang dipakai di 3 Reels terakhir TIDAK boleh dipakai lagi.
+- Yang harus berubah setiap kali (minimal 4 dari ini): layout/komposisi scene, latar (bukan selalu gradasi navy + titik; boleh krem #F6F3EA, kuning #FFDE59 penuh, split warna, foto/footage, pola garis/grid), animasi masuk & transisi (bukan selalu wipe kuning diagonal), bentuk elemen (kartu, tiket, stiker, polaroid, chat bubble, timeline, angka besar, ikon besar), tata letak CTA penutup, tempo & karakter musik (bpm, seed, nada dasar).
+- Tetap konsisten: logo, palet brand, font Montserrat, 2 nomor WA, tanpa harga pasti.
+- Daftar gaya untuk diputar (tambah gaya baru kalau sudah habis): `rute-peta` (reel1), `tips-bernomor` (reel2), `split-vs` (reel3), `chat-wa` (percakapan bubble WA tanya-jawab), `tiket-boarding` (tiket/boarding pass + stempel), `timeline-langkah` (alur langkah vertikal dengan progress bar), `krem-minimal` (latar krem, tipografi besar, gerak halus), `kuning-bold` (latar kuning penuh, teks navy, zoom/punch cepat), `polaroid-footage` (memakai `footage/`), `kuis-mitos-fakta` (mitos vs fakta, kartu dibalik).
+- Buat skrip scene baru `reelN.py` per gaya baru; jangan hanya menyalin reel sebelumnya lalu ganti teks. Boleh tambah CSS/fungsi baru di skrip (engine.py dipakai untuk render saja).
+
 ## Langkah
 1. Setup sekali per sesi: `pip install playwright numpy` (pakai Chrome sistem, tidak perlu download browser).
 2. Tanggal = `TZ=Asia/Jakarta date +%F`. Kalau sudah ada di `automation/reels_log.csv`, berhenti.
@@ -19,5 +27,5 @@ Repo publik: jangan commit token, harga, atau data pelanggan.
 4. Caption IG (/tmp/ig.txt) + Threads (/tmp/th.txt), contoh di `reels/contoh-caption.md`.
 5. Commit & push mp4 ke `reels_out/`, URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/reels_out/<tanggal>.mp4`.
 6. `python3 -I automation/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt`.
-7. Catat di `automation/reels_log.csv` (tanggal,topik,ig_id,threads_id), commit, push.
+7. Catat di `automation/reels_log.csv` (tanggal,topik,ig_id,threads_id) dengan topik berformat `gaya | topik`, commit, push.
 8. Error: maksimal 2 kali coba, lalu laporkan jelas di ringkasan.
