@@ -11,7 +11,7 @@ IG_FB = "https://graph.facebook.com/v23.0"      # token EAA... (Facebook Login f
 IG_USER_ID = os.environ.get("TRUST_IG_USER_ID", "17841466185559499")  # @trustcargo.id
 TH = "https://graph.threads.net/v1.0"
 # Topik Threads yang diizinkan (ejaan persis dari pemilik). Baris pertama th.txt: "TOPIK: <salah satu>".
-THREADS_TOPICS = ["Kirim Barang", "Jastip", "Penukaran Uang", "Ekspedisi Terpercaya"]
+THREADS_TOPICS = ["Cargo Import", "Cargo", "Jasa Ekspedisi", "Jastip", "Alipay", "WeChat Pay", "Baht", "Money Changer", "Tukar Uang", "Ekspedisi Terpercaya"]
 TOPIC = {}
 
 

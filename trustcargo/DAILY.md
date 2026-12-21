@@ -5,33 +5,48 @@ Repo ini publik: jangan commit token, harga, atau data pelanggan.
 
 - Akun: @trustcargo.id (IG + Threads). IG user id 17841466185559499.
 - WA (satu-satunya nomor): 0851-1391-8588, https://wa.me/6285113918588
-- Layanan: (1) Kirim barang / kargo (udara & laut), (2) Jastip (jasa titip belanja luar negeri), (3) Penukaran uang / money changer.
+- Layanan (lihat `brand.json`): cargo import & jasa ekspedisi (udara/laut), jastip, penukaran uang (Baht, Yuan, USD, Ringgit, SGD, dll.), Alipay & WeChat Pay (top up / bantu bayar supplier China).
 - Token: `TRUST_IG_ACCESS_TOKEN`, `TRUST_THREADS_ACCESS_TOKEN`. JANGAN pakai token Best Cargo.
 
-## Slot (WIB)
-| Slot | Jam | Gaya render | Isi |
-|---|---|---|---|
-| pagi | 08.00 | `pagi` | Edukasi/tips: cara jastip, barang larangan, tips packing, berat volume, udara vs laut, tips tukar uang sebelum ke luar negeri, cara cek keaslian uang |
-| siang | 12.00 | `siang` | Promo layanan. Putar bergantian: kirim barang -> jastip -> penukaran uang (lihat baris slot siang terakhir di log.csv) |
-| malam | 19.00 | `malam` | Kepercayaan/FAQ: kenapa Trust Cargo, cara order, berapa lama sampai, keamanan barang & uang, alur jastip |
+## Slot (WIB) = isi konten
+| Slot | Jam | Isi |
+|---|---|---|
+| pagi | 08.00 | Edukasi/tips: cara jastip, barang larangan, tips packing, berat volume, udara vs laut, tips tukar uang sebelum ke luar negeri, cara aman bayar supplier China |
+| siang | 12.00 | Promo layanan, putar bergantian (lihat slot siang terakhir di log.csv): Cargo import -> Jastip -> Tukar uang (Baht/Yuan/dll.) -> Alipay -> WeChat Pay -> Jasa ekspedisi |
+| malam | 19.00 | Kepercayaan/FAQ: kenapa Trust Cargo, cara order, berapa lama sampai, keamanan barang & uang, alur jastip, pertanyaan pelanggan |
+
+## Desain: 6 layout 3D, WAJIB bergiliran
+- Jalankan `python3 -I trustcargo/next_layout.py` dan pakai `LAYOUT=` yang dicetak (jangan pilih sendiri).
+  Urutan: hero (navy) -> card (sky) -> steps (blue) -> phone (navy) -> split (sky) -> ticket (blue). 3 posting sehari = 1 baris grid IG yang serasi.
+- Pilih objek 3D (`obj`) yang cocok dengan topik: `box` (kargo/import), `plane` atau `ship` (ekspedisi/udara/laut/jastip), `coin` + `symbol` (฿ ¥ $ RM S$) untuk tukar uang/Alipay/WeChat Pay, `phone` + `chat` (pertanyaan & jawaban singkat) untuk FAQ/order. Layout `steps` tidak pakai obj (pakai 3 points sebagai langkah). Layout `ticket` pakai `from`, `to`, `highlight2`.
+- Jangan pakai obj yang sama 2 posting berturut-turut.
 
 ## Hari besar
-Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** berisi ucapan hari besar itu (tanpa jualan; title = "Selamat <hari besar>", highlight = kalimat hangat singkat, points boleh kosong, cta = "Salam hangat dari Trust Cargo", gaya `malam`). Slot siang & malam tetap jalan seperti biasa tapi boleh menyinggung suasana hari besar.
+Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** berisi ucapan hari besar itu tanpa jualan (title "Selamat <hari besar>", highlight kalimat hangat, points 2-3 doa/harapan singkat, cta "Salam hangat dari Trust Cargo"). Tetap pakai layout giliran. Slot siang & malam jalan seperti biasa.
 
 ## Aturan konten
-- Bahasa Indonesia santai. JANGAN tampilkan harga, ongkir, fee jastip, atau angka kurs. Pakai "harga bersaing", "kurs bersaing", ajak cek via WA.
-- Jangan klaim negara/rute/estimasi spesifik yang tidak pernah disebut pemilik; kalau perlu, tulis "tanya rute & estimasi via WA".
-- Jangan ulangi topik yang ada di `trustcargo/log.csv` dalam 14 hari terakhir. Pilih icon (plane|ship|money|bag) yang sesuai topik dan berbeda dari posting sebelumnya.
+- Bahasa Indonesia santai. JANGAN tampilkan harga, ongkir, fee jastip, rate Alipay/WeChat Pay, atau angka kurs. Pakai "bersaing", ajak cek via WA.
+- Jangan klaim negara/rute/estimasi spesifik yang belum pasti; tulis "tanya rute & estimasi via WA".
+- Jangan ulangi topik yang ada di `trustcargo/log.csv` dalam 14 hari terakhir.
 - WA 0851-1391-8588 sudah otomatis di footer gambar; wajib juga di caption IG dan Threads.
 
+## Threads: utas + topik viral
+- Baris PERTAMA `/tmp/th.txt` = `TOPIK: <satu dari daftar>` (ejaan persis, dikirim sebagai topic tag Threads):
+  `Cargo Import`, `Cargo`, `Jasa Ekspedisi`, `Jastip`, `Alipay`, `WeChat Pay`, `Baht`, `Money Changer`, `Tukar Uang`, `Ekspedisi Terpercaya`. Pilih yang paling cocok dengan topik (mis. tukar Baht -> `Baht`, import China -> `Cargo Import`).
+- Slot pagi dan malam WAJIB utas 3-5 bagian, dipisah baris `---`:
+  bagian 1 = hook yang bikin penasaran (+ gambar otomatis), bagian tengah = 1 poin per bagian bernomor (1/3, 2/3 ...), bagian terakhir = pertanyaan pemancing komentar + WA 0851-1391-8588.
+  Slot siang boleh 1 posting atau utas 2-3 bagian.
+- Gaya ngobrol, tanpa hashtag, tiap bagian maks 450 karakter. Selalu tutup dengan pertanyaan (mis. "Kalian pernah jastip apa aja? 👇", "Tim Alipay atau WeChat Pay?").
+
 ## Langkah (jalankan dari root repo; SLOT = pagi|siang|malam dari perintah jadwal)
-1. `D=$(TZ=Asia/Jakarta date +%F)`. Kalau baris `$D,<SLOT>` sudah ada di `trustcargo/log.csv`, berhenti (jangan dobel).
-2. Tulis spec `/tmp/spec.json`: `{"tag","title","highlight","points"(maks 3, pendek),"cta","icon"}`. Title maks ~7 kata, highlight maks ~4 kata.
-3. `python3 -I trustcargo/render.py <SLOT> /tmp/spec.json trustcargo/posts/$D-<SLOT>.png`. LIHAT gambarnya; kalau teks terpotong/menumpuk, pendekkan lalu render ulang.
-4. Caption IG `/tmp/ig.txt`: santai, 3-6 baris, tutup dengan "📲 Chat WA 0851-1391-8588 (wa.me/6285113918588)" + 6-10 hashtag (selalu #trustcargo).
-   Threads `/tmp/th.txt`: baris PERTAMA `TOPIK: <Kirim Barang|Jastip|Penukaran Uang|Ekspedisi Terpercaya>`, lalu teks santai tanpa hashtag, maks 450 karakter, sebut WA, dan tutup dengan pertanyaan pemancing komentar. Untuk tips/FAQ boleh utas 3-4 bagian dipisah baris `---`.
-5. `git add trustcargo/posts/$D-<SLOT>.png && git commit -m "trustcargo $D <SLOT>" && git push origin main` (kalau ditolak, `git pull --rebase origin main` lalu push lagi).
-6. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/trustcargo/posts/$D-<SLOT>.png`. Cek `curl -sI` sampai 200.
-7. `python3 -I trustcargo/post.py <URL> /tmp/ig.txt /tmp/th.txt`. (Kalau token Threads belum ada, Threads otomatis dilewati.)
-8. Tambah baris `trustcargo/log.csv`: `tanggal,slot,topik,ig_id,threads_id`, commit, push.
-9. Error token (kode 190/expired): laporkan bahwa token Trust Cargo perlu dibuat ulang di Meta for Developers. Maksimal 2 kali coba untuk error lain.
+1. `D=$(TZ=Asia/Jakarta date +%F)`. Kalau ada baris yang diawali `$D,<SLOT>,` di `trustcargo/log.csv`, berhenti (jangan dobel).
+2. `python3 -I trustcargo/next_layout.py` -> LAYOUT.
+3. Tulis spec `/tmp/spec.json`: `{"tag","title","highlight","points"(maks 3, pendek),"cta","obj",...}`. Title maks ~6 kata, highlight maks ~4 kata, tiap point maks ~6 kata.
+4. `python3 -I trustcargo/render.py <LAYOUT> /tmp/spec.json trustcargo/posts/$D-<SLOT>.png`. LIHAT gambarnya; kalau teks terpotong/menumpuk/menabrak objek, pendekkan lalu render ulang.
+5. Caption IG `/tmp/ig.txt`: santai, 3-6 baris, tutup dengan "📲 Chat WA 0851-1391-8588 (wa.me/6285113918588)" + 8-12 hashtag relevan (selalu #trustcargo; contoh: #cargoimport #jasaekspedisi #jastip #alipay #wechatpay #tukarbaht #moneychanger #importchina #kirimbarang).
+   Threads `/tmp/th.txt` sesuai aturan Threads di atas.
+6. `git add trustcargo/posts/$D-<SLOT>.png && git commit -m "trustcargo $D <SLOT>" && git push origin main` (kalau ditolak: `git pull --rebase origin main`, lalu push lagi).
+7. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/trustcargo/posts/$D-<SLOT>.png`. Cek `curl -sI` sampai 200.
+8. `python3 -I trustcargo/post.py <URL> /tmp/ig.txt /tmp/th.txt`.
+9. Tambah baris `trustcargo/log.csv`: `tanggal,slot,layout,topik,ig_id,threads_id` (threads_id = id bagian pertama), commit, push.
+10. Error token (kode 190/expired): laporkan bahwa token Trust Cargo perlu dibuat ulang di Meta for Developers. Maksimal 2 kali coba untuk error lain.

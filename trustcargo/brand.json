@@ -3,12 +3,30 @@
  "ig": "@trustcargo.id",
  "threads": "@trustcargo.id",
  "tone": "santai",
- "layanan": ["Pengiriman / kargo", "Jastip (jasa titip)", "Penukaran uang / money changer"],
- "whatsapp": {"nomor": "0851-1391-8588", "link": "https://wa.me/6285113918588"},
- "jadwal_wib": {"08:00": "pagi", "12:00": "siang", "19:00": "malam"},
- "warna": {"navy": "#0A1F5C", "biru": "#0B5ED7", "cyan": "#3FC1FF"},
+ "layanan": [
+  "Cargo import & jasa ekspedisi (udara & laut)",
+  "Jastip (jasa titip belanja luar negeri)",
+  "Penukaran uang / money changer (Baht, Yuan, USD, Ringgit, SGD, dll.)",
+  "Alipay & WeChat Pay (top up / bantu bayar supplier)"
+ ],
+ "whatsapp": {
+  "nomor": "0851-1391-8588",
+  "link": "https://wa.me/6285113918588"
+ },
+ "jadwal_wib": {
+  "08:00": "pagi",
+  "12:00": "siang",
+  "19:00": "malam"
+ },
+ "warna": {
+  "navy": "#0A1F5C",
+  "biru": "#0B5ED7",
+  "cyan": "#3FC1FF",
+  "sky": "#EAF3FF",
+  "aksen_koin": "#FFC845"
+ },
  "rules": [
-  "Jangan tampilkan harga atau kurs pasti; cukup 'harga bersaing' dan ajak cek via WA",
+  "Jangan tampilkan harga, ongkir, fee, rate Alipay/WeChat Pay, atau angka kurs; cukup 'bersaing' dan ajak cek via WA",
   "Wajib cantumkan WA 0851-1391-8588 di gambar dan caption",
   "Maksimal 1 posting per slot (pagi/siang/malam) per hari"
  ]
