@@ -3,7 +3,8 @@
 Usage: python3 -I trustcargo/reels/reel.py spec.json out.mp4
 spec: {"hook": "Mau import barang dari China?",
        "scenes": [{"title": "...", "sub": "...", "obj": "box|plane|ship|coin|phone", "symbol": "฿", "chat": ["q","a"]}, ... (3 scene)],
-       "end": "1 tempat untuk semua kebutuhanmu", "seed": 3}
+       "end": "1 tempat untuk semua kebutuhanmu", "seed": 3, "theme": "navy|blue",
+       "services": ["Cargo Import", "Jastip", ...] (chip di penutup)}
 """
 import json, os, shutil, subprocess, sys
 from playwright.sync_api import sync_playwright
@@ -54,7 +55,7 @@ def page(spec):
     hook = esc(spec["hook"]).split("|")
     hook_html = hook[0] + (f"<em>{hook[1]}</em>" if len(hook) > 1 else "")
     svc = "".join(f"<span>{esc(x)}</span>" for x in spec.get("services", ["Cargo Import", "Jastip", "Tukar Uang", "Alipay", "WeChat Pay"]))
-    body = f"""<div class="c navy" id="c"><div class="grid" id="grid"></div><div class="a" id="lg"></div>
+    body = f"""<div class="c {spec.get("theme", "navy")}" id="c"><div class="grid" id="grid"></div><div class="a" id="lg"></div>
 <div class="a" id="hook">{hook_html}</div>{R.boxes(540, 1350, 1.1).replace('class="a"', 'class="a" id="hb"', 1)}
 {scenes}
 <div class="a" id="elogo"></div><div class="a" id="et">{esc(spec.get("end", "1 tempat untuk semua kebutuhanmu"))}</div>

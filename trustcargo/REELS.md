@@ -1,0 +1,22 @@
+# Trust Cargo: Reels (Rabu & Sabtu)
+
+Diminta ELTON 21 Des 2026. Posting ke Instagram Reels + Threads (video) @trustcargo.id.
+Repo publik: jangan commit token, harga, atau data pelanggan. Kerjakan hanya di `trustcargo/`.
+
+## Aturan
+- 15 detik, 1080x1920, dibuat dengan `trustcargo/reels/reel.py` (objek 3D, musik orisinal dari `reels/music.py`). Contoh spec: `trustcargo/contoh/reel1.json`.
+- WAJIB beda dari Best Cargo (lihat `trustcargo/DAILY.md` bagian "WAJIB BEDA DARI BEST CARGO") dan beda dari Reels Trust Cargo sebelumnya: ganti hook, urutan & isi 3 scene, `obj` tiap scene, `theme` (navy/blue bergantian), `seed` musik (1-12, jangan sama dengan 2 Reels terakhir).
+- Topik berputar (cek `trustcargo/reels/reels_log.csv`, jangan ulang dalam 4 minggu): cargo import China, jasa ekspedisi udara vs laut, jastip, tukar uang (HANYA RMB, HKD, Baht, VND, MYR), Alipay, WeChat Pay, cara order, tips packing, barang larangan, FAQ.
+- JANGAN tampilkan harga, ongkir, fee, rate, atau angka kurs. WA 0851-1391-8588 sudah ada di penutup video; wajib juga di caption.
+- Hari besar (`automation/data/hari_besar.csv`): Reels berisi ucapan hari besar saja, tanpa jualan.
+- Teks scene pendek: title maks ~5 kata, sub maks ~6 kata, hook pakai `|` untuk baris kedua berwarna (mis. `"Mau tukar Baht?|Jangan asal tukar!"`).
+
+## Langkah (dari root repo)
+1. Setup: `pip install playwright numpy`.
+2. `D=$(TZ=Asia/Jakarta date +%F)`. Kalau `$D` sudah ada di `trustcargo/reels/reels_log.csv`, berhenti.
+3. Tulis `/tmp/reel.json`, cek beberapa frame dulu: `ONLY=1.5,4.5,8,11.5,14.5 python3 -I trustcargo/reels/reel.py /tmp/reel.json /tmp/cek.mp4` lalu LIHAT `/tmp/cek.mp4.frames/*.jpg`; perbaiki kalau teks terpotong/menabrak.
+4. Render penuh (~1 menit): `python3 -I trustcargo/reels/reel.py /tmp/reel.json trustcargo/reels_out/$D.mp4`.
+5. Commit & push mp4. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/trustcargo/reels_out/$D.mp4` (cek 200).
+6. Caption IG `/tmp/ig.txt` (santai + WA + 8-12 hashtag, selalu #trustcargo #reels) dan Threads `/tmp/th.txt` (baris pertama `TOPIK: <daftar topik di DAILY.md>`, tanpa hashtag, tutup dengan pertanyaan).
+7. `python3 -I trustcargo/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt`.
+8. Catat `trustcargo/reels/reels_log.csv` (tanggal,topik,ig_id,threads_id), commit, push. Error: maksimal 2 kali coba lalu laporkan.
