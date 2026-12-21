@@ -6,7 +6,7 @@
  "layanan": [
   "Cargo import & jasa ekspedisi (udara & laut)",
   "Jastip (jasa titip belanja luar negeri)",
-  "Penukaran uang / money changer (Baht, Yuan, USD, Ringgit, SGD, dll.)",
+  "Penukaran uang / money changer: HANYA RMB, HKD, Baht (THB), VND, MYR",
   "Alipay & WeChat Pay (top up / bantu bayar supplier)"
  ],
  "whatsapp": {
@@ -29,5 +29,13 @@
   "Jangan tampilkan harga, ongkir, fee, rate Alipay/WeChat Pay, atau angka kurs; cukup 'bersaing' dan ajak cek via WA",
   "Wajib cantumkan WA 0851-1391-8588 di gambar dan caption",
   "Maksimal 1 posting per slot (pagi/siang/malam) per hari"
+ ],
+ "tagline": "Kirim, Titip, Tukar. Semua Terpercaya.",
+ "mata_uang": [
+  "RMB",
+  "HKD",
+  "THB (Baht)",
+  "VND",
+  "MYR"
  ]
 }

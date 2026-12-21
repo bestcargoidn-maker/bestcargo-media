@@ -2,12 +2,12 @@
 
 Usage: python3 -I trustcargo/render.py <layout> spec.json out.png
 Layouts (bergiliran lewat next_layout.py, warna latar navy -> sky -> blue supaya grid serasi):
-  hero (navy), card (sky), steps (blue), phone (navy), split (sky), ticket (blue)
+  hero (navy), card (sky), steps (blue), phone (navy), split (sky), route (blue)
 spec: {"tag","title","highlight","points":[maks 3],"cta",
        "obj": "box|plane|ship|coin|phone"   objek 3D utama,
-       "symbol": "¥|฿|$|RM|S$"              (untuk obj coin),
+       "symbol": "¥|HK$|฿|₫|RM"             (untuk obj coin),
        "chat": ["pertanyaan","jawaban"]      (untuk layout phone / obj phone),
-       "from": "CHINA", "to": "INDONESIA"   (untuk layout ticket)}
+       "from": "CHINA", "to": "INDONESIA"   (untuk layout route)}
 """
 import base64, html, json, os, subprocess, sys, tempfile
 
@@ -18,7 +18,7 @@ b64 = lambda p: base64.b64encode(open(os.path.join(HERE, p), "rb").read()).decod
 LOGO, LOGO_W = b64("assets/logo-transparan.png"), b64("assets/logo-transparan-putih.png")
 WA, IG = BRAND["whatsapp"]["nomor"], BRAND["ig"]
 NAVY, DEEP, BLUE, CYAN, SKY, GOLD = "#0A1F5C", "#061440", "#0B5ED7", "#3FC1FF", "#EAF3FF", "#FFC845"
-BG = {"hero": "navy", "card": "sky", "steps": "blue", "phone": "navy", "split": "sky", "ticket": "blue"}
+BG = {"hero": "navy", "card": "sky", "steps": "blue", "phone": "navy", "split": "sky", "route": "blue"}
 
 PATHS = {
     "plane": "M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z",
@@ -52,8 +52,10 @@ svg{{display:block}}
 .ft.n .l{{color:#9fb6e0}} .ft.n .nn{{color:#fff}}
 .tag{{display:inline-block;font-weight:800;font-size:27px;letter-spacing:4px;padding:14px 28px;border-radius:40px;text-transform:uppercase;
  background:linear-gradient(180deg,#6fd3ff,{CYAN});color:{DEEP};box-shadow:0 6px 0 #1f8fc7,0 14px 24px rgba(0,0,0,.25)}}
-.btn{{display:inline-flex;align-items:center;gap:14px;font-weight:800;font-size:32px;padding:18px 34px;border-radius:50px;color:#fff;
- background:linear-gradient(180deg,#4BE07F,#1FAE52);box-shadow:0 8px 0 #168a40,0 18px 30px rgba(0,0,0,.3)}}
+.btn{{display:inline-flex;align-items:center;gap:18px;font-weight:800;font-size:31px;padding:12px 14px 12px 30px;border-radius:18px;color:#fff;
+ border:3px solid {CYAN};background:rgba(63,193,255,.12);letter-spacing:.5px}}
+.btn:after{{content:'➜';display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:{CYAN};color:{DEEP};font-size:28px;box-shadow:0 5px 0 #1f8fc7}}
+.sky .btn{{color:{NAVY};border-color:{BLUE};background:rgba(11,94,215,.08)}} .sky .btn:after{{background:{BLUE};color:#fff;box-shadow:0 5px 0 {NAVY}}}
 """
 
 
@@ -154,19 +156,19 @@ def hero_obj(s, x, y, scale=1.0):
 # ---------------- layouts ----------------
 
 def hero(s):
-    pts = "".join(f'<li><span>✓</span>{esc(p)}</li>' for p in s.get("points", []))
+    pts = "".join(f'<li><span>◆</span>{esc(p)}</li>' for p in s.get("points", []))
     return f"""<style>
 .lg{{left:70px;top:60px;width:330px;height:110px;background:url(data:image/png;base64,{LOGO_W}) left center/contain no-repeat}}
 h1{{left:70px;right:70px;top:560px;color:#fff;font-weight:900;font-size:80px;line-height:1.02;text-shadow:{x3('#06123a',10)}}}
 h1 em{{display:block;font-style:normal;color:{CYAN};text-shadow:{x3('#1a6fa8',10)}}}
 ul{{left:70px;right:70px;top:880px;list-style:none;display:flex;gap:16px;flex-wrap:wrap}}
 li{{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:28px;padding:14px 22px;border-radius:22px;display:flex;gap:12px;align-items:center}}
-li span{{color:{CYAN};font-weight:900}}
+li span{{color:{CYAN};font-weight:900;font-size:20px}}
 .ctaw{{left:70px;top:1060px}}
 </style><div class="c navy"><div class="grid"></div><div class="a lg"></div><div class="a" style="left:70px;top:200px"><div class="tag">{esc(s.get("tag"))}</div></div>
 {hero_obj(s, 760, 330, 1.0)}
 <h1 class="a">{esc(s["title"])}<em>{esc(s.get("highlight"))}</em></h1><ul class="a">{pts}</ul>
-<div class="a ctaw"><div class="btn">💬 {esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("w")}</div>"""
+<div class="a ctaw"><div class="btn">{esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("w")}</div>"""
 
 
 def card(s):
@@ -182,7 +184,7 @@ def card(s):
 </style><div class="c sky"><div class="grid"></div><div class="a lg"></div><div class="a" style="left:70px;top:200px"><div class="tag">{esc(s.get("tag"))}</div></div>
 {hero_obj(s, 860, 470, 0.72)}
 <div class="a cd"><h1>{esc(s["title"])}<em>{esc(s.get("highlight"))}</em></h1>{pts}</div>
-<div class="a" style="left:70px;top:1075px"><div class="btn">💬 {esc(s.get("cta","Tanya dulu via WA"))}</div></div>{footer("n")}</div>"""
+<div class="a" style="left:70px;top:1075px"><div class="btn">{esc(s.get("cta","Tanya dulu via WA"))}</div></div>{footer("n")}</div>"""
 
 
 def steps(s):
@@ -201,7 +203,7 @@ h1 em{{display:inline-block;margin-top:18px;font-style:normal;color:#fff;backgro
 .sl{{width:290px;color:#fff;font-size:27px;font-weight:700;line-height:1.25;text-shadow:0 3px 10px rgba(0,0,0,.3)}}
 </style><div class="c blue"><div class="grid"></div><div class="a lg"></div><div class="a" style="right:70px;top:80px"><div class="tag">{esc(s.get("tag"))}</div></div>
 <h1 class="a">{esc(s["title"])}<br><em>{esc(s.get("highlight"))}</em></h1>{st}
-<div class="a" style="left:70px;top:1060px"><div class="btn">💬 {esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("w")}</div>"""
+<div class="a" style="left:70px;top:1060px"><div class="btn">{esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("w")}</div>"""
 
 
 def phone_l(s):
@@ -217,7 +219,7 @@ li:before{{content:'';position:absolute;left:0;top:6px;width:30px;height:30px;bo
 </style><div class="c navy"><div class="grid"></div><div class="a ring"></div><div class="a lg"></div><div class="a" style="left:70px;top:200px"><div class="tag">{esc(s.get("tag"))}</div></div>
 {phone(640, 260, s.get("chat"), 1.12)}
 <h1 class="a">{esc(s["title"])}<em>{esc(s.get("highlight"))}</em></h1><ul class="a">{pts}</ul>
-<div class="a" style="left:70px;top:1060px"><div class="btn">💬 {esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("w")}</div>"""
+<div class="a" style="left:70px;top:1060px"><div class="btn">{esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("w")}</div>"""
 
 
 def split(s):
@@ -232,36 +234,40 @@ h1 em{{display:block;font-style:normal;color:{BLUE}}}
 </style><div class="c sky"><div class="grid"></div><div class="a pn"></div><div class="a lg"></div><div class="a" style="left:70px;top:200px"><div class="tag">{esc(s.get("tag"))}</div></div>
 {hero_obj(s, 830, 600, 1.0)}
 <h1 class="a">{esc(s["title"])}<em>{esc(s.get("highlight"))}</em></h1><div class="a chs">{pts}</div>
-<div class="a" style="left:70px;top:1080px"><div class="btn">💬 {esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("n")}</div>"""
+<div class="a" style="left:70px;top:1080px"><div class="btn">{esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("n")}</div>"""
 
 
-def ticket(s):
-    pts = "".join(f"<li>{esc(p)}</li>" for p in s.get("points", []))
+def route(s):
+    """Rute: bola dunia 3D dengan busur rute + 2 pin."""
+    pts = "".join(f'<div class="rc"><i>{i+1:02d}</i>{esc(p)}</div>' for i, p in enumerate(s.get("points", [])))
     ic = "ship" if s.get("obj") == "ship" else "plane"
     return f"""<style>
 .lg{{left:70px;top:60px;width:330px;height:110px;background:url(data:image/png;base64,{LOGO_W}) left center/contain no-repeat}}
-h1{{left:70px;right:70px;top:210px;color:#fff;font-weight:900;font-size:70px;line-height:1.03;text-shadow:{x3('#0a3c94',9)}}}
-h1 em{{display:inline-block;margin-top:18px;font-style:normal;color:{NAVY};background:#fff;padding:4px 22px;border-radius:16px;box-shadow:0 10px 0 #9fc4ff;text-shadow:none}}
-.tk{{left:80px;top:520px;width:920px;height:480px;transform:perspective(1600px) rotateX(18deg) rotateZ(-3deg);background:#fff;border-radius:40px;
- box-shadow:0 14px 0 #c9dcff,0 26px 0 {NAVY},0 60px 80px rgba(0,0,0,.35)}}
-.tk:before,.tk:after{{content:'';position:absolute;top:170px;width:70px;height:70px;border-radius:50%;background:#1a5fd0}}
-.tk:before{{left:-35px}}.tk:after{{right:-35px}}
-.rt{{display:flex;align-items:center;justify-content:space-between;padding:46px 70px 0}}
-.rt .k{{font-size:22px;letter-spacing:4px;color:#7d8fb3;font-weight:700}} .rt .v{{font-size:58px;font-weight:900;color:{NAVY}}}
-.mid{{flex:1;display:flex;align-items:center;gap:10px;margin:0 26px}} .mid i{{flex:1;border-top:5px dashed {CYAN}}}
-.cut{{position:absolute;left:60px;right:60px;top:205px;border-top:4px dashed #c9dcff}}
-.hl{{position:absolute;left:70px;top:235px;font-size:46px;font-weight:900;color:{BLUE}}}
-ul{{position:absolute;left:70px;right:70px;top:310px;list-style:none}} li{{font-size:29px;font-weight:600;color:{NAVY};margin:8px 0}} li:before{{content:'✈ ';color:{CYAN}}}
+h1{{left:70px;right:70px;top:210px;color:#fff;font-weight:900;font-size:68px;line-height:1.03;text-shadow:{x3('#0a3c94',9)}}}
+h1 em{{display:block;font-style:normal;color:#bfe9ff}}
+.gl{{left:190px;top:430px;width:700px;height:700px;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#7fd6ff 0,#2a8cf0 30%,#0b4fc4 60%,#062a7a 100%);
+ box-shadow:inset -40px -50px 90px rgba(0,0,30,.55),0 40px 90px rgba(0,0,0,.4),0 0 0 14px rgba(255,255,255,.08)}}
+.gl svg{{position:absolute;inset:0}}
+.pin{{background:#fff;color:{NAVY};font-weight:900;font-size:30px;padding:12px 22px;border-radius:16px;box-shadow:0 7px 0 #9fc4ff,0 16px 30px rgba(0,0,0,.35);white-space:nowrap}}
+.pin:after{{content:'';position:absolute;left:50%;bottom:-16px;margin-left:-12px;border:12px solid transparent;border-top-color:#fff}}
+.rcs{{left:70px;right:70px;top:880px;display:flex;gap:14px}}
+.rc{{flex:1;background:rgba(6,20,64,.72);border:2px solid rgba(63,193,255,.5);border-radius:22px;padding:18px;color:#fff;font-size:25px;font-weight:700;line-height:1.25;backdrop-filter:blur(6px)}}
+.rc i{{display:block;font-style:normal;color:{CYAN};font-size:30px;font-weight:900;margin-bottom:6px}}
 </style><div class="c blue"><div class="grid"></div><div class="a lg"></div><div class="a" style="right:70px;top:80px"><div class="tag">{esc(s.get("tag"))}</div></div>
-<h1 class="a">{esc(s["title"])}<br><em>{esc(s.get("highlight"))}</em></h1>
-<div class="a tk"><div class="rt"><div><div class="k">DARI</div><div class="v">{esc(s.get("from","LUAR NEGERI"))}</div></div>
-<div class="mid"><i></i><svg width="80" height="80" viewBox="0 0 24 24" style="transform:rotate(90deg)"><path fill="{BLUE}" d="{PATHS[ic]}"/></svg><i></i></div>
-<div style="text-align:right"><div class="k">KE</div><div class="v">{esc(s.get("to","INDONESIA"))}</div></div></div>
-<div class="cut"></div><div class="hl">{esc(s.get("highlight2", s.get("tag","")))}</div><ul>{pts}</ul></div>
-<div class="a" style="left:70px;top:1065px"><div class="btn">💬 {esc(s.get("cta","Chat WA sekarang"))}</div></div>{footer("w")}</div>"""
+<h1 class="a">{esc(s["title"])}<em>{esc(s.get("highlight"))}</em></h1>
+<div class="a gl"><svg viewBox="0 0 700 700"><g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3">
+<ellipse cx="350" cy="350" rx="345" ry="120"/><ellipse cx="350" cy="350" rx="345" ry="250"/><ellipse cx="350" cy="350" rx="120" ry="345"/><ellipse cx="350" cy="350" rx="250" ry="345"/><line x1="5" y1="350" x2="695" y2="350"/></g>
+<path d="M150 330 Q350 60 560 300" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round"/>
+<circle cx="150" cy="330" r="16" fill="{CYAN}" stroke="#fff" stroke-width="6"/><circle cx="560" cy="300" r="16" fill="{CYAN}" stroke="#fff" stroke-width="6"/></svg>
+<div class="a" style="left:300px;top:110px;transform:rotate(70deg)">{icon3d(ic, 110, depth=8, rot=0)}</div></div>
+<div class="a pin" style="left:240px;top:670px">{esc(s.get("from","LUAR NEGERI"))}</div>
+<div class="a pin" style="left:640px;top:640px">{esc(s.get("to","INDONESIA"))}</div>
+<div class="a rcs">{pts}</div>
+<div class="a" style="left:70px;top:1070px"><div class="btn">{esc(s.get("cta","Konsultasi gratis via WA"))}</div></div>{footer("w")}</div>"""
 
 
-STYLES = {"hero": hero, "card": card, "steps": steps, "phone": phone_l, "split": split, "ticket": ticket}
+STYLES = {"hero": hero, "card": card, "steps": steps, "phone": phone_l, "split": split, "route": route}
 
 
 def render(style, spec, out):

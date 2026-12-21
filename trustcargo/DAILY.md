@@ -5,7 +5,7 @@ Repo ini publik: jangan commit token, harga, atau data pelanggan.
 
 - Akun: @trustcargo.id (IG + Threads). IG user id 17841466185559499.
 - WA (satu-satunya nomor): 0851-1391-8588, https://wa.me/6285113918588
-- Layanan (lihat `brand.json`): cargo import & jasa ekspedisi (udara/laut), jastip, penukaran uang (Baht, Yuan, USD, Ringgit, SGD, dll.), Alipay & WeChat Pay (top up / bantu bayar supplier China).
+- Layanan (lihat `brand.json`): cargo import & jasa ekspedisi (udara/laut), jastip, penukaran uang HANYA RMB, HKD, Baht (THB), VND, MYR, Alipay & WeChat Pay (top up / bantu bayar supplier China).
 - Token: `TRUST_IG_ACCESS_TOKEN`, `TRUST_THREADS_ACCESS_TOKEN`. JANGAN pakai token Best Cargo.
 
 ## Slot (WIB) = isi konten
@@ -17,14 +17,21 @@ Repo ini publik: jangan commit token, harga, atau data pelanggan.
 
 ## Desain: 6 layout 3D, WAJIB bergiliran
 - Jalankan `python3 -I trustcargo/next_layout.py` dan pakai `LAYOUT=` yang dicetak (jangan pilih sendiri).
-  Urutan: hero (navy) -> card (sky) -> steps (blue) -> phone (navy) -> split (sky) -> ticket (blue). 3 posting sehari = 1 baris grid IG yang serasi.
-- Pilih objek 3D (`obj`) yang cocok dengan topik: `box` (kargo/import), `plane` atau `ship` (ekspedisi/udara/laut/jastip), `coin` + `symbol` (฿ ¥ $ RM S$) untuk tukar uang/Alipay/WeChat Pay, `phone` + `chat` (pertanyaan & jawaban singkat) untuk FAQ/order. Layout `steps` tidak pakai obj (pakai 3 points sebagai langkah). Layout `ticket` pakai `from`, `to`, `highlight2`.
+  Urutan: hero (navy) -> card (sky) -> steps (blue) -> phone (navy) -> split (sky) -> route (blue). 3 posting sehari = 1 baris grid IG yang serasi.
+- Pilih objek 3D (`obj`) yang cocok dengan topik: `box` (kargo/import), `plane` atau `ship` (ekspedisi/udara/laut/jastip), `coin` + `symbol` (¥ HK$ ฿ ₫ RM) untuk tukar uang/Alipay/WeChat Pay, `phone` + `chat` (pertanyaan & jawaban singkat) untuk FAQ/order. Layout `steps` tidak pakai obj (pakai 3 points sebagai langkah). Layout `route` (bola dunia) pakai `from`, `to`.
 - Jangan pakai obj yang sama 2 posting berturut-turut.
 
 ## Hari besar
 Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** berisi ucapan hari besar itu tanpa jualan (title "Selamat <hari besar>", highlight kalimat hangat, points 2-3 doa/harapan singkat, cta "Salam hangat dari Trust Cargo"). Tetap pakai layout giliran. Slot siang & malam jalan seperti biasa.
 
+## WAJIB BEDA DARI BEST CARGO
+- Seluruh teks dan desain Trust Cargo harus berbeda dari Best Cargo. Sebelum menulis, baca 10 baris terakhir `automation/log.csv` (topik Best Cargo) dan JANGAN membuat judul, kalimat, atau sudut topik yang sama/mirip di hari yang sama.
+- Jangan pakai frasa khas Best Cargo: "Harga Termurah", "One Cargo for All Countries", "Kirim aman!", "Cek harga via WA/WhatsApp", "Order dari ...?", "Belanja dari ...? Kirim aman", "Tukar valas jadi gampang", "Kargo udara <negara>".
+- Gaya Trust Cargo: kata kunci "terpercaya", "bersaing", "konsultasi gratis", "tanpa pusing", "dibantu admin". Tagline: "Kirim, Titip, Tukar. Semua Terpercaya." CTA pakai variasi seperti "Konsultasi gratis via WA", "Tanya admin sekarang", "Cek kurs hari ini".
+- Jangan pakai warna kuning Best Cargo (#FFDE59) atau template Best Cargo (`automation/render_html.py`). Hanya `trustcargo/render.py`.
+
 ## Aturan konten
+- Mata uang yang dilayani HANYA RMB, HKD, Baht (THB), VND, MYR. JANGAN sebut SGD/S$, USD/$, atau mata uang lain.
 - Bahasa Indonesia santai. JANGAN tampilkan harga, ongkir, fee jastip, rate Alipay/WeChat Pay, atau angka kurs. Pakai "bersaing", ajak cek via WA.
 - Jangan klaim negara/rute/estimasi spesifik yang belum pasti; tulis "tanya rute & estimasi via WA".
 - Jangan ulangi topik yang ada di `trustcargo/log.csv` dalam 14 hari terakhir.

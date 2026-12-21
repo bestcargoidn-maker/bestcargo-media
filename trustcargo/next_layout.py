@@ -6,8 +6,8 @@ Usage: python3 -I trustcargo/next_layout.py   -> mencetak LAYOUT=<nama> dan WARN
 import csv, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SEQ = ["hero", "card", "steps", "phone", "split", "ticket"]
-COLOR = {"hero": "navy", "card": "sky", "steps": "blue", "phone": "navy", "split": "sky", "ticket": "blue"}
+SEQ = ["hero", "card", "steps", "phone", "split", "route"]
+COLOR = {"hero": "navy", "card": "sky", "steps": "blue", "phone": "navy", "split": "sky", "route": "blue"}
 
 rows = list(csv.DictReader(open(os.path.join(HERE, "log.csv"))))
 last = next((r["layout"] for r in reversed(rows) if r.get("layout") in SEQ), None)

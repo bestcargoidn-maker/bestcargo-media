@@ -1,0 +1,5 @@
+{"hook":"Ribet urus|barang & uang luar negeri?","scenes":[
+ {"tag":"Cargo Import","title":"Import barang dari China","sub":"Udara & laut, aman sampai tujuan","obj":"box"},
+ {"tag":"Tukar Uang","title":"Tukar Baht, Yuan, Ringgit","sub":"Juga HKD & VND, kurs bersaing","obj":"coin","symbol":"฿"},
+ {"tag":"Alipay & WeChat Pay","title":"Bayar supplier China","sub":"Top up & bayar, dibantu admin","obj":"phone","chat":["Kak, bisa bantu bayar pakai Alipay?","Bisa kak! Kirim QR-nya ya 🙏"]}],
+ "end":"1 tempat untuk semua kebutuhanmu","seed":3}
