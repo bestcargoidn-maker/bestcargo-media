@@ -2,7 +2,7 @@
 
 Diminta ELTON 21 Des 2026. Posting HANYA ke Instagram Story @trustcargo.id (tidak ke Threads, tidak ke feed).
 Mata uang HANYA: RMB, HKD, THB (Baht), MYR, VND. Angka = HARGA JUAL dari sheet kurs harian.
-Desain Trust Cargo sendiri (papan bandara split-flap 3D, biru/cyan). JANGAN pakai video/desain kurs Best Cargo.
+Desain Trust Cargo sendiri (papan bandara split-flap 3D, tema terang putih + ungu/cyan, musik orisinal `reels/musik_trust.py`). JANGAN pakai video/desain kurs Best Cargo.
 
 ## Langkah (dari root repo)
 1. Setup: `pip install playwright numpy` (pakai Chrome sistem `/usr/bin/google-chrome`).

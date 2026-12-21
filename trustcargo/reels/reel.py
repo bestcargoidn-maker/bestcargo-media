@@ -14,6 +14,24 @@ sys.path.insert(0, os.path.dirname(HERE))
 import render as R  # noqa: E402
 
 FPS, DUR = 30, 15.0
+VIO, MINT = "#7B61FF", "#22D3B6"
+# Tema video Trust Cargo: terang "aurora" (putih + gradasi cyan/ungu/mint), beda dari video Best Cargo yang navy/kuning.
+BLOBS = ('<div class="a blob" id="b1" style="left:-260px;top:-200px;width:900px;height:900px;background:radial-gradient(circle,#9be3ff 0,transparent 65%)"></div>'
+         '<div class="a blob" id="b2" style="left:420px;top:700px;width:1000px;height:1000px;background:radial-gradient(circle,#c9b8ff 0,transparent 65%)"></div>'
+         '<div class="a blob" id="b3" style="left:-200px;top:1300px;width:800px;height:800px;background:radial-gradient(circle,#a8f5e4 0,transparent 65%)"></div>')
+AURORA = f"""
+.c.aurora{{background:#F6F8FF}} .aurora .grid{{background-image:linear-gradient(rgba(123,97,255,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(123,97,255,.10) 2px,transparent 2px)}}
+.aurora #lg{{background-image:url(data:image/png;base64,{R.LOGO})}}
+.aurora .h,.aurora #hook,.aurora #et{{color:{R.NAVY};text-shadow:{R.x3('#c9d6ff',10,'rgba(60,60,140,.18)')}}}
+.aurora #hook em,.aurora .gr{{background:linear-gradient(90deg,{VIO},{R.CYAN});-webkit-background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 8px 0 #dcd3ff)}}
+.aurora .sub{{color:{VIO};text-shadow:none}}
+.aurora .tag{{background:linear-gradient(90deg,{VIO},{R.CYAN});color:#fff;box-shadow:0 6px 0 #5a44d6,0 14px 24px rgba(90,68,214,.25)}}
+.aurora #eig{{color:{R.NAVY}}} .aurora #svc span{{background:#fff;border-color:#dcd3ff;color:{R.NAVY};box-shadow:0 5px 0 #dcd3ff}}
+.aurora #elogo{{box-shadow:0 18px 0 #dcd3ff,0 40px 80px rgba(60,60,140,.25)}}
+.aurora #ewa{{background:linear-gradient(90deg,{VIO},{R.CYAN});box-shadow:0 14px 0 #5a44d6,0 40px 70px rgba(90,68,214,.35)}}
+.aurora #ewa .l{{color:#efeaff}}
+.blob{{filter:blur(10px);opacity:.9}}
+"""
 esc = R.esc
 
 
@@ -51,11 +69,11 @@ def page(spec):
 #svc span{{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);color:#fff;font-weight:800;font-size:32px;padding:14px 26px;border-radius:40px}}
 #flash{{left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;z-index:90}}
 .grid{{transform:perspective(900px) rotateX(60deg) translateY(700px) scale(2.6)}}
-"""
+""" + AURORA
     hook = esc(spec["hook"]).split("|")
     hook_html = hook[0] + (f"<em>{hook[1]}</em>" if len(hook) > 1 else "")
     svc = "".join(f"<span>{esc(x)}</span>" for x in spec.get("services", ["Cargo Import", "Jastip", "Tukar Uang", "Alipay", "WeChat Pay"]))
-    body = f"""<div class="c {spec.get("theme", "navy")}" id="c"><div class="grid" id="grid"></div><div class="a" id="lg"></div>
+    body = f"""<div class="c {spec.get("theme", "aurora")}" id="c">{BLOBS}<div class="grid" id="grid"></div><div class="a" id="lg"></div>
 <div class="a" id="hook">{hook_html}</div>{R.boxes(540, 1350, 1.1).replace('class="a"', 'class="a" id="hb"', 1)}
 {scenes}
 <div class="a" id="elogo"></div><div class="a" id="et">{esc(spec.get("end", "1 tempat untuk semua kebutuhanmu"))}</div>
@@ -71,7 +89,7 @@ function show(id,t,a,b,k){const el=$(id); if(!el) return; const i=P(t,a,.5), o=P
  el.style.opacity=Math.min(eo(i),1-o); el.style.transform=tr+` scale(${1-.1*o})`;}
 const S=[[3.2,6.6],[6.6,10],[10,13]];
 function render(t){
- $('grid').style.backgroundPosition=`0 ${t*120}px`;
+ $('grid').style.backgroundPosition=`0 ${t*120}px`; ['b1','b2','b3'].forEach((b,i)=>{const e=$(b); if(e) e.style.transform=`translate(${Math.sin(t*.6+i*2)*70}px,${Math.cos(t*.5+i)*60}px)`;});
  show('hook',t,.1,3.2,'pop'); show('hb',t,.5,3.2,'up');
  S.forEach((s,i)=>{show('o'+i,t,s[0],s[1],i%2?'left':'right'); show('t'+i,t,s[0]+.25,s[1],'up');
    const el=$('o'+i); if(el){const f=Math.sin((t-s[0])*2.2)*14; el.style.transform+=` translateY(${f}px) rotate(${Math.sin(t*1.3)*2}deg)`;}});
@@ -82,7 +100,7 @@ function render(t){
     return f"<!doctype html><html><head><meta charset=utf-8><style>{css}</style></head><body>{body}<script>{js}</script></body></html>"
 
 
-def capture(html, out, dur=DUR, seed=3, bpm=112):
+def capture(html, out, dur=DUR, seed=3, bpm=100):
     """HTML dengan fungsi JS render(t) -> MP4 1080x1920 + musik orisinal."""
     work = out + ".frames"; shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
     hp = os.path.abspath(work + "/page.html"); open(hp, "w").write(html)
@@ -99,7 +117,7 @@ def capture(html, out, dur=DUR, seed=3, bpm=112):
     if os.environ.get("ONLY"):
         return
     wav = work + "/m.wav"
-    subprocess.run([sys.executable, "-I", os.path.join(HERE, "music.py"), wav, str(dur), str(bpm), str(seed)], check=True)
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "musik_trust.py"), wav, str(dur), str(bpm), str(seed)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{work}/f%04d.jpg", "-i", wav,
                     "-af", f"afade=t=out:st={dur-1.5}:d=1.5", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
                     "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)

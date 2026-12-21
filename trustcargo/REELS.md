@@ -4,8 +4,8 @@ Diminta ELTON 21 Des 2026. Posting ke Instagram Reels + Threads (video) @trustca
 Repo publik: jangan commit token, harga, atau data pelanggan. Kerjakan hanya di `trustcargo/`.
 
 ## Aturan
-- 15 detik, 1080x1920, dibuat dengan `trustcargo/reels/reel.py` (objek 3D, musik orisinal dari `reels/music.py`). Contoh spec: `trustcargo/contoh/reel1.json`.
-- WAJIB beda dari Best Cargo (lihat `trustcargo/DAILY.md` bagian "WAJIB BEDA DARI BEST CARGO") dan beda dari Reels Trust Cargo sebelumnya: ganti hook, urutan & isi 3 scene, `obj` tiap scene, `theme` (navy/blue bergantian), `seed` musik (1-12, jangan sama dengan 2 Reels terakhir).
+- 15 detik, 1080x1920, dibuat dengan `trustcargo/reels/reel.py` (tema terang "aurora": putih + gradasi ungu #7B61FF / cyan / mint, objek 3D, musik orisinal tropical dari `reels/musik_trust.py`). JANGAN pakai latar navy gelap atau musik/engine Best Cargo (`automation/reels/`). Contoh spec: `trustcargo/contoh/reel1.json`.
+- WAJIB beda dari Best Cargo (lihat `trustcargo/DAILY.md` bagian "WAJIB BEDA DARI BEST CARGO") dan beda dari Reels Trust Cargo sebelumnya: ganti hook, urutan & isi 3 scene, `obj` tiap scene, `seed` musik (1-12, jangan sama dengan 2 Reels terakhir; seed genap = nuansa minor, ganjil = mayor).
 - Topik berputar (cek `trustcargo/reels/reels_log.csv`, jangan ulang dalam 4 minggu): cargo import China, jasa ekspedisi udara vs laut, jastip, tukar uang (HANYA RMB, HKD, Baht, VND, MYR), Alipay, WeChat Pay, cara order, tips packing, barang larangan, FAQ.
 - JANGAN tampilkan harga, ongkir, fee, rate, atau angka kurs. WA 0851-1391-8588 sudah ada di penutup video; wajib juga di caption.
 - Hari besar (`automation/data/hari_besar.csv`): Reels berisi ucapan hari besar saja, tanpa jualan.
