@@ -66,11 +66,12 @@ Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** be
 9. Tambah baris `trustcargo/log.csv`: `tanggal,slot,layout,topik,ig_id,threads_id` (threads_id = id bagian pertama), commit, push.
 10. Error token (kode 190/expired): laporkan bahwa token Trust Cargo perlu dibuat ulang di Meta for Developers. Maksimal 2 kali coba untuk error lain.
 
-## Iklan Reels (skrip siap; BELUM aktif sampai IG & Page Trust Cargo tersambung)
+## Iklan Reels (AKTIF sejak 22 Des 2026, jadwal harian 19.40 WIB)
 Aturan dari ELTON (22 Des 2026):
 - Posting/Reels ucapan hari besar TIDAK BOLEH diiklankan.
 - Iklan hanya untuk Reels, dan setiap Reels diiklankan MAKSIMAL 5 hari, lalu dihentikan.
 - Budget Trust Cargo: Rp80.000 per hari. Kampanye sendiri ("Trust Cargo Auto Boost") di akun iklan yang sama dengan Best Cargo. JANGAN ubah kampanye Best Cargo, jangan naikkan budget tanpa persetujuan ELTON.
 - Reels tukar uang, Alipay, WeChat Pay tidak diiklankan (mengikuti Best Cargo, yang tidak mengiklankan money changer).
 - Jalankan dari root repo: `python3 -I trustcargo/boost.py --check`, `--dry-run`, lalu tanpa opsi. Log: `trustcargo/boost_log.csv` (commit & push setelah berubah).
-- Env: META_ADS_TOKEN, META_AD_ACCOUNT_ID, TRUST_IG_ACCESS_TOKEN, TRUST_FB_PAGE_ID (ID Page Facebook Trust Cargo).
+- Env: META_ADS_TOKEN, META_AD_ACCOUNT_ID, TRUST_IG_ACCESS_TOKEN. Page Facebook Trust Cargo (1566009683270320) sudah ada di skrip.
+- IG @trustcargo.id dimiliki portofolio "Cargo Termurah Dan Terpercaya" dan dibagikan ke portofolio BestCargo. Jangan dipindahkan/dihapus: posting otomatis dan iklan bisa terputus.

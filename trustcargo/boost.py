@@ -1,7 +1,7 @@
 """Auto-boost the best recent Trust Cargo Reel, separately from Best Cargo (own campaign, own budget, same ad account).
 
 Usage: python3 -I trustcargo/boost.py [--dry-run | --check]
-Env: TRUST_IG_ACCESS_TOKEN (insights), META_ADS_TOKEN (ads_management), META_AD_ACCOUNT_ID (digits only), TRUST_FB_PAGE_ID
+Env: TRUST_IG_ACCESS_TOKEN (insights), META_ADS_TOKEN (ads_management), META_AD_ACCOUNT_ID (digits only)
 Rules:
 - One campaign "Trust Cargo Auto Boost" with campaign budget (CBO) = DAILY_BUDGET_IDR. Never higher.
 - Every BOOST_EVERY_DAYS days pick the best cargo REELS (only Reels, never feed posts) from the last 14 days (not a holiday greeting,
@@ -17,6 +17,7 @@ BOOST_EVERY_DAYS = 3
 MAX_BOOST_DAYS = 5                 # owner (22 Dec 2026): each Reel is advertised for at most 5 days
 CAMPAIGN = "Trust Cargo Auto Boost"
 IG_USERNAME = "trustcargo.id"
+PAGE_ID = os.environ.get("TRUST_FB_PAGE_ID") or "1566009683270320"  # Page "Trust Cargo - Jastip, Import & Money Changer" (public ID)
 WIB = dt.timezone(dt.timedelta(hours=7))
 IG = "https://graph.instagram.com/v23.0"
 FB = "https://graph.facebook.com/v23.0"
@@ -70,11 +71,8 @@ def check():
     accts = call("GET", f"{FB}/{acct}/connected_instagram_accounts", {"fields": "id,username", "access_token": tok})["data"]
     print("IG terhubung ke akun iklan:", [x.get("username") for x in accts] or "TIDAK ADA")
     print("@" + IG_USERNAME, "siap diiklankan:", "YA" if IG_USERNAME in [x.get("username") for x in accts] else "BELUM")
-    if not os.environ.get("TRUST_FB_PAGE_ID"):
-        print("Page: TRUST_FB_PAGE_ID belum diisi")
-        return
     try:
-        pg = call("GET", f"{FB}/{os.environ['TRUST_FB_PAGE_ID']}", {"fields": "name", "access_token": tok})
+        pg = call("GET", f"{FB}/{PAGE_ID}", {"fields": "name", "access_token": tok})
         print("Page:", pg.get("name"))
     except RuntimeError as e:
         print("Page tidak terbaca:", e)
@@ -136,7 +134,7 @@ def main():
     if DRY:
         return
 
-    tok, acct, page = os.environ["META_ADS_TOKEN"], "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", ""), os.environ["TRUST_FB_PAGE_ID"]
+    tok, acct, page = os.environ["META_ADS_TOKEN"], "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", ""), PAGE_ID
     cur = call("GET", f"{FB}/{acct}", {"fields": "currency", "access_token": tok}).get("currency")
     if cur != "IDR":
         raise RuntimeError(f"Mata uang akun iklan {cur}, bukan IDR. Boost dibatalkan supaya batas Rp100rb/hari tidak salah.")
