@@ -40,4 +40,5 @@ Setiap Reels HARUS beda template/gaya dan elemen visual dari Reels sebelumnya, s
 5. Commit & push mp4 ke `reels_out/`, URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/reels_out/<tanggal>.mp4`.
 6. `python3 -I automation/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt`.
 7. Catat di `automation/reels_log.csv` (tanggal,topik,ig_id,threads_id) dengan topik berformat `gaya | topik`, commit, push.
+   **Facebook (diminta ELTON 22 Des 2026: setiap postingan IG otomatis ikut ke Halaman Facebook):** setelah log di atas di-push, jalankan `python3 -I facebook/sync.py bestcargo`. Skrip menyalin postingan IG baru ke Halaman Best Cargo, termasuk yang diposting manual. Kalau `facebook/log_bestcargo.csv` berubah, commit dan push. "DILEWATI" berarti token belum dipasang: tidak apa-apa, sebutkan saja di ringkasan. Kalau Facebook gagal, JANGAN ulangi posting IG/Threads; coba skrip ini 1 kali lagi, lalu laporkan pesan error-nya.
 8. Error: maksimal 2 kali coba, lalu laporkan jelas di ringkasan.

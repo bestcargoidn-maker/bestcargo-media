@@ -19,4 +19,6 @@ Repo publik: jangan commit token, harga, atau data pelanggan. Kerjakan hanya di 
 5. Commit & push mp4. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/trustcargo/reels_out/$D.mp4` (cek 200).
 6. Caption IG `/tmp/ig.txt` (santai + WA + 8-12 hashtag, selalu #trustcargo #reels) dan Threads `/tmp/th.txt` (baris pertama `TOPIK: <daftar topik di DAILY.md>`, tanpa hashtag, tutup dengan pertanyaan).
 7. `python3 -I trustcargo/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt`.
-8. Catat `trustcargo/reels/reels_log.csv` (tanggal,topik,ig_id,threads_id), commit, push. Error: maksimal 2 kali coba lalu laporkan.
+8. Catat `trustcargo/reels/reels_log.csv` (tanggal,topik,ig_id,threads_id), commit, push.
+   **Facebook (diminta ELTON 22 Des 2026: setiap postingan IG otomatis ikut ke Halaman Facebook):** setelah log di atas di-push, jalankan `python3 -I facebook/sync.py trustcargo`. Skrip menyalin postingan IG baru ke Halaman Trust Cargo, termasuk yang diposting manual. Kalau `facebook/log_trustcargo.csv` berubah, commit dan push. "DILEWATI" berarti token belum dipasang: tidak apa-apa, sebutkan saja di ringkasan. Kalau Facebook gagal, JANGAN ulangi posting IG/Threads; coba skrip ini 1 kali lagi, lalu laporkan pesan error-nya. Skrip dan log ini boleh dipakai walau di luar folder `trustcargo/`.
+   Error: maksimal 2 kali coba lalu laporkan.

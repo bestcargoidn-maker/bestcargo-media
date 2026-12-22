@@ -41,4 +41,5 @@ Repo ini publik. Jangan pernah commit token, harga, atau data pelanggan.
 6. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/posts/<tanggal>.png`. Cek `curl -sI` sampai 200.
 7. `python3 -I automation/post.py <URL> /tmp/ig.txt /tmp/th.txt`.
 8. Tambah baris ke `automation/log.csv` (tanggal,topik,ig_id,threads_id), commit, push.
+   **Facebook (diminta ELTON 22 Des 2026: setiap postingan IG otomatis ikut ke Halaman Facebook):** setelah log di atas di-push, jalankan `python3 -I facebook/sync.py bestcargo`. Skrip menyalin postingan IG baru ke Halaman Best Cargo, termasuk yang diposting manual. Kalau `facebook/log_bestcargo.csv` berubah, commit dan push. "DILEWATI" berarti token belum dipasang: tidak apa-apa, sebutkan saja di ringkasan. Kalau Facebook gagal, JANGAN ulangi posting IG/Threads; coba skrip ini 1 kali lagi, lalu laporkan pesan error-nya.
 9. Kalau error token (kode 190 / expired), laporkan bahwa token perlu dibuat ulang di Meta for Developers. post.py menerima token IG jenis EAA (graph.facebook.com, akun IG 17841403530906197) maupun IGAA (graph.instagram.com).
