@@ -30,7 +30,7 @@ Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** be
 - Contoh kualitas: `trustcargo/hari_besar/2026-12-22-hari-ibu.html`, `trustcargo/hari_besar/2026-12-25-natal.html`. Ilustrasi & susunan harus beda dari ucapan sebelumnya.
 - Render: `python3 -I trustcargo/render_hari_besar.py trustcargo/hari_besar/<file>.html trustcargo/posts/$D-pagi.png`, LIHAT hasilnya dan rapikan bagian yang menumpuk/aneh.
 - Log: kolom layout = `hari-besar`. Caption IG & Threads juga santai, hashtag seputar hari itu + #trustcargo. Threads `TOPIK: Ekspedisi Terpercaya`, tanpa utas.
-- Slot siang & malam tetap jalan seperti biasa.
+- Ucapan hari besar HANYA 1x sehari (slot pagi). Slot siang & malam WAJIB konten biasa sesuai slotnya, tidak bertema hari besar dan tidak mengulang ucapan.
 
 ## WAJIB BEDA DARI BEST CARGO
 - Seluruh teks dan desain Trust Cargo harus berbeda dari Best Cargo. Sebelum menulis, baca 10 baris terakhir `automation/log.csv` (topik Best Cargo) dan JANGAN membuat judul, kalimat, atau sudut topik yang sama/mirip di hari yang sama.
