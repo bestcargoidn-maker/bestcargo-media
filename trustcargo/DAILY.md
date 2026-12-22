@@ -21,8 +21,16 @@ Repo ini publik: jangan commit token, harga, atau data pelanggan.
 - Pilih objek 3D (`obj`) yang cocok dengan topik: `box` (kargo/import), `plane` atau `ship` (ekspedisi/udara/laut/jastip), `coin` + `symbol` (¥ HK$ ฿ ₫ RM) untuk tukar uang/Alipay/WeChat Pay, `phone` + `chat` (pertanyaan & jawaban singkat) untuk FAQ/order. Layout `steps` tidak pakai obj (pakai 3 points sebagai langkah). Layout `route` (bola dunia) pakai `from`, `to`.
 - Jangan pakai obj yang sama 2 posting berturut-turut.
 
-## Hari besar
-Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** berisi ucapan hari besar itu tanpa jualan (title "Selamat <hari besar>", highlight kalimat hangat, points 2-3 doa/harapan singkat, cta "Salam hangat dari Trust Cargo"). Tetap pakai layout giliran. Slot siang & malam jalan seperti biasa.
+## Hari besar (WAJIB desain khusus, permintaan ELTON 22 Des 2026)
+Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** berisi ucapan hari besar itu, TANPA jualan.
+- Kalau sudah ada `trustcargo/hari_besar/<tanggal>-*.html`, pakai itu. Kalau belum, BUAT file HTML baru di sana.
+- Desain mengikuti hari itu: ilustrasi SVG ORISINAL buatan sendiri yang menggambarkan hari itu (mis. ibu memeluk anak untuk Hari Ibu, pohon natal & salju untuk Natal, kembang api untuk Tahun Baru, ketupat & masjid untuk Idulfitri, lampion untuk Imlek, bendera & pejuang untuk 17 Agustus). Warna ikut suasana harinya (boleh keluar dari palet biru). Judul pakai font tulisan tangan `Hand`, tanggal, 1 kalimat ucapan, logo kecil + WA lewat `{{FOOTER_LIGHT}}` / `{{FOOTER_DARK}}`.
+- DILARANG ikon kargo/pesawat/kapal/kardus/koin di ucapan hari besar. Jangan meniru gambar/logo/teks brand lain; hanya konsep.
+- Gaya teks santai, tidak formal (contoh: "Makasih ya, Bu, udah jadi tempat pulang paling nyaman. Sehat dan bahagia selalu! 💛").
+- Contoh kualitas: `trustcargo/hari_besar/2026-12-22-hari-ibu.html`, `trustcargo/hari_besar/2026-12-25-natal.html`. Ilustrasi & susunan harus beda dari ucapan sebelumnya.
+- Render: `python3 -I trustcargo/render_hari_besar.py trustcargo/hari_besar/<file>.html trustcargo/posts/$D-pagi.png`, LIHAT hasilnya dan rapikan bagian yang menumpuk/aneh.
+- Log: kolom layout = `hari-besar`. Caption IG & Threads juga santai, hashtag seputar hari itu + #trustcargo. Threads `TOPIK: Ekspedisi Terpercaya`, tanpa utas.
+- Slot siang & malam tetap jalan seperti biasa.
 
 ## WAJIB BEDA DARI BEST CARGO
 - Seluruh teks dan desain Trust Cargo harus berbeda dari Best Cargo. Sebelum menulis, baca 10 baris terakhir `automation/log.csv` (topik Best Cargo) dan JANGAN membuat judul, kalimat, atau sudut topik yang sama/mirip di hari yang sama.
@@ -32,7 +40,7 @@ Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** be
 
 ## Aturan konten
 - Mata uang yang dilayani HANYA RMB, HKD, Baht (THB), VND, MYR. JANGAN sebut SGD/S$, USD/$, atau mata uang lain.
-- Bahasa Indonesia santai. JANGAN tampilkan harga, ongkir, fee jastip, rate Alipay/WeChat Pay, atau angka kurs. Pakai "bersaing", ajak cek via WA.
+- Bahasa Indonesia santai, ngobrol, jangan terlalu formal. JANGAN tampilkan harga, ongkir, fee jastip, rate Alipay/WeChat Pay, atau angka kurs. Pakai "bersaing", ajak cek via WA.
 - Jangan klaim negara/rute/estimasi spesifik yang belum pasti; tulis "tanya rute & estimasi via WA".
 - Jangan ulangi topik yang ada di `trustcargo/log.csv` dalam 14 hari terakhir.
 - WA 0851-1391-8588 sudah otomatis di footer gambar; wajib juga di caption IG dan Threads.
