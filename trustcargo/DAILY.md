@@ -65,3 +65,9 @@ Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** be
 8. `python3 -I trustcargo/post.py <URL> /tmp/ig.txt /tmp/th.txt`.
 9. Tambah baris `trustcargo/log.csv`: `tanggal,slot,layout,topik,ig_id,threads_id` (threads_id = id bagian pertama), commit, push.
 10. Error token (kode 190/expired): laporkan bahwa token Trust Cargo perlu dibuat ulang di Meta for Developers. Maksimal 2 kali coba untuk error lain.
+
+## Iklan (kalau nanti iklan Trust Cargo diaktifkan; saat ini BELUM ada iklan Trust Cargo)
+Aturan dari ELTON (22 Des 2026), berlaku untuk Best Cargo dan Trust Cargo:
+- Posting ucapan hari besar TIDAK BOLEH diiklankan.
+- Iklan hanya untuk Reels, dan setiap Reels diiklankan MAKSIMAL 5 hari, lalu dihentikan.
+- Belum ada izin budget untuk iklan Trust Cargo. Jangan membuat iklan apa pun sebelum ELTON menyetujui budget-nya.
