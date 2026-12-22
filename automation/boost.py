@@ -6,12 +6,17 @@ Rules:
 - One campaign "Best Cargo Auto Boost" with campaign budget (CBO) = DAILY_BUDGET_IDR. Never higher.
 - Every BOOST_EVERY_DAYS days pick the best cargo REELS (only Reels, never feed posts) from the last 14 days (not a holiday greeting,
   not already boosted), pause the previous ad set, start a new ad set + ad for the winner.
+- Holiday greetings are never boosted. Each Reel is advertised for at most MAX_BOOST_DAYS days: every ad set gets an
+  end_time, so Meta stops it on time even if this script does not run.
 - State in boost_log.csv.
 """
 import csv, datetime as dt, json, os, sys, urllib.parse, urllib.request
 
 DAILY_BUDGET_IDR = 100000          # approved by owner: max Rp100.000 per day, total
 BOOST_EVERY_DAYS = 3
+MAX_BOOST_DAYS = 5                 # owner (22 Dec 2026): each Reel is advertised for at most 5 days
+CAMPAIGN = "Best Cargo Auto Boost"
+WIB = dt.timezone(dt.timedelta(hours=7))
 IG = "https://graph.instagram.com/v23.0"
 FB = "https://graph.facebook.com/v23.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -70,7 +75,37 @@ def check():
         print("PERINGATAN: mata uang bukan IDR, budget harus disesuaikan sebelum boost dijalankan.")
 
 
+def find_campaign(acct, tok):
+    camps = call("GET", f"{FB}/{acct}/campaigns", {"fields": "id,name,daily_budget,effective_status", "access_token": tok, "limit": 100})["data"]
+    return next((c for c in camps if c["name"] == CAMPAIGN), None)
+
+
+def enforce_max_days():
+    """Every active ad set in the campaign must end within MAX_BOOST_DAYS of its start."""
+    tok, acct = os.environ["META_ADS_TOKEN"], "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", "")
+    camp = find_campaign(acct, tok)
+    if not camp:
+        return
+    now = dt.datetime.now(WIB)
+    for a in call("GET", f"{FB}/{camp['id']}/adsets", {"fields": "id,name,effective_status,start_time,end_time", "access_token": tok, "limit": 100})["data"]:
+        if a["effective_status"] != "ACTIVE":
+            continue
+        limit = dt.datetime.strptime(a["start_time"], "%Y-%m-%dT%H:%M:%S%z") + dt.timedelta(days=MAX_BOOST_DAYS)
+        end = dt.datetime.strptime(a["end_time"], "%Y-%m-%dT%H:%M:%S%z") if a.get("end_time") else None
+        if now >= limit:
+            if not DRY:
+                call("POST", f"{FB}/{a['id']}", {"status": "PAUSED", "access_token": tok})
+            print(f"Sudah {MAX_BOOST_DAYS} hari, dihentikan: {a['name']}")
+            continue
+        if end is None or end > limit:
+            if not DRY:
+                call("POST", f"{FB}/{a['id']}", {"end_time": int(limit.timestamp()), "access_token": tok})
+            end = limit
+        print(f"Sedang jalan: {a['name']}, berhenti otomatis {end.astimezone(WIB):%Y-%m-%d %H:%M} WIB")
+
+
 def main():
+    enforce_max_days()
     boosts = read_csv(LOG)
     if boosts:
         last = dt.date.fromisoformat(boosts[-1]["tanggal"])
@@ -83,7 +118,8 @@ def main():
     cands = [r for r in read_csv(POSTLOG)
              if r["ig_id"] and r["ig_id"] not in boosted and r["tanggal"] not in holidays
              and dt.date.fromisoformat(r["tanggal"]) >= week_ago and "money" not in r["topik"].lower()
-             and "tukar" not in r["topik"].lower()]
+             and "tukar" not in r["topik"].lower()
+             and "hari besar" not in r["topik"].lower() and "ucapan" not in r["topik"].lower()]
     if not cands:
         print("Tidak ada Reels kargo baru yang layak di-boost; boost yang sedang jalan dibiarkan.")
         return
@@ -106,11 +142,10 @@ def main():
         raise RuntimeError("Akun IG @bestcargo.id belum terhubung ke akun iklan (Business Settings > Akun Instagram > Tetapkan akun iklan).")
 
     # campaign with hard cap (reuse if exists)
-    camps = call("GET", f"{FB}/{acct}/campaigns", {"fields": "id,name,daily_budget,effective_status", "access_token": tok, "limit": 100})["data"]
-    camp = next((c for c in camps if c["name"] == "Best Cargo Auto Boost"), None)
+    camp = find_campaign(acct, tok)
     if not camp:
         camp = call("POST", f"{FB}/{acct}/campaigns", {
-            "name": "Best Cargo Auto Boost", "objective": "OUTCOME_ENGAGEMENT", "status": "ACTIVE",
+            "name": CAMPAIGN, "objective": "OUTCOME_ENGAGEMENT", "status": "ACTIVE",
             "special_ad_categories": "[]", "daily_budget": DAILY_BUDGET_IDR,
             "bid_strategy": "LOWEST_COST_WITHOUT_CAP", "access_token": tok})
     elif int(camp.get("daily_budget") or 0) > DAILY_BUDGET_IDR:
@@ -123,6 +158,7 @@ def main():
 
     adset = call("POST", f"{FB}/{acct}/adsets", {
         "name": f"Boost {best['tanggal']} {best['topik']}"[:100], "campaign_id": camp["id"], "status": "ACTIVE",
+        "end_time": int((dt.datetime.now(WIB) + dt.timedelta(days=MAX_BOOST_DAYS)).timestamp()),
         "billing_event": "IMPRESSIONS", "optimization_goal": "POST_ENGAGEMENT", "destination_type": "ON_POST",
         "promoted_object": json.dumps({"page_id": page}),
         "targeting": json.dumps({"geo_locations": {"countries": ["ID"]}, "age_min": 20, "age_max": 55,
