@@ -12,7 +12,8 @@ Rules:
 """
 import csv, datetime as dt, json, os, sys, urllib.parse, urllib.request
 
-DAILY_BUDGET_IDR = 100000          # approved by owner: max Rp100.000 per day, total
+DAILY_BUDGET_IDR = 57000           # owner (23 Dec 2026): Meta may spend up to 75% over the daily budget on one day,
+                                   # so 57.000 x 1,75 = 99.750 keeps real spend under the approved max Rp100.000 per day
 BOOST_EVERY_DAYS = 3
 MAX_BOOST_DAYS = 5                 # owner (22 Dec 2026): each Reel is advertised for at most 5 days
 CAMPAIGN = "Best Cargo Auto Boost"
@@ -133,7 +134,7 @@ def main():
     tok, acct, page = os.environ["META_ADS_TOKEN"], "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", ""), os.environ["FB_PAGE_ID"]
     cur = call("GET", f"{FB}/{acct}", {"fields": "currency", "access_token": tok}).get("currency")
     if cur != "IDR":
-        raise RuntimeError(f"Mata uang akun iklan {cur}, bukan IDR. Boost dibatalkan supaya batas Rp100rb/hari tidak salah.")
+        raise RuntimeError(f"Mata uang akun iklan {cur}, bukan IDR. Boost dibatalkan supaya batas budget harian tidak salah.")
     ig_user = os.environ.get("IG_USER_ID")
     if not ig_user:  # works with ads_management alone (no pages_read_engagement needed)
         accts = call("GET", f"{FB}/{acct}/connected_instagram_accounts", {"fields": "id,username", "access_token": tok})["data"]
