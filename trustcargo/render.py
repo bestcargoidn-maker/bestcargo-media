@@ -260,7 +260,7 @@ h1 em{{display:block;font-style:normal;color:#bfe9ff}}
 <ellipse cx="350" cy="350" rx="345" ry="120"/><ellipse cx="350" cy="350" rx="345" ry="250"/><ellipse cx="350" cy="350" rx="120" ry="345"/><ellipse cx="350" cy="350" rx="250" ry="345"/><line x1="5" y1="350" x2="695" y2="350"/></g>
 <path d="M150 330 Q350 60 560 300" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round"/>
 <circle cx="150" cy="330" r="16" fill="{CYAN}" stroke="#fff" stroke-width="6"/><circle cx="560" cy="300" r="16" fill="{CYAN}" stroke="#fff" stroke-width="6"/></svg>
-<div class="a" style="left:300px;top:110px;transform:rotate(70deg)">{icon3d(ic, 110, depth=8, rot=0)}</div></div>
+<div class="a" style="left:300px;top:110px;transform:rotate({0 if ic == "ship" else 70}deg)">{icon3d(ic, 110, depth=8, rot=0)}</div></div>
 <div class="a pin" style="left:240px;top:670px">{esc(s.get("from","LUAR NEGERI"))}</div>
 <div class="a pin" style="left:640px;top:640px">{esc(s.get("to","INDONESIA"))}</div>
 <div class="a rcs">{pts}</div>
