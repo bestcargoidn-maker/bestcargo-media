@@ -1,15 +1,15 @@
-tanggal,slot,layout,topik,ig_id,threads_id
-2026-12-21,malam,lama,Kenalan Trust Cargo (3 layanan),18115355834225214,18192728176423872
-2026-12-21,uji,hero,Uji desain 3D: import barang dari China,18174320266465890,
-2026-12-22,pagi,card,Ucapan Hari Ibu: titip rindu untuk Ibu (obj plane),18420885568088399,18199309471399935
-2026-12-22,pagi-ulang,hari-besar,Ucapan Hari Ibu v2 (ilustrasi ibu & anak),18666244486005248,18145119364630539
-2026-12-22,siang,steps,Cargo import tanpa pusing (3 langkah),18398648095226742,18118694285130717
-2026-12-22,malam,phone,FAQ: alur jastip untuk yang baru pertama kali,18010889202043574,18023543855975248
-2026-12-23,pagi,split,Tips: 3 barang sensitif sebelum kirim (baterai/parfum/cairan; obj plane),18385336756241528,18127701140066417
-2026-12-23,siang,route,Jastip: titip barang wishlist luar negeri (obj ship) [IG susulan 16.55],18014628941779923,17957307312346603
-2026-12-23,malam,hero,FAQ: barang sampai kapan (3 penentu estimasi; obj box),17924704224534579,18109728026371985
-2026-12-24,pagi,card,Tips: tukar uang sebelum ke luar negeri (3 hal; obj coin ฿),18159211096550012,18038175302675693
-2026-12-24,siang,steps,"Tukar uang: butuh Yuan, Ringgit, atau Dong (3 langkah dibantu admin)",18000423579109978,18117977669138486
-2026-12-24,malam,phone,FAQ: baru pertama kirim barang (3 info yang disiapkan; obj phone),18005226993108109,18156822265538238
-2026-12-25,pagi,hari-besar,Ucapan Natal (ilustrasi pohon natal & manusia salju),18123215881811677,17959257804082768
-2026-12-25,siang,split,"Alipay: checkout macet di saldo, isi saldo dibantu admin (obj coin ¥)",18152412628571233,18142742188652307
+tanggal,slot,layout,topik,ig_id,threads_id,warna,obj
+2026-12-21,malam,lama,Kenalan Trust Cargo (3 layanan),18115355834225214,18192728176423872,,
+2026-12-21,uji,hero,Uji desain 3D: import barang dari China,18174320266465890,,navy,box
+2026-12-22,pagi,card,Ucapan Hari Ibu: titip rindu untuk Ibu (obj plane),18420885568088399,18199309471399935,sky,plane
+2026-12-22,pagi-ulang,hari-besar,Ucapan Hari Ibu v2 (ilustrasi ibu & anak),18666244486005248,18145119364630539,,
+2026-12-22,siang,steps,Cargo import tanpa pusing (3 langkah),18398648095226742,18118694285130717,blue,
+2026-12-22,malam,phone,FAQ: alur jastip untuk yang baru pertama kali,18010889202043574,18023543855975248,navy,phone
+2026-12-23,pagi,split,Tips: 3 barang sensitif sebelum kirim (baterai/parfum/cairan; obj plane),18385336756241528,18127701140066417,sky,plane
+2026-12-23,siang,route,Jastip: titip barang wishlist luar negeri (obj ship) [IG susulan 16.55],18014628941779923,17957307312346603,blue,ship
+2026-12-23,malam,hero,FAQ: barang sampai kapan (3 penentu estimasi; obj box),17924704224534579,18109728026371985,navy,box
+2026-12-24,pagi,card,Tips: tukar uang sebelum ke luar negeri (3 hal; obj coin ฿),18159211096550012,18038175302675693,sky,coin
+2026-12-24,siang,steps,"Tukar uang: butuh Yuan, Ringgit, atau Dong (3 langkah dibantu admin)",18000423579109978,18117977669138486,blue,
+2026-12-24,malam,phone,FAQ: baru pertama kirim barang (3 info yang disiapkan; obj phone),18005226993108109,18156822265538238,navy,phone
+2026-12-25,pagi,hari-besar,Ucapan Natal (ilustrasi pohon natal & manusia salju),18123215881811677,17959257804082768,,
+2026-12-25,siang,split,"Alipay: checkout macet di saldo, isi saldo dibantu admin (obj coin ¥)",18152412628571233,18142742188652307,sky,coin

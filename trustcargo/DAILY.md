@@ -12,14 +12,16 @@ Repo ini publik: jangan commit token, harga, atau data pelanggan.
 | Slot | Jam | Isi |
 |---|---|---|
 | pagi | 08.00 | Edukasi/tips: cara jastip, barang larangan, tips packing, berat volume, udara vs laut, tips tukar uang sebelum ke luar negeri, cara aman bayar supplier China |
-| siang | 12.00 | Promo layanan, putar bergantian (lihat slot siang terakhir di log.csv): Cargo import -> Jastip -> Tukar uang (Baht/Yuan/dll.) -> Alipay -> WeChat Pay -> Jasa ekspedisi |
+| siang | 12.00 | Promo layanan, pakai `LAYANAN=` dari next_layout.py (kata pertama kolom topik log = nama layanan itu). Urutan putar: Cargo import -> Jastip -> Tukar uang (Baht/Yuan/dll.) -> Alipay -> WeChat Pay -> Jasa ekspedisi |
 | malam | 19.00 | Kepercayaan/FAQ: kenapa Trust Cargo, cara order, berapa lama sampai, keamanan barang & uang, alur jastip, pertanyaan pelanggan |
 
-## Desain: 6 layout 3D, WAJIB bergiliran
-- Jalankan `python3 -I trustcargo/next_layout.py` dan pakai `LAYOUT=` yang dicetak (jangan pilih sendiri).
-  Urutan: hero (navy) -> card (sky) -> steps (blue) -> phone (navy) -> split (sky) -> route (blue). 3 posting sehari = 1 baris grid IG yang serasi.
-- Pilih objek 3D (`obj`) yang cocok dengan topik: `box` (kargo/import), `plane` atau `ship` (ekspedisi/udara/laut/jastip), `coin` + `symbol` (¥ HK$ ฿ ₫ RM) untuk tukar uang/Alipay/WeChat Pay, `phone` + `chat` (pertanyaan & jawaban singkat) untuk FAQ/order. Layout `steps` tidak pakai obj (pakai 3 points sebagai langkah). Layout `route` (bola dunia) pakai `from`, `to`.
-- Jangan pakai obj yang sama 2 posting berturut-turut.
+## Desain: 24 layout x 29 objek, TIDAK BOLEH DOBEL (permintaan ELTON 25 Des 2026)
+ELTON: "jangan ada design yang ke double", "setiap hari template, dan elementnya selalu berbeda beda, namun warnanya tetap sama", "identitas warna tetap seperti kita", "jangan ada postingan yang sama antara best dan trust, di hari yang sama".
+- Jalankan `python3 -I trustcargo/next_layout.py <SLOT>`. Pakai `LAYOUT=` dan `WARNA=` yang dicetak (jangan pilih sendiri). Layout tidak berulang dalam 18 posting, objek tidak berulang dalam 8 posting, warna navy -> sky -> blue.
+- `obj`: pilih dari daftar `OBJEK` yang dicetak, WAJIB cocok dengan topik (mis. tukar uang -> `uang`/`dompet`/`paspor`, packing -> `kardus`/`lakban`, FAQ waktu -> `jam`/`kalender`). `coin` perlu `symbol` (¥ HK$ ฿ ₫ RM), `phone` perlu `chat`, layout `route` perlu `from`, `to`, layout `steps` memakai `"obj":"-"`.
+- `render.py` MENOLAK gambar yang melanggar. Kalau ditolak, ikuti hasil next_layout.py; jangan pakai `--uji` untuk posting asli dan jangan mengubah log untuk melewatinya.
+- Isi 3 points selalu. Di layout `cari` dan `laptop`, title dan highlight tampil terpisah, jadi keduanya harus tetap masuk akal sendiri-sendiri.
+- Warna tetap identitas Trust Cargo (navy, biru, cyan, sky; emas hanya aksen).
 
 ## Hari besar (WAJIB desain khusus, permintaan ELTON 22 Des 2026)
 Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** berisi ucapan hari besar itu, TANPA jualan.
@@ -29,11 +31,11 @@ Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** be
 - Gaya teks santai, tidak formal (contoh: "Makasih ya, Bu, udah jadi tempat pulang paling nyaman. Sehat dan bahagia selalu! 💛").
 - Contoh kualitas: `trustcargo/hari_besar/2026-12-22-hari-ibu.html`, `trustcargo/hari_besar/2026-12-25-natal.html`. Ilustrasi & susunan harus beda dari ucapan sebelumnya.
 - Render: `python3 -I trustcargo/render_hari_besar.py trustcargo/hari_besar/<file>.html trustcargo/posts/$D-pagi.png`, LIHAT hasilnya dan rapikan bagian yang menumpuk/aneh.
-- Log: kolom layout = `hari-besar`. Caption IG & Threads juga santai, hashtag seputar hari itu + #trustcargo. Threads `TOPIK: Ekspedisi Terpercaya`, tanpa utas.
+- Log: kolom layout = `hari-besar`, warna = `WARNA=` dari next_layout.py, obj kosong. Caption IG & Threads juga santai, hashtag seputar hari itu + #trustcargo. Threads `TOPIK: Ekspedisi Terpercaya`, tanpa utas.
 - Ucapan hari besar HANYA 1x sehari (slot pagi). Slot siang & malam WAJIB konten biasa sesuai slotnya, tidak bertema hari besar dan tidak mengulang ucapan.
 
 ## WAJIB BEDA DARI BEST CARGO
-- Seluruh teks dan desain Trust Cargo harus berbeda dari Best Cargo. Sebelum menulis, baca 10 baris terakhir `automation/log.csv` (topik Best Cargo) dan JANGAN membuat judul, kalimat, atau sudut topik yang sama/mirip di hari yang sama.
+- Seluruh teks dan desain Trust Cargo harus berbeda dari Best Cargo. Sebelum menulis, lihat `BEST_CARGO_HARI_INI=` dari next_layout.py (termasuk rencana yang belum tayang) dan baca 10 baris terakhir `automation/log.csv` (topik Best Cargo). Semua slot memakai layanan/sudut bahasan yang BERBEDA dari Best Cargo hari itu, dan JANGAN membuat judul, kalimat, atau sudut topik yang sama/mirip di hari yang sama.
 - Jangan pakai frasa khas Best Cargo: "Harga Termurah", "One Cargo for All Countries", "Kirim aman!", "Cek harga via WA/WhatsApp", "Order dari ...?", "Belanja dari ...? Kirim aman", "Tukar valas jadi gampang", "Kargo udara <negara>".
 - Gaya Trust Cargo: kata kunci "terpercaya", "bersaing", "konsultasi gratis", "tanpa pusing", "dibantu admin". Tagline: "Kirim, Titip, Tukar. Semua Terpercaya." CTA pakai variasi seperti "Konsultasi gratis via WA", "Tanya admin sekarang", "Cek kurs hari ini".
 - Jangan pakai warna kuning Best Cargo (#FFDE59) atau template Best Cargo (`automation/render_html.py`). Hanya `trustcargo/render.py`.
@@ -55,15 +57,15 @@ Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** be
 
 ## Langkah (jalankan dari root repo; SLOT = pagi|siang|malam dari perintah jadwal)
 1. `D=$(TZ=Asia/Jakarta date +%F)`. Kalau ada baris yang diawali `$D,<SLOT>,` di `trustcargo/log.csv`, berhenti (jangan dobel).
-2. `python3 -I trustcargo/next_layout.py` -> LAYOUT.
+2. `python3 -I trustcargo/next_layout.py <SLOT>` -> LAYOUT, WARNA, daftar OBJEK.
 3. Tulis spec `/tmp/spec.json`: `{"tag","title","highlight","points"(maks 3, pendek),"cta","obj",...}`. Title maks ~6 kata, highlight maks ~4 kata, tiap point maks ~6 kata.
-4. `python3 -I trustcargo/render.py <LAYOUT> /tmp/spec.json trustcargo/posts/$D-<SLOT>.png`. LIHAT gambarnya; kalau teks terpotong/menumpuk/menabrak objek, pendekkan lalu render ulang.
+4. `python3 -I trustcargo/render.py <LAYOUT> /tmp/spec.json trustcargo/posts/$D-<SLOT>.png --warna <WARNA>`. LIHAT gambarnya; kalau teks terpotong/menumpuk/menabrak objek, pendekkan lalu render ulang.
 5. Caption IG `/tmp/ig.txt`: santai, 3-6 baris, tutup dengan "📲 Chat WA 0851-1391-8588 (wa.me/6285113918588)" + 8-12 hashtag relevan (selalu #trustcargo; contoh: #cargoimport #jasaekspedisi #jastip #alipay #wechatpay #tukarbaht #moneychanger #importchina #kirimbarang).
    Threads `/tmp/th.txt` sesuai aturan Threads di atas.
 6. `git add trustcargo/posts/$D-<SLOT>.png && git commit -m "trustcargo $D <SLOT>" && git push origin main` (kalau ditolak: `git pull --rebase origin main`, lalu push lagi).
 7. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/trustcargo/posts/$D-<SLOT>.png`. Cek `curl -sI` sampai 200.
 8. `python3 -I trustcargo/post.py <URL> /tmp/ig.txt /tmp/th.txt`.
-9. Tambah baris `trustcargo/log.csv`: `tanggal,slot,layout,topik,ig_id,threads_id` (threads_id = id bagian pertama), commit, push.
+9. Tambah baris `trustcargo/log.csv`: `tanggal,slot,layout,topik,ig_id,threads_id,warna,obj` (threads_id = id bagian pertama), commit, push.
    **Facebook (diminta ELTON 22 Des 2026: setiap postingan IG otomatis ikut ke Halaman Facebook):** setelah log di atas di-push, jalankan `python3 -I facebook/sync.py trustcargo`. Skrip menyalin postingan IG baru ke Halaman Trust Cargo, termasuk yang diposting manual. Kalau `facebook/log_trustcargo.csv` berubah, commit dan push. "DILEWATI" berarti token belum dipasang: tidak apa-apa, sebutkan saja di ringkasan. Kalau Facebook gagal, JANGAN ulangi posting IG/Threads; coba skrip ini 1 kali lagi, lalu laporkan pesan error-nya. Skrip dan log ini boleh dipakai walau di luar folder `trustcargo/`.
 10. Error token (kode 190/expired): laporkan bahwa token Trust Cargo perlu dibuat ulang di Meta for Developers. Maksimal 2 kali coba untuk error lain.
 

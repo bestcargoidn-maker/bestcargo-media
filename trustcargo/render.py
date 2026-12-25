@@ -1,17 +1,20 @@
-"""Render Trust Cargo feed images (1080x1350) with 3D effects (HTML/CSS 3D + headless Chrome).
+"""Render gambar feed Trust Cargo (1080x1350): 24 layout x 29 objek, warna navy | sky | blue.
 
-Usage: python3 -I trustcargo/render.py <layout> spec.json out.png
-Layouts (bergiliran lewat next_layout.py, warna latar navy -> sky -> blue supaya grid serasi):
-  hero (navy), card (sky), steps (blue), phone (navy), split (sky), route (blue)
-spec: {"tag","title","highlight","points":[maks 3],"cta",
-       "obj": "box|plane|ship|coin|phone"   objek 3D utama,
+Usage: python3 -I trustcargo/render.py <layout> spec.json out.png --warna <navy|sky|blue> [--uji]
+  LAYOUT dan WARNA dari `python3 -I trustcargo/next_layout.py <slot>`. Render DITOLAK kalau layout/objek/warna melanggar
+  aturan anti-dobel (lihat next_layout.py). --uji melewati pengecekan, hanya untuk contoh yang tidak diposting.
+spec: {"tag","title","highlight","points":[3 poin],"cta",
+       "obj": salah satu dari OBJEK= yang dicetak next_layout.py,
        "symbol": "¥|HK$|฿|₫|RM"             (untuk obj coin),
        "chat": ["pertanyaan","jawaban"]      (untuk layout phone / obj phone),
        "from": "CHINA", "to": "INDONESIA"   (untuk layout route)}
+Layout lama (warna tetap): hero, card, steps, phone, split, route. Layout baru: layout_baru.py. Objek baru: objek.py.
 """
 import base64, html, json, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import layout_baru, objek
 BRAND = json.load(open(os.path.join(HERE, "brand.json")))
 FONT = os.path.join(HERE, "assets/fonts/Montserrat.ttf")
 b64 = lambda p: base64.b64encode(open(os.path.join(HERE, p), "rb").read()).decode()
@@ -52,7 +55,7 @@ svg{{display:block}}
 .ft.n .l{{color:#9fb6e0}} .ft.n .nn{{color:#fff}}
 .tag{{display:inline-block;font-weight:800;font-size:27px;letter-spacing:4px;padding:14px 28px;border-radius:40px;text-transform:uppercase;
  background:linear-gradient(180deg,#6fd3ff,{CYAN});color:{DEEP};box-shadow:0 6px 0 #1f8fc7,0 14px 24px rgba(0,0,0,.25)}}
-.btn{{display:inline-flex;align-items:center;gap:18px;font-weight:800;font-size:31px;padding:12px 14px 12px 30px;border-radius:18px;color:#fff;
+.btn{{white-space:nowrap;display:inline-flex;align-items:center;gap:18px;font-weight:800;font-size:31px;padding:12px 14px 12px 30px;border-radius:18px;color:#fff;
  border:3px solid {CYAN};background:rgba(63,193,255,.12);letter-spacing:.5px}}
 .btn:after{{content:'➜';display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:{CYAN};color:{DEEP};font-size:28px;box-shadow:0 5px 0 #1f8fc7}}
 .sky .btn{{color:{NAVY};border-color:{BLUE};background:rgba(11,94,215,.08)}} .sky .btn:after{{background:{BLUE};color:#fff;box-shadow:0 5px 0 {NAVY}}}
@@ -129,7 +132,7 @@ def coins(x, y, sym="¥", s=1.0):
 
 
 def phone(x, y, chat, s=1.0, ry=-22):
-    q, a = (chat + ["", ""])[:2] if chat else ("Kak, bisa kirim barang dari luar negeri?", "Bisa kak! Cek harga langsung di sini ya 😊")
+    q, a = (chat + ["", ""])[:2] if chat else ("Kak, bisa kirim barang dari luar negeri?", "Bisa kak! Admin bantu cek dulu ya 😊")
     bub = lambda t, me: (f'<div style="align-self:{"flex-end" if me else "flex-start"};max-width:78%;background:{"#DCF8C6" if me else "#fff"};'
                          f'border-radius:22px;padding:16px 20px;font:600 {int(26*s)}px/1.3 M;color:#1b2b4a;box-shadow:0 3px 8px rgba(0,0,0,.12)">{esc(t)}</div>')
     W, H = int(330 * s), int(640 * s)
@@ -148,6 +151,9 @@ def hero_obj(s, x, y, scale=1.0):
         return coins(x, y, s.get("symbol", "¥"), scale)
     if o == "phone":
         return phone(x - 160 * scale, y - 320 * scale, s.get("chat"), scale)
+    if o in objek.OBJEK:
+        S = 480 * scale
+        return ob(s, x - S / 2, y - S / 2, S)
     if o in PATHS:
         return f'<div class="a" style="left:{x-200*scale}px;top:{y-220*scale}px">{icon3d(o, int(400*scale))}</div>'
     return boxes(x, y, scale)
@@ -267,12 +273,56 @@ h1 em{{display:block;font-style:normal;color:#bfe9ff}}
 <div class="a" style="left:70px;top:1070px"><div class="btn">{esc(s.get("cta","Konsultasi gratis via WA"))}</div></div>{footer("w")}</div>"""
 
 
+def logo(w, x, y, W=330):
+    return f'<div class="a" style="left:{x}px;top:{y}px;width:{W}px;height:{W//3}px;background:url(data:image/png;base64,{LOGO if w == "sky" else LOGO_W}) left center/contain no-repeat"></div>'
+
+
+def tag(s, pos=None):
+    d = f'<div class="tag">{esc(s.get("tag"))}</div>'
+    return f'<div class="a" style="{pos};z-index:5">{d}</div>' if pos else d
+
+
+def btn(s, pos, small=False, solid=False):
+    st = ("zoom:.86;" if small else "") + (f"background:{BLUE};color:#fff;border-color:{CYAN};box-shadow:0 10px 24px rgba(0,0,0,.3);" if solid else "")
+    return f'<div class="a" style="{pos};z-index:6"><div class="btn" style="{st}">{esc(s.get("cta", "Konsultasi gratis via WA"))}</div></div>'
+
+
+def ob(s, x, y, S):
+    """Objek utama di kotak S x S (x, y = pojok kiri atas)."""
+    o = s.get("obj", "kardus")
+    if o in objek.OBJEK:
+        inner = objek.OBJEK[o]()
+    elif o == "coin":
+        k = S / 600; inner = coins(S / 2, S / 2 + 70 * k, s.get("symbol", "¥"), k)
+    elif o == "phone":
+        k = S / 720; inner = phone(S / 2 - 165 * k, S / 2 - 320 * k, s.get("chat"), k)
+    elif o in PATHS:
+        inner = icon3d(o, int(S * .94), side="#7fb0f5")
+    else:
+        inner = boxes(S / 2, S / 2, S / 560)
+    return f'<div class="a" style="left:{x}px;top:{y}px;width:{S}px;height:{S}px;z-index:4;filter:drop-shadow(0 22px 20px rgba(0,0,0,.28))">{inner}</div>'
+
+
+# Kecilkan huruf elemen .fit sampai muat di kotaknya (minimal 20px).
+FIT_JS = """<script>document.fonts.ready.then(()=>{document.querySelectorAll('.fit').forEach(e=>{let f=parseFloat(getComputedStyle(e).fontSize);
+const over=()=>{return e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2};
+while(over()&&f>20){f-=1;e.style.fontSize=f+'px'}})})</script>"""
+
 STYLES = {"hero": hero, "card": card, "steps": steps, "phone": phone_l, "split": split, "route": route}
+SEMUA_LAYOUT = list(STYLES) + list(layout_baru.LAYOUT)
 
 
-def render(style, spec, out):
-    doc = "<!doctype html><html><head><meta charset='utf-8'><style>%s</style></head><body>%s</body></html>" % (
-        BASE_CSS, STYLES[style](spec))
+def isi(style, spec, warna=None):
+    if style in STYLES:
+        return STYLES[style](spec)
+    w = warna or "navy"
+    return (f'<style>h1{{font-weight:900;line-height:1.04}}h1 em{{font-style:normal}}</style><div class="c {w}"><div class="grid"></div>'
+            + layout_baru.LAYOUT[style](spec, w, sys.modules[__name__]) + footer(layout_baru.T[w]["ft"]) + "</div>")
+
+
+def render(style, spec, out, warna=None):
+    doc = "<!doctype html><html><head><meta charset='utf-8'><style>%s</style></head><body>%s%s</body></html>" % (
+        BASE_CSS, isi(style, spec, warna), FIT_JS)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(doc)
     subprocess.run([os.environ.get("CHROME", "google-chrome"), "--headless=new", "--no-sandbox", "--hide-scrollbars",
@@ -283,4 +333,14 @@ def render(style, spec, out):
 
 
 if __name__ == "__main__":
-    render(sys.argv[1], json.load(open(sys.argv[2])), sys.argv[3])
+    a = sys.argv[1:]
+    warna = a.pop(a.index("--warna") + 1) if "--warna" in a else None
+    uji = "--uji" in a
+    a = [x for x in a if not x.startswith("--")]
+    spec = json.load(open(a[1]))
+    if not uji:
+        import next_layout
+        salah = next_layout.periksa(a[0], warna, spec.get("obj"))
+        if salah:
+            sys.exit("DITOLAK (anti-dobel): " + "; ".join(salah) + ". Jalankan next_layout.py dan ikuti hasilnya.")
+    render(a[0], spec, a[2], warna)
