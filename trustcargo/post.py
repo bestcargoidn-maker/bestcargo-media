@@ -98,11 +98,31 @@ def post_threads_utas(image_url, parts):
     return ids
 
 
+def reel_cover(video_url):
+    """Sampul berjudul ada di sebelah mp4 (nama sama, .jpg). None kalau tidak ada."""
+    url = video_url.rsplit(".", 1)[0] + ".jpg"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
+            return url if r.status == 200 else None
+    except OSError:
+        return None
+
+
 def post_instagram_reel(video_url, caption):
     IG, uid, tok = ig_target()
-    c = call("POST", f"{IG}/{uid}/media", {"media_type": "REELS", "video_url": video_url, "caption": caption,
-                                           "share_to_feed": "true", "access_token": tok})
-    wait_ready(IG, c["id"], tok)
+    params = {"media_type": "REELS", "video_url": video_url, "caption": caption, "share_to_feed": "true", "access_token": tok}
+    cover = reel_cover(video_url)
+    try:
+        c = call("POST", f"{IG}/{uid}/media", {**params, "cover_url": cover} if cover else params)
+        wait_ready(IG, c["id"], tok)
+    except (OSError, RuntimeError) as e:
+        if not cover:
+            raise
+        print("sampul ditolak, diulang tanpa sampul (belum ada yang terbit):", e)
+        cover = None
+        c = call("POST", f"{IG}/{uid}/media", params)
+        wait_ready(IG, c["id"], tok)
+    print("sampul:", cover or "frame pertama video")
     return call("POST", f"{IG}/{uid}/media_publish", {"creation_id": c["id"], "access_token": tok})
 
 
@@ -121,7 +141,7 @@ if __name__ == "__main__":
         url, ig_cap, th_cap = a[0], open(a[1]).read(), open(a[2]).read()
         TOPIC["t"], th_cap = split_topic(th_cap)
         if "--dry-run" in sys.argv:
-            print("DRY RUN reel", url); sys.exit(0)
+            print("DRY RUN reel", url, "sampul:", reel_cover(url)); sys.exit(0)
         print("instagram reel:", post_instagram_reel(url, ig_cap))
         print("threads video:", post_threads_video(url, th_cap))
         sys.exit(0)

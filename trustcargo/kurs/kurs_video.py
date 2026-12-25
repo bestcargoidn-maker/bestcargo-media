@@ -1,11 +1,11 @@
-"""Trust Cargo: video Story kurs harian (1080x1920, 14 dtk) gaya papan bandara split-flap 3D.
+"""Trust Cargo: video Story kurs harian (1080x1920, 15 dtk) gaya papan bandara split-flap 3D.
 
 Usage: python3 -I trustcargo/kurs/kurs_video.py data.json out.mp4
 data.json: {"tanggal": "21 Desember 2026", "kurs": {"RMB": "2.820", "HKD": "2.398", "THB": "555", "MYR": "4.495", "VND": "0,74"}}
 Mata uang yang dilayani HANYA: RMB, HKD, THB (Baht), VND, MYR. Mata uang lain diabaikan.
 Angka = harga jual dalam Rupiah per 1 unit.
 """
-import base64, json, os, sys
+import base64, datetime, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "reels"))
@@ -15,7 +15,7 @@ from reel import capture, BLOBS, VIO  # noqa: E402
 
 CUR = [("RMB", "Yuan China", "cn", "¥"), ("HKD", "Dolar Hong Kong", "hk", "HK$"), ("THB", "Baht Thailand", "th", "฿"),
        ("MYR", "Ringgit Malaysia", "my", "RM"), ("VND", "Dong Vietnam", "vn", "₫")]
-DUR = 14.0
+DUR = 15.0  # tepat 32 ketukan di 128 BPM; drop saat papan muncul, aksen saat tombol WA muncul
 FLAG = lambda cc: "data:image/svg+xml;base64," + base64.b64encode(open(f"{HERE}/flags/{cc}.svg", "rb").read()).decode()
 
 
@@ -73,16 +73,17 @@ function render(t){
  const ang=(t*220)%%360; $('sym').style.transform=`scaleX(${Math.cos(ang*Math.PI/180)<0?-1:1})`; $('sym').textContent=SY[Math.floor(((t*220+90)%%(360*SY.length))/360)%%SY.length];
  const h=P(t,.6,.6); $('ttl').style.opacity=h; $('ttl').style.transform=`scale(${.4+.6*bk(h)})`;
  const d=P(t,1.1,.5); $('dt').style.opacity=d; $('dt').style.transform=`translateY(${(1-eo(d))*60}px)`;
- const b=P(t,1.6,.8); $('bd').style.opacity=b; $('bd').style.transform=`perspective(1400px) rotateX(${(1-eo(b))*70+Math.sin(t*.9)*2}deg)`;
- document.querySelectorAll('.row').forEach((r,i)=>{const p=P(t,2.2+i*.7,.4); r.style.opacity=p; r.style.transform=`translateX(${(1-eo(p))*-120}px)`;});
- tiles.forEach(el=>{const r=+el.dataset.r,k=+el.dataset.k, s=2.35+r*.7+k*.07, p=P(t,s,.35);
+ const b=P(t,1.8,.7); $('bd').style.opacity=b; $('bd').style.transform=`perspective(1400px) rotateX(${(1-eo(b))*70+Math.sin(t*.9)*2}deg)`;
+ document.querySelectorAll('.row').forEach((r,i)=>{const p=P(t,2.3+i*.703,.4); r.style.opacity=p; r.style.transform=`translateX(${(1-eo(p))*-120}px)`;});
+ tiles.forEach(el=>{const r=+el.dataset.r,k=+el.dataset.k, s=2.44+r*.703+k*.07, p=P(t,s,.35);
    el.style.transform=`rotateX(${(1-eo(p))*-180}deg)`; el.style.opacity=p>0?1:0;});
- const sh=P(t,6.2,1.2); $('shine').style.left=(-400+sh*1700)+'px';
- const n=P(t,6.4,.5); $('nt').style.opacity=n;
- const w=P(t,6.8,.6); $('wa').style.opacity=w; $('wa').style.transform=`translateY(${(1-eo(w))*120}px) scale(${1+(t>8?.035*Math.sin(t*8):0)})`;
+ const sh=P(t,6.5,1.2); $('shine').style.left=(-400+sh*1700)+'px';
+ const n=P(t,7.2,.5); $('nt').style.opacity=n;
+ const w=P(t,7.5,.6); $('wa').style.opacity=w; $('wa').style.transform=`translateY(${(1-eo(w))*120}px) scale(${1+(t>8.4?.05*Math.exp(-((t*128/60)%%1)*5):0)})`;
 }""" % syms
     return f"<!doctype html><html><head><meta charset=utf-8><style>{css}</style></head><body>{body}<script>{js}</script></body></html>"
 
 
 if __name__ == "__main__":
-    capture(page(json.load(open(sys.argv[1]))), sys.argv[2], DUR, seed=5, bpm=96)
+    capture(page(json.load(open(sys.argv[1]))), sys.argv[2], DUR,
+            seed=datetime.date.today().toordinal() % 12 + 1, drop=4, cuts=[16, 24])  # musik berganti tiap hari

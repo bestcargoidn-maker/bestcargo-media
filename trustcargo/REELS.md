@@ -4,21 +4,22 @@ Diminta ELTON 21 Des 2026. Posting ke Instagram Reels + Threads (video) @trustca
 Repo publik: jangan commit token, harga, atau data pelanggan. Kerjakan hanya di `trustcargo/`.
 
 ## Aturan
-- 15 detik, 1080x1920, dibuat dengan `trustcargo/reels/reel.py` (tema terang "aurora": putih + gradasi ungu #7B61FF / cyan / mint, objek 3D, musik orisinal tropical dari `reels/musik_trust.py`). JANGAN pakai latar navy gelap atau musik/engine Best Cargo (`automation/reels/`). Contoh spec: `trustcargo/contoh/reel1.json`.
-- WAJIB beda dari Best Cargo (lihat `trustcargo/DAILY.md` bagian "WAJIB BEDA DARI BEST CARGO") dan beda dari Reels Trust Cargo sebelumnya: ganti hook, urutan & isi 3 scene, `obj` tiap scene, `seed` musik (1-12, jangan sama dengan 2 Reels terakhir; seed genap = nuansa minor, ganjil = mayor).
+- 15 detik, 1080x1920, dibuat dengan `trustcargo/reels/reel.py` (tema terang "aurora": putih + gradasi ungu #7B61FF / cyan / mint, objek 3D, musik orisinal dance-pop energik 128 BPM dari `reels/musik_trust.py`, diminta ELTON 25 Des 2026: "lebih menarik dan energy"; pergantian adegan sudah dikunci ke ketukan musik, jangan ubah tempo/timing). JANGAN pakai latar navy gelap atau musik/engine Best Cargo (`automation/reels/`). Contoh spec: `trustcargo/contoh/reel1.json`.
+- WAJIB beda dari Best Cargo (lihat `trustcargo/DAILY.md` bagian "WAJIB BEDA DARI BEST CARGO") dan beda dari Reels Trust Cargo sebelumnya: ganti hook, urutan & isi 3 scene, `obj` tiap scene, `seed` musik (1-12, jangan sama dengan 2 Reels terakhir; gaya = seed % 3: 0 festival house, 1 future bounce, 2 breakbeat pop; pilih gaya yang beda dari Reels terakhir).
 - Topik berputar (cek `trustcargo/reels/reels_log.csv`, jangan ulang dalam 4 minggu): cargo import China, jasa ekspedisi udara vs laut, jastip, tukar uang (HANYA RMB, HKD, Baht, VND, MYR), Alipay, WeChat Pay, cara order, tips packing, barang larangan, FAQ.
 - JANGAN tampilkan harga, ongkir, fee, rate, atau angka kurs. WA 0851-1391-8588 sudah ada di penutup video; wajib juga di caption.
 - Hari besar (`automation/data/hari_besar.csv`): Reels berisi ucapan hari besar saja, tanpa jualan.
+- Sampul berjudul WAJIB: `reel.py` otomatis menulis `$D.jpg` di sebelah mp4 (judul = `cover` di spec, default `hook`; gambar = `obj` scene 1, jadi scene 1 harus beda obj dari Reels terakhir). `post.py --reel` memakai jpg itu sebagai sampul IG. Judul sampul maks ~6 kata.
 - Teks scene pendek: title maks ~5 kata, sub maks ~6 kata, hook pakai `|` untuk baris kedua berwarna (mis. `"Mau tukar Baht?|Jangan asal tukar!"`).
 
 ## Langkah (dari root repo)
 1. Setup: `pip install playwright numpy`.
 2. `D=$(TZ=Asia/Jakarta date +%F)`. Kalau `$D` sudah ada di `trustcargo/reels/reels_log.csv`, berhenti.
-3. Tulis `/tmp/reel.json`, cek beberapa frame dulu: `ONLY=1.5,4.5,8,11.5,14.5 python3 -I trustcargo/reels/reel.py /tmp/reel.json /tmp/cek.mp4` lalu LIHAT `/tmp/cek.mp4.frames/*.jpg`; perbaiki kalau teks terpotong/menabrak.
+3. Tulis `/tmp/reel.json`, cek beberapa frame dulu: `ONLY=0,1.5,5.5,8.5,11,14.5 python3 -I trustcargo/reels/reel.py /tmp/reel.json /tmp/cek.mp4` lalu LIHAT `/tmp/cek.mp4.frames/*.jpg` dan sampul `/tmp/cek.jpg`; perbaiki kalau teks terpotong/menabrak.
 4. Render penuh (~1 menit): `python3 -I trustcargo/reels/reel.py /tmp/reel.json trustcargo/reels_out/$D.mp4`.
-5. Commit & push mp4. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/trustcargo/reels_out/$D.mp4` (cek 200).
+5. Commit & push mp4 DAN sampulnya (`git add trustcargo/reels_out/$D.mp4 trustcargo/reels_out/$D.jpg`). URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/trustcargo/reels_out/$D.mp4` (cek 200, juga untuk `$D.jpg`).
 6. Caption IG `/tmp/ig.txt` (santai + WA + 8-12 hashtag, selalu #trustcargo #reels) dan Threads `/tmp/th.txt` (baris pertama `TOPIK: <daftar topik di DAILY.md>`, tanpa hashtag, tutup dengan pertanyaan).
-7. `python3 -I trustcargo/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt`.
+7. `python3 -I trustcargo/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt` (harus mencetak `sampul: https://...jpg`).
 8. Catat `trustcargo/reels/reels_log.csv` (tanggal,topik,ig_id,threads_id), commit, push.
    **Facebook (diminta ELTON 22 Des 2026: setiap postingan IG otomatis ikut ke Halaman Facebook):** setelah log di atas di-push, jalankan `python3 -I facebook/sync.py trustcargo`. Skrip menyalin postingan IG baru ke Halaman Trust Cargo, termasuk yang diposting manual. Kalau `facebook/log_trustcargo.csv` berubah, commit dan push. "DILEWATI" berarti token belum dipasang: tidak apa-apa, sebutkan saja di ringkasan. Kalau Facebook gagal, JANGAN ulangi posting IG/Threads; coba skrip ini 1 kali lagi, lalu laporkan pesan error-nya. Skrip dan log ini boleh dipakai walau di luar folder `trustcargo/`.
    Error: maksimal 2 kali coba lalu laporkan.

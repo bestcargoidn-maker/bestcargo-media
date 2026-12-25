@@ -1,9 +1,10 @@
 """Trust Cargo Reels 1080x1920 (15 dtk): scene HTML + JS render(t) -> frame JPEG (Chrome) -> MP4 + musik orisinal.
 
-Usage: python3 -I trustcargo/reels/reel.py spec.json out.mp4
+Usage: python3 -I trustcargo/reels/reel.py spec.json out.mp4   (menulis juga sampul berjudul out.jpg)
 spec: {"hook": "Mau import barang dari China?",
        "scenes": [{"title": "...", "sub": "...", "obj": "box|plane|ship|coin|phone", "symbol": "฿", "chat": ["q","a"]}, ... (3 scene)],
        "end": "1 tempat untuk semua kebutuhanmu", "seed": 3, "theme": "navy|blue",
+       "cover": "Judul sampul|baris kedua" (opsional, default = hook),
        "services": ["Cargo Import", "Jastip", ...] (chip di penutup)}
 """
 import json, os, shutil, subprocess, sys
@@ -14,6 +15,9 @@ sys.path.insert(0, os.path.dirname(HERE))
 import render as R  # noqa: E402
 
 FPS, DUR = 30, 15.0
+# 128 BPM: 15 detik = tepat 32 ketukan. Drop di ketukan 8, adegan berganti tepat di aksen musik.
+BPM, DROP, CUTS = 128, 8, [14, 20, 26]
+BEAT = 60 / BPM
 VIO, MINT = "#7B61FF", "#22D3B6"
 # Tema video Trust Cargo: terang "aurora" (putih + gradasi cyan/ungu/mint), beda dari video Best Cargo yang navy/kuning.
 BLOBS = ('<div class="a blob" id="b1" style="left:-260px;top:-200px;width:900px;height:900px;background:radial-gradient(circle,#9be3ff 0,transparent 65%)"></div>'
@@ -87,27 +91,55 @@ function show(id,t,a,b,k){const el=$(id); if(!el) return; const i=P(t,a,.5), o=P
  if(k=='up') tr=`translateY(${(1-eo(i))*140}px)`; else if(k=='pop') tr=`scale(${.2+.8*bk(i)})`;
  else if(k=='left') tr=`translateX(${(1-eo(i))*-900}px)`; else if(k=='right') tr=`translateX(${(1-eo(i))*900}px)`;
  el.style.opacity=Math.min(eo(i),1-o); el.style.transform=tr+` scale(${1-.1*o})`;}
-const S=[[3.2,6.6],[6.6,10],[10,13]];
+const BT=__BEAT__, C=__CUTS__, S=[[C[0],C[1]],[C[1],C[2]],[C[2],C[3]]], E=C[3];
+const pulse=t=>Math.exp(-((t/BT)%1)*5);
 function render(t){
  $('grid').style.backgroundPosition=`0 ${t*120}px`; ['b1','b2','b3'].forEach((b,i)=>{const e=$(b); if(e) e.style.transform=`translate(${Math.sin(t*.6+i*2)*70}px,${Math.cos(t*.5+i)*60}px)`;});
- show('hook',t,.1,3.2,'pop'); show('hb',t,.5,3.2,'up');
+ show('hook',t,-1,C[0],'pop'); show('hb',t,-1,C[0],'up');  // terlihat sejak frame 0 supaya sampul tidak kosong
+ $('hook').style.transform+=` scale(${1+.035*pulse(t)})`; $('hb').style.transform+=` translateY(${-26*pulse(t)}px)`;
  S.forEach((s,i)=>{show('o'+i,t,s[0],s[1],i%2?'left':'right'); show('t'+i,t,s[0]+.25,s[1],'up');
-   const el=$('o'+i); if(el){const f=Math.sin((t-s[0])*2.2)*14; el.style.transform+=` translateY(${f}px) rotate(${Math.sin(t*1.3)*2}deg)`;}});
- show('elogo',t,13,99,'pop'); show('et',t,13.3,99,'up'); show('ewa',t,13.6,99,'up'); show('eig',t,13.9,99,'up'); show('svc',t,14.1,99,'up');
- if(t>14) $('ewa').style.transform+=` scale(${1+.04*Math.sin(t*10)})`;
- let fl=0; for(const c of [3.2,6.6,10,13]){const d=Math.abs(t-c); if(d<.18) fl=Math.max(fl,1-d/.18);} $('flash').style.opacity=fl*.55;
-}"""
+   const el=$('o'+i); if(el){const f=Math.sin((t-s[0])*2.2)*14; el.style.transform+=` translateY(${f}px) rotate(${Math.sin(t*1.3)*2}deg) scale(${1+.045*pulse(t)})`;}});
+ show('elogo',t,E,99,'pop'); show('et',t,E+BT/2,99,'up'); show('ewa',t,E+BT,99,'up'); show('eig',t,E+BT*1.5,99,'up'); show('svc',t,E+BT*2,99,'up');
+ if(t>E+BT*2) $('ewa').style.transform+=` scale(${1+.05*pulse(t)})`;
+ let fl=0; for(const c of C){const d=Math.abs(t-c); if(d<.18) fl=Math.max(fl,1-d/.18);} $('flash').style.opacity=fl*.55;
+}""".replace("__BEAT__", repr(BEAT)).replace("__CUTS__", json.dumps([b * BEAT for b in [DROP, *CUTS]]))
     return f"<!doctype html><html><head><meta charset=utf-8><style>{css}</style></head><body>{body}<script>{js}</script></body></html>"
 
 
-def capture(html, out, dur=DUR, seed=3, bpm=100):
-    """HTML dengan fungsi JS render(t) -> MP4 1080x1920 + musik orisinal."""
+def cover_page(spec):
+    """Sampul 1080x1920. Grid profil IG memotong ke 3:4 (y 240-1680), jadi semua isi ada di area itu."""
+    a, *b = esc(spec.get("cover") or spec["hook"]).split("|")
+    s = spec["scenes"][0]
+    n = max(len(w) for w in (a + " " + " ".join(b)).split())
+    fs = min(128, int(1500 / max(n, 1)))
+    css = R.BASE_CSS.replace("height:1350px", "height:1920px") + f"""
+.grid{{transform:perspective(900px) rotateX(60deg) translateY(700px) scale(2.6)}}
+#lg{{left:330px;top:300px;width:420px;height:140px;background:center/contain no-repeat}}
+#hook{{left:80px;right:80px;top:490px;text-align:center;font-weight:900;font-size:{fs}px;line-height:1.04}} #hook em{{display:block;font-style:normal}}
+#cw{{left:0;right:0;top:1540px;text-align:center}} #cw .tag{{font-size:36px;padding:18px 40px}}
+""" + AURORA
+    body = f"""<div class="c aurora" id="c">{BLOBS}<div class="grid"></div><div class="a" id="lg"></div>
+<div class="a" id="hook">{a}{f"<em>{b[0]}</em>" if b else ""}</div>
+<div class="a" id="ob" style="left:0;top:960px;width:1080px;height:700px;transform-origin:50% 0">{obj(s, "c").replace("top:520px", "top:0").replace('class="a sc"', 'class="a"', 1)}</div>
+<div class="a" id="cw"><span class="tag">{esc(s.get("tag") or R.IG)}</span></div></div>"""
+    js = """const h=document.getElementById('hook'), top=h.offsetTop+h.offsetHeight+50, o=document.getElementById('ob');
+const k=Math.min(1,(1500-top)/620); o.style.top=(top+60*k)+'px'; o.style.transform=`scale(${k})`;"""
+    return f"<!doctype html><html><head><meta charset=utf-8><style>{css}</style></head><body>{body}<script>document.fonts.ready.then(()=>{{{js}}})</script></body></html>"
+
+
+def capture(html, out, dur=DUR, seed=3, drop=DROP, cuts=CUTS, cover=None):
+    """HTML dengan fungsi JS render(t) -> MP4 1080x1920 + musik orisinal. cover = HTML sampul -> out .jpg"""
     work = out + ".frames"; shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
     hp = os.path.abspath(work + "/page.html"); open(hp, "w").write(html)
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--allow-file-access-from-files"])
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         pg.goto("file://" + hp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(500)
+        if cover:
+            cp = os.path.abspath(work + "/cover.html"); open(cp, "w").write(cover)
+            pc = b.new_page(viewport={"width": 1080, "height": 1920})
+            pc.goto("file://" + cp); pc.evaluate("document.fonts.ready"); pc.wait_for_timeout(500)
+            pc.screenshot(path=os.path.splitext(out)[0] + ".jpg", type="jpeg", quality=92); pc.close()
         only = os.environ.get("ONLY")  # mis. ONLY=1,4.5,8 untuk cek beberapa frame saja
         times = [float(x) for x in only.split(",")] if only else [i / FPS for i in range(int(dur * FPS))]
         for i, t in enumerate(times):
@@ -117,16 +149,16 @@ def capture(html, out, dur=DUR, seed=3, bpm=100):
     if os.environ.get("ONLY"):
         return
     wav = work + "/m.wav"
-    subprocess.run([sys.executable, "-I", os.path.join(HERE, "musik_trust.py"), wav, str(dur), str(bpm), str(seed)], check=True)
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "musik_trust.py"), wav, str(dur), str(BPM), str(seed), str(drop), ",".join(map(str, cuts))], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{work}/f%04d.jpg", "-i", wav,
-                    "-af", f"afade=t=out:st={dur-1.5}:d=1.5", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
+                    "-af", f"afade=t=out:st={dur-.25}:d=0.25", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
                     "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
     shutil.rmtree(work)
 
 
 def main(spec_path, out):
     spec = json.load(open(spec_path))
-    capture(page(spec), out, DUR, spec.get("seed", 3))
+    capture(page(spec), out, DUR, spec.get("seed", 3), cover=cover_page(spec))
 
 
 if __name__ == "__main__":
