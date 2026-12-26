@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Smart Rate Engine</title>
+<meta name="application-name" content="Smart Rate Engine">
+<meta name="apple-mobile-web-app-title" content="Smart Rate">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1f3864">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="ikon-180.png">
+<style>
+html,body{margin:0;height:100%;background:#1f3864;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+#awal{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px}
+#awal img{width:128px;height:128px}
+h1{font-size:22px;margin:20px 0 4px}
+p{margin:0;color:#f2b632;font-size:15px}
+#ket{color:#fff;margin-top:28px;max-width:300px;line-height:1.5}
+iframe{position:fixed;left:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top));border:0;opacity:0}
+iframe.siap{opacity:1}
+</style>
+</head>
+<body>
+<div id="awal"><img src="ikon-192.png" alt=""><h1>SMART RATE ENGINE</h1><p>made by : wongso group</p><p id="ket">Memuat...</p></div>
+<script>
+// Alamat aplikasinya tidak ditulis di berkas ini karena berkas ini bisa dilihat umum. Alamat itu dibawa oleh link admin, setelah tanda #.
+var id = location.hash.slice(1), ket = document.getElementById('ket');
+if (/^AKfy[\w-]{40,120}$/.test(id)) {
+  var f = document.createElement('iframe');
+  f.title = 'Smart Rate Engine';
+  f.allow = 'clipboard-write; clipboard-read';
+  f.onload = function () { f.className = 'siap'; };
+  f.src = 'https://script.google.com/macros/s/' + id + '/exec';
+  document.body.appendChild(f);
+} else ket.textContent = 'Link tidak lengkap. Minta link Smart Rate Engine yang benar.';
+addEventListener('hashchange', function () { location.reload(); });
+</script>
+</body>
+</html>
