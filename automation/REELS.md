@@ -23,7 +23,7 @@ Setiap Reels HARUS beda template/gaya dan elemen visual dari Reels sebelumnya, s
   3. `listicle`: countdown / 3 poin bernomor (contoh: `reels/reel2.py`).
   4. `peta-rute`: pesawat/kapal bergerak antar negara (contoh: `reels/reel1.py`).
   5. `split-vs`: dua pilihan dibandingkan / sebelum-sesudah (contoh: `reels/reel3.py`).
-  6. `kuis`: tebak / mitos vs fakta, jawaban di akhir atau kartu dibalik.
+  6. `kuis`: tebak / mitos vs fakta, jawaban di akhir atau kartu dibalik (contoh: `reels/reel6.py`, musik `reels/music_kuis.py`).
   7. `tiket-boarding`: tiket/boarding pass + stempel.
   8. `timeline-langkah`: alur langkah vertikal dengan progress bar (cocok untuk cara order).
   9. `krem-minimal`: latar krem, tipografi besar, gerak halus.
