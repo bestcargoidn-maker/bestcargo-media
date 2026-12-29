@@ -77,7 +77,7 @@ def objek_boleh(rows):
 def layanan_siang(rows, best_topik):
     """Promo siang berikutnya: yang paling lama tidak dipromosikan dan tidak sama dengan lini Best Cargo hari ini."""
     hindar = {x for k, v in BENTROK.items() if k.lower() in best_topik.lower() for x in v}
-    kunci = {"Cargo import": "cargo import", "Jastip": "jastip", "Tukar uang": "tukar uang", "Alipay": "alipay", "WeChat Pay": "wechat", "Jasa ekspedisi": "ekspedisi"}
+    kunci = {"Cargo import": "cargo import", "Jastip": "jastip", "Tukar uang": "tukar uang", "Alipay": "alipay", "WeChat Pay": "wechat", "Jasa ekspedisi": "jasa ekspedisi"}
     s = [r["topik"].lower() for r in rows if r["slot"] == "siang"]
     akhir = {l: max((i for i, t in enumerate(s) if t.startswith(kunci[l])), default=-1) for l in LAYANAN}
     return sorted([l for l in LAYANAN if l not in hindar], key=lambda l: akhir[l])[0], sorted(hindar)
