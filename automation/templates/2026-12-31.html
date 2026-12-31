@@ -1,0 +1,43 @@
+<style>
+.c{background:radial-gradient(circle at 50% 62%,#FFF3B8 0,#FFE67F 38%,#FFDE59 70%)}
+.art{position:absolute;left:0;top:0}
+.logo{position:absolute;left:470px;top:44px;width:140px;height:140px;border-radius:50%;background:#fff url('{{LOGO}}') center/92px no-repeat;box-shadow:0 10px 26px rgba(0,52,121,.18)}
+.t{position:absolute;left:0;right:0;text-align:center;color:#003479}
+.s1{top:196px;font-family:Script;font-size:76px;transform:rotate(-3deg)}
+.s2{top:312px;font-family:Brush;font-size:142px;line-height:1}
+.date{top:468px;font-size:38px;font-weight:800;letter-spacing:.5px}
+.q{top:1040px;left:110px;right:110px;font-size:33px;line-height:1.4;font-weight:600;font-style:italic;text-wrap:balance}
+</style>
+<div class="c">
+<svg class="art" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <g id="fw"></g><g id="conf"></g>
+  <!-- jam menjelang tengah malam -->
+  <g transform="translate(540 812) scale(.87)">
+    <path d="M-120 185l-36 48M120 185l36 48" stroke="#003479" stroke-width="22" stroke-linecap="round"/>
+    <path d="M-190-120a62 62 0 0 1 95-78zM190-120a62 62 0 0 0-95-78z" fill="#0A4AA3"/>
+    <circle r="212" fill="#003479"/><circle r="180" fill="#fff"/>
+    <g id="tick"></g>
+    <path d="M0 0L-13-92" stroke="#003479" stroke-width="18" stroke-linecap="round"/>
+    <path d="M0 0L-54-128" stroke="#003479" stroke-width="12" stroke-linecap="round"/>
+    <circle r="15" fill="#FFB800"/>
+    <circle cx="-62" cy="42" r="17" fill="#f49aa6" opacity=".75"/><circle cx="62" cy="42" r="17" fill="#f49aa6" opacity=".75"/>
+    <path d="M-34 48q34 40 68 0" stroke="#003479" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <!-- topi pesta -->
+    <g transform="rotate(14) translate(0 -200)"><path d="M-68 0L0-112L68 0Q0 24-68 0Z" fill="#fff"/><path d="M-43-41Q0-22 44-40L30-63Q0-52-29-64Z" fill="#FFB800"/><path d="M-68 0Q0 24 68 0L58-17Q0 4-58-17Z" fill="#0A4AA3"/><circle cy="-114" r="19" fill="#FFB800"/></g>
+  </g>
+  <!-- terompet -->
+  <g transform="translate(225 925) rotate(-38)"><path d="M-110-9L70-22L150-62V62L70 22L-110 9Z" fill="#0A4AA3"/><path d="M-40-14L-10-16V16L-40 14ZM30-19L60-21V21L30 19Z" fill="#fff"/><ellipse cx="150" rx="20" ry="62" fill="#003479"/><rect x="-138" y="-14" width="32" height="28" rx="8" fill="#FFB800"/></g>
+  <g transform="translate(855 925) scale(-1 1) rotate(-38)"><path d="M-110-9L70-22L150-62V62L70 22L-110 9Z" fill="#fff"/><path d="M-40-14L-10-16V16L-40 14ZM30-19L60-21V21L30 19Z" fill="#0A4AA3"/><ellipse cx="150" rx="20" ry="62" fill="#003479"/><rect x="-138" y="-14" width="32" height="28" rx="8" fill="#FFB800"/></g>
+</svg>
+<div class="logo"></div>
+<div class="t s1">Selamat</div><div class="t s2">Malam Tahun Baru</div><div class="t date">31 Desember 2026</div>
+<div class="t q">"Makasih ya udah bertahan sejauh ini. Yang berat, tinggalin di 2026. Yang baik, kita bawa bareng ke 2027 ✨"</div>
+{{FOOTER_NAVY}}
+</div>
+<script>
+let h='';for(const [x,y,r,n,a,b] of [[165,150,120,16,'#003479','#fff'],[915,150,120,16,'#0A4AA3','#fff'],[165,640,112,14,'#fff','#003479'],[915,640,112,14,'#003479','#FFB800']])
+for(let i=0;i<n;i++){const t=i*2*Math.PI/n,c=Math.cos(t),s=Math.sin(t),k=i%2?r:r*.72,l=i%2?a:b;h+=`<path d="M${x+c*r*.25} ${y+s*r*.25}L${x+c*k*.82} ${y+s*k*.82}" stroke="${l}" stroke-width="7" stroke-linecap="round"/><circle cx="${x+c*k}" cy="${y+s*k}" r="6" fill="${l}"/>`}
+fw.innerHTML=h;h='';
+[[350,90],[720,100],[40,300],[1040,300],[300,560],[780,560],[50,800],[1030,800],[330,1010],[750,1010],[70,1090],[1010,1090],[60,1160],[1020,1165]].forEach(([x,y],i)=>h+=`<rect x="${x-10}" y="${y-6}" width="22" height="12" rx="3" fill="${['#003479','#fff','#FFB800'][i%3]}" transform="rotate(${i*47} ${x} ${y})"/>`);conf.innerHTML=h;h='';
+for(let i=0;i<12;i++)h+=`<path d="M0-160V${i%3?-148:-138}" stroke="#003479" stroke-width="${i%3?6:10}" stroke-linecap="round" transform="rotate(${i*30})"/>`;tick.innerHTML=h;
+</script>
