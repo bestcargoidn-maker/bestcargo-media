@@ -90,11 +90,11 @@ ASET = {}
 def aset_id(url, org):
     """Salin berkas ke Buffer lewat URL publik, kembalikan id aset yang siap dipakai."""
     if url not in ASET:
-        r = http(urllib.request.Request(UNGGAH, data=json.dumps({"url": url, "metadata": {"filename": url.rsplit("/", 1)[1], "organizationId": org}}).encode(), method="POST",
+        r = http(urllib.request.Request(UNGGAH, data=json.dumps({"url": url, "metadata": {"name": url.rsplit("/", 1)[1], "organizationId": org}}).encode(), method="POST",
                  headers={"Authorization": "Bearer " + os.environ["BUFFER_API_KEY"].strip(), "Content-Type": "application/json", "Prefer": "wait=60", "User-Agent": "beryl-post/1.0"}))
         jeda = 5
-        while r.get("status") != "ready":
-            if r.get("status") == "failed" or jeda > 60:
+        while r.get("status", "ready") != "ready":  # jawaban 200 = sudah siap, 202 = masih diproses
+            if r["status"] != "processing" or jeda > 100:
                 raise Gagal(f"Buffer tidak bisa menyiapkan {url}")
             time.sleep(jeda); jeda *= 2
             n = buffer("query($i:AssetsInput!){assets(input:$i){edges{node{id status}}}}", i={"organizationId": org, "ids": [r["id"]]})["assets"]["edges"]
@@ -103,9 +103,9 @@ def aset_id(url, org):
     return ASET[url]
 
 
-def isi_buffer(k, cid, p, aid, video, waktu):
-    """Daftar input createPost yang dicoba berurutan."""
-    aset = [{"video": {"id": aid, **({"metadata": {"thumbnailOffset": 500}} if k in ("ig", "tiktok") else {})}}] if video else [{"image": {"id": aid}}]
+def isi_buffer(k, cid, p, media, video, waktu):
+    """Daftar input createPost yang dicoba berurutan. media = {"id": ..} atau {"url": ..}"""
+    aset = [{"video": {**media, **({"metadata": {"thumbnailOffset": 500}} if k in ("ig", "tiktok") else {})}}] if video else [{"image": media}]
     i = {"channelId": cid, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": waktu.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
          "text": p["threads"][0] if k == "threads" else p[k], "assets": aset}
     if k == "ig":
@@ -119,13 +119,19 @@ def isi_buffer(k, cid, p, aid, video, waktu):
     coba = [i]
     if k == "threads" and len(p["threads"]) > 1:
         u = {**{a: b for a, b in i.items() if a != "assets"}, "metadata": {"threads": {"type": "thread", "topic": p["topik_threads"],
-             "thread": [{"text": t, **({"assets": [{x: {"id": aid} for x in aset[0]}]} if n == 0 else {})} for n, t in enumerate(p["threads"])]}}}
+             "thread": [{"text": t, **({"assets": [{x: media for x in aset[0]}]} if n == 0 else {})} for n, t in enumerate(p["threads"])]}}}
         coba = [u, i]
     return coba
 
 
 def kirim_buffer(k, cid, org, p, url, video, waktu):
-    coba = isi_buffer(k, cid, p, aset_id(url + (".mp4" if video else "-tt.jpg" if k == "tiktok" else ".jpg"), org), video, waktu)
+    berkas = url + (".mp4" if video else "-tt.jpg" if k == "tiktok" else ".jpg")
+    try:
+        media = {"id": aset_id(berkas, org)}
+    except Gagal as e:
+        print(f"  {k}: salin berkas ke Buffer gagal ({e}), dicoba lewat URL")
+        media = {"url": berkas}
+    coba = isi_buffer(k, cid, p, media, video, waktu)
     for n, x in enumerate(coba):
         r = buffer(BUAT, i=x)["createPost"]
         if r.get("post"):
