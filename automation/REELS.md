@@ -31,6 +31,7 @@ Setiap Reels HARUS beda template/gaya dan elemen visual dari Reels sebelumnya, s
   11. `footage`: memakai video asli dari `footage/` (prioritas kalau ada).
   12. `bunga-tumbuh`: cerita ilustrasi, benih tumbuh jadi bunga, latar berganti warna (contoh: `reels/reel4.py`, musik `reels/music_lembut.py`).
   13. `kamera-turun`: satu gerakan kamera dari atas ke bawah tanpa potongan, lampu hias menyala mengikuti (contoh: `reels/reel5.py`, musik `reels/music_lonceng.py`).
+  14. `kalender-sobek`: kalender dinding disobek lembar demi lembar, halaman terakhir membesar jadi latar baru (contoh: `reels/reel7.py`, musik `reels/music_kalender.py`).
 - Gaya baru: buat skrip scene baru `reelN.py`, jangan menyalin reel lama lalu ganti teks. Boleh tambah CSS/fungsi sendiri di skrip (engine.py untuk render).
 
 ## Langkah

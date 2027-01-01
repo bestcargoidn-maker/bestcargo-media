@@ -1,5 +1,6 @@
 """Render a Best Cargo Reel: HTML scene (JS render(t)) -> PNG frames via Chrome -> MP4 with music."""
 import base64, os, subprocess, sys, shutil
+from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
 
 BC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # automation/
@@ -70,19 +71,22 @@ function base(t){ $('dots').style.transform=`translate(${(t*14)%40}px,${(t*9)%40
 def page(body, js):
     return f"<!doctype html><html><head><meta charset=utf-8><style>{BASE_CSS}</style></head><body><div id=c><div id=dots></div>{body}<div id=wipe></div><div id=wipe2></div></div><script>{JS_LIB}{js}</script></body></html>"
 
-def render(html, dur, out, music, fps=30):
+def render(html, dur, out, music, fps=30, workers=1):
     work = out + ".frames"; shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
     hp = os.path.abspath(work + "/page.html"); open(hp, "w").write(html)
-    with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
-        pg = b.new_page(viewport={"width": 1080, "height": 1920})
-        pg.goto("file://" + hp); pg.evaluate("document.fonts.ready")
-        pg.wait_for_timeout(500)
-        n = int(dur * fps)
-        for i in range(n):
-            pg.evaluate(f"render({i/fps})")
-            pg.screenshot(path=f"{work}/f{i:04d}.jpg", type="jpeg", quality=92)
-        b.close()
+    n = int(dur * fps)
+    def part(w):  # tiap pekerja merender frame w, w+workers, ...
+        with sync_playwright() as p:
+            b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
+            pg = b.new_page(viewport={"width": 1080, "height": 1920})
+            pg.goto("file://" + hp); pg.evaluate("document.fonts.ready")
+            pg.wait_for_timeout(500)
+            for i in range(w, n, workers):
+                pg.evaluate(f"render({i/fps})")
+                pg.screenshot(path=f"{work}/f{i:04d}.jpg", type="jpeg", quality=92)
+            b.close()
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(part, range(workers)))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", f"{work}/f%04d.jpg", "-i", music,
                     "-af", f"afade=t=out:st={dur-1.5}:d=1.5", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19",
                     "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
