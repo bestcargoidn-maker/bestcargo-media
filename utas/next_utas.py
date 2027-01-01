@@ -181,7 +181,8 @@ if __name__ == "__main__":
     btema, layanan = best_tema(hari), ""
     if brand == "trust":
         import next_layout
-        layanan = next_layout.layanan_siang(next_layout.riwayat(), next_layout.best_hari_ini(hari)[1])[0]
+        feed = [r for r in next_layout.riwayat() if not (slot == "siang" and r["tanggal"] == hari and r["slot"] == "siang")]  # --catat jalan setelah log.csv diisi
+        layanan = next_layout.layanan_siang(feed, next_layout.best_hari_ini(hari)[1])[0]
     b, f = pilih(brand, slot, hari, rows, btema, layanan)
     if "--cek" in a:
         s = cek(brand, slot, open(a[a.index("--cek") + 1], encoding="utf-8").read(), rows, b["tema"])
