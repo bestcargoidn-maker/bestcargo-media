@@ -1,4 +1,4 @@
-"""Trust Cargo Reels gaya VIRAL 1080x1920 (15 dtk), dibuat supaya orang berhenti scroll lalu CHAT WA.
+"""Trust Cargo Reels gaya VIRAL 1080x1920 (14-19 dtk, 32 ketukan; tempo ikut musik), dibuat supaya orang berhenti scroll lalu CHAT WA.
 
 Usage: python3 -I trustcargo/reels/reel_viral.py spec.json out.mp4     (menulis juga sampul out.jpg)
        ONLY=0,3,7 python3 -I ...   -> hanya frame detik itu, di out.mp4.frames/
@@ -6,11 +6,12 @@ Usage: python3 -I trustcargo/reels/reel_viral.py spec.json out.mp4     (menulis 
 format "chat"  : pesan yang salah dicoret -> chat bolak-balik melelahkan -> 1 pesan yang benar -> ajakan chat
   {"format":"chat","tag":"..","hook":"Stop chat admin|kayak gini!","bad_msg":"..","bad_title":"..|..",
    "bad":[["me|ad","teks","10.02"],...maks 5],"good_title":"..|..","good":["baris pesan",...maks 5],"good_time":"10.00",
-   "reply":"balasan admin","end":"..|..","save":"..","cover":"..|..","seed":5}
+   "reply":"balasan admin","end":"..|..","save":"..","cover":"..|..","musik":"funk","seed":5}
 format "salah" : 3 kesalahan -> yang benar
   {"format":"salah","tag":"..","hook":"..|..","icon":"📦","items":[{"icon":"🔋","salah":"..","benar":".."} x3],
-   "end":"..|..","save":"..","cover":"..|..","seed":8}
+   "end":"..|..","save":"..","cover":"..|..","musik":"tropis","seed":8}
 
+musik: salah satu dari musik_genre.ALL. Ditolak kalau sudah dipakai di 6 Reels terakhir (dibaca dari "musik <genre>" di reels_log.csv).
 ZONA AMAN IKLAN: semua teks penting ada di y 270-1250. Bagian bawah Reels tertutup caption & tombol iklan.
 """
 import json, os, shutil, subprocess, sys, wave
@@ -21,9 +22,10 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import render as R  # noqa: E402
+sys.path.insert(0, HERE)
+import musik_genre as MG  # noqa: E402
 
-FPS, DUR, BPM = 30, 15.0, 128
-BEAT = 60 / BPM
+FPS = 30
 esc = R.esc
 TIM = {"chat": dict(drop=6, cuts=[15, 25]), "salah": dict(drop=6, cuts=[12, 18, 25])}
 LIMIT = dict(hook=36, bad_msg=34, bad_title=40, good_title=40, reply=56, end=44, save=48, cover=44, tag=24)
@@ -174,7 +176,7 @@ def mix(wav, s):
     gain = {"in": .3, "out": .3, "tik": .22, "ok": .24, "x": .3}
     x *= .78
     for b, k in sfx_times(s):
-        i = int(b * BEAT * sr); y = bank[k][:max(0, len(x) - i)]; x[i:i + len(y)] += y[:, None] * gain[k]
+        i = int(b * 60 / MG.bpm_of(s["musik"]) * sr); y = bank[k][:max(0, len(x) - i)]; x[i:i + len(y)] += y[:, None] * gain[k]
     x = np.tanh(x * 1.05)
     with wave.open(wav, "w") as w:
         w.setparams((ch, 2, sr, 0, "NONE", "")); w.writeframes((x * 32000).astype(np.int16).tobytes())
@@ -182,7 +184,7 @@ def mix(wav, s):
 
 def page(s):
     k = TIM[s["format"]]
-    js = JS.replace("__BT__", repr(BEAT)).replace("__K__", json.dumps([k["drop"], *k["cuts"]])).replace("__F__", s["format"])
+    js = JS.replace("__BT__", repr(60 / MG.bpm_of(s["musik"]))).replace("__K__", json.dumps([k["drop"], *k["cuts"]])).replace("__F__", s["format"])
     inner = (body_chat if s["format"] == "chat" else body_salah)(s)
     return (f'<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body><div class="c v">{BG}{inner}<div class="a" id="fl"></div></div><script>{js}</script></body></html>')
 
@@ -201,6 +203,13 @@ def shoot(a):
         b.close()
 
 
+def used_music(n=6):
+    import csv
+    p = os.path.join(HERE, "reels_log.csv")
+    rows = [r["topik"] for r in csv.DictReader(open(p))][-n:] if os.path.exists(p) else []
+    return [g for g in MG.ALL if any(f"musik {g}" in t for t in rows)]
+
+
 def validate(s):
     bad = [f"{k} maks {n} karakter: {s[k]!r}" for k, n in LIMIT.items() if k in s and len(s[k]) > n]
     if s["format"] == "chat":
@@ -209,6 +218,8 @@ def validate(s):
         bad += [f"{k} maks 42 karakter: {x[k]!r}" for x in s["items"] for k in ("salah", "benar") if len(x[k]) > 42]
         if len(s["items"]) != 3: bad.append("items harus 3")
     if "0851" in json.dumps({k: v for k, v in s.items()}): bad.append("nomor WA sudah otomatis, jangan ditulis di spec")
+    free = [g for g in MG.ALL if g not in used_music()]
+    if s.get("musik") not in free: bad.append(f"musik {s.get('musik')!r} tidak ada atau baru dipakai di 6 Reels terakhir. Pilih: {', '.join(free)}")
     if bad: sys.exit("SPEC DITOLAK:\n- " + "\n- ".join(bad))
 
 
@@ -216,17 +227,17 @@ def main(spec, out):
     s = json.load(open(spec)); validate(s)
     work = out + ".frames"; shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
     hp = os.path.abspath(work + "/page.html"); open(hp, "w").write(page(s))
-    only = os.environ.get("ONLY")
-    jobs = list(enumerate([float(x) for x in only.split(",")] if only else [i / FPS for i in range(int(DUR * FPS))]))
+    only = os.environ.get("ONLY"); dur = round(MG.BEATS * 60 / MG.bpm_of(s["musik"]) * FPS) / FPS
+    jobs = list(enumerate([float(x) for x in only.split(",")] if only else [i / FPS for i in range(round(dur * FPS))]))
     n = 1 if only else max(1, min(4, (os.cpu_count() or 2) - 1))
     cov = (os.path.splitext(out)[0] + ".jpg", two(s.get("cover") or s["hook"]))
     with ProcessPoolExecutor(n) as ex:
         list(ex.map(shoot, [("file://" + hp, work, jobs[i::n], cov if i == 0 else None) for i in range(n)]))
     if only: return
     k = TIM[s["format"]]; wav = work + "/m.wav"
-    subprocess.run([sys.executable, "-I", os.path.join(HERE, "musik_trust.py"), wav, str(DUR), str(BPM), str(s.get("seed", 3)), str(k["drop"]), ",".join(map(str, k["cuts"]))], check=True)
+    MG.make(s["musik"], wav, s.get("seed", 3), k["drop"], k["cuts"])
     mix(wav, s)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{work}/f%04d.jpg", "-i", wav, "-af", f"afade=t=out:st={DUR-.25}:d=0.25",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{work}/f%04d.jpg", "-i", wav, "-af", f"afade=t=out:st={dur-.25}:d=0.25",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
     shutil.rmtree(work)
 

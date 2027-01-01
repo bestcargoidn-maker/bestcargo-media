@@ -7,7 +7,9 @@ Repo publik: jangan commit token, harga, atau data pelanggan.
 - JANGAN tampilkan harga pasti. Wajib 2 nomor di video dan caption:
   📦 Kirim barang / Logistik 0813-8138-9388 (wa.me/6281381389388)
   💱 Tukar uang / Money changer 0851-8818-8122 (wa.me/6285188188122)
-- Musik: hanya musik yang dibuat sendiri (`reels/music.py`), bukan lagu berhak cipta.
+- Musik: hanya musik yang dibuat sendiri, bukan lagu berhak cipta.
+- **MUSIK WAJIB GANTI TIAP REELS** (ELTON, 2 Jan 2027: "musiknya harap diubah ubah disetiap reels, agar menarik"), termasuk Reels hari besar. Genre, tempo (beda minimal 8 bpm), dan instrumen utama harus beda dari 6 Reels terakhir; tidak cukup ganti `seed` atau nada dasar. Buat skrip musik baru `reels/music_<genre>.py` kalau genrenya belum ada (ide: bossa nova, ska, swing jazz, keroncong modern, surf rock, disco, lo-fi hip hop, marching band, gamelan pop). Jangan memutar ulang musik Reels lama, dan jangan memakai `trustcargo/reels/` atau genre yang dipakai Trust Cargo 7 hari terakhir. Tulis di kolom topik log: `gaya | topik (musik <genre> <bpm>)`.
+  Sudah dipakai: 18 Des `music.py`, 22 Des lembut, 25 Des lonceng, 29 Des kuis (marimba), 1 Jan kalender (ukulele 120 bpm).
 - Kalau hari ini hari besar (`data/hari_besar.csv`), Reels berisi ucapan hari besar saja, tanpa jualan.
 - Jangan ulangi topik Reels dalam 4 minggu terakhir (`reels_log.csv`). Topik Reels juga harus memutar semua lini usaha: import, export, penukaran uang, Alipay, edukasi barang import, ekspedisi terpercaya. Ide: rute negara, tips packing, berat volume, udara vs laut, cara order, barang lartas, jalur laut China per kategori, FAQ.
 - Kalau ada video mentah asli di `footage/`, utamakan dipakai (potong, teks, logo, nomor).
@@ -37,7 +39,7 @@ Setiap Reels HARUS beda template/gaya dan elemen visual dari Reels sebelumnya, s
 ## Langkah
 1. Setup sekali per sesi: `pip install playwright numpy` (pakai Chrome sistem, tidak perlu download browser).
 2. Tanggal = `TZ=Asia/Jakarta date +%F`. Kalau sudah ada di `automation/reels_log.csv`, berhenti.
-3. Dari folder `automation/reels/`: pilih gaya sesuai aturan rotasi di atas, buat/pakai skrip scene gaya itu (render lewat `engine.py`), buat musik dengan `music.py`, render ke `../../reels_out/<tanggal>.mp4`. Cek beberapa frame (pratinjau still) sebelum render penuh.
+3. Dari folder `automation/reels/`: pilih gaya sesuai aturan rotasi di atas, buat/pakai skrip scene gaya itu (render lewat `engine.py`), buat musik genre baru (lihat aturan musik), render ke `../../reels_out/<tanggal>.mp4`. Cek beberapa frame (pratinjau still) sebelum render penuh.
 4. Caption IG (/tmp/ig.txt) + Threads (/tmp/th.txt), contoh di `reels/contoh-caption.md`. Threads: tanpa hashtag, baris pertama `TOPIK: <IMPORT|EXPORT|Barang Import|Ekpedisi Terpercaya|Penukaran Uang|Alipay>` sesuai isi (lihat DAILY.md langkah 4).
 5. Commit & push mp4 ke `reels_out/`, URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/reels_out/<tanggal>.mp4`.
 6. `python3 -I automation/post.py --reel <URL> /tmp/ig.txt /tmp/th.txt`.
