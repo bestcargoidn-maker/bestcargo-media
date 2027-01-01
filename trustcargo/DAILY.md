@@ -73,7 +73,10 @@ Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** be
 Aturan dari ELTON (22 Des 2026):
 - Posting/Reels ucapan hari besar TIDAK BOLEH diiklankan.
 - Iklan hanya untuk Reels, dan setiap Reels diiklankan MAKSIMAL 5 hari, lalu dihentikan.
-- Budget Trust Cargo: Rp80.000 per hari. Kampanye sendiri ("Trust Cargo Auto Boost") di akun iklan yang sama dengan Best Cargo. JANGAN ubah kampanye Best Cargo, jangan naikkan budget tanpa persetujuan ELTON.
+- Budget Trust Cargo: Rp80.000 per hari. Kampanye sendiri ("Trust Cargo Chat WA") di akun iklan yang sama dengan Best Cargo. JANGAN ubah kampanye Best Cargo, jangan naikkan budget tanpa persetujuan ELTON.
+- Tujuan iklan = klik ke WhatsApp (sejak 1 Jan 2027, ELTON: "iklannya boncos semua, gak ada yang chat"). Tombol iklan membuka wa.me dengan pesan yang sudah terisi, diawali "Halo Trust Cargo, saya lihat Reels-nya". Kampanye lama "Trust Cargo Auto Boost" (mengejar suka) HARUS tetap dijeda, supaya budget tidak dobel.
+- Ukuran berhasil: biaya per klik WA (`python3 -I trustcargo/boost.py --report`), bukan jumlah suka. Klik belum tentu jadi chat; jumlah chat hanya terlihat di WhatsApp.
+- Kalau WhatsApp 0851-1391-8588 sudah ditautkan ke Halaman Facebook Trust Cargo, iklan bisa dinaikkan ke tujuan percakapan WhatsApp (destination WHATSAPP, optimasi CONVERSATIONS). Laporkan ke ELTON kalau sudah bisa.
 - Reels tukar uang, Alipay, WeChat Pay tidak diiklankan (mengikuti Best Cargo, yang tidak mengiklankan money changer).
 - Jalankan dari root repo: `python3 -I trustcargo/boost.py --check`, `--dry-run`, lalu tanpa opsi. Log: `trustcargo/boost_log.csv` (commit & push setelah berubah).
 - Env: META_ADS_TOKEN, META_AD_ACCOUNT_ID, TRUST_IG_ACCESS_TOKEN. Page Facebook Trust Cargo (1566009683270320) sudah ada di skrip.

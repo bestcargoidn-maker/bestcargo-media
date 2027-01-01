@@ -1,0 +1,4 @@
+{"format":"chat","tag":"CARA TANYA ONGKIR","hook":"Stop chat admin|kayak gini!","bad_msg":"Ongkir berapa kak?",
+ "bad_title":"Jadinya|tanya-jawab terus 😮‍💨","bad":[["me","Ongkir berapa kak?","10.02"],["ad","Barangnya apa kak?","10.03"],["me","Sepatu","10.31"],["ad","Berapa kilo? Ukuran dusnya?","10.32"],["me","Bentar, aku tanya supplier 😅","11.47"]],
+ "good_title":"Coba gini,|sekali kirim beres","good":["📦 Barang: sepatu","🔢 Jumlah: 2 dus","⚖️ Berat: 18 kg","📐 Ukuran: 60×40×40","📍 Dari China ke kotaku"],"good_time":"10.00","reply":"Lengkap! Aku hitungin ya kak 🙌",
+ "end":"Kirim datamu,|kami bantu hitung","save":"📌 Simpan biar nggak lupa","cover":"Stop tanya ongkir|kayak gini!","seed":5}

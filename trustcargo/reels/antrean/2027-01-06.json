@@ -1,0 +1,5 @@
+{"format":"salah","tag":"IMPORT PEMULA","hook":"3 kesalahan bikin|paket nyangkut!","icon":"📦",
+ "items":[{"icon":"📝","salah":"Isi paket ditulis “barang” doang","benar":"Tulis nama & jumlah yang jelas"},
+  {"icon":"🔋","salah":"Ada baterai, tapi diam aja","benar":"Kabari admin dari awal"},
+  {"icon":"🫙","salah":"Barang pecah belah di dus tipis","benar":"Minta packing tambahan"}],
+ "end":"Ragu barangmu|bisa dikirim?","save":"📤 Kirim ke teman yang mau import","cover":"3 kesalahan import|bikin paket nyangkut","seed":7}
