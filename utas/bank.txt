@@ -1,0 +1,145 @@
+# Bank sudut utas Threads. Baris "## <brand> | <tema>" membuka tema; isi: "format,format | sudut | (opsional) mulai..akhir".
+# Sudut bertanggal = musiman, didahulukan selama masih dalam rentangnya. Tambah sudut baru kapan saja; mengubah teks = dianggap sudut baru.
+
+## trust | Logistik
+kesalahan,checklist | Barang dagangan buat Lebaran: pabrik China libur panjang Imlek (6 Feb 2027), jadi urutan amannya gimana | 2027-01-02..2027-01-22
+mitos,hitung | Kardus besar isi bantal vs kardus kecil isi buku: kenapa yang ringan bisa dihitung lebih berat
+banding | Satu kardus besar atau tiga kardus kecil: mana yang lebih aman dan kapan
+dialog | Chat pertama ke jasa cargo yang bikin dijawab cepat vs yang bikin bolak-balik
+kamus | Istilah cargo yang sering bikin pemula bengong: CBM, marking, volume, konsolidasi
+mitos | "Barang kecil pasti lolos": kenapa ukuran bukan penentu boleh tidaknya barang dikirim
+kesalahan | Foto barang yang dikirim ke admin: kenapa foto kemasan dan label lebih berguna dari foto produk
+langkah | Perjalanan satu paket dari gudang China sampai pintu rumah, tahap demi tahap
+kuis | Tebak: dari 4 barang rumahan ini, mana yang wajib ditanyakan dulu sebelum dikirim
+checklist | Yang difoto dan divideo sebelum kardus dilakban
+opini | Yang paling mahal dari import pertama biasanya bukan ongkir, tapi salah beli barang
+banding | Kirim cepat vs kirim hemat: 3 pertanyaan yang langsung bikin jelas
+kesalahan | Kardus bekas: kapan masih boleh dipakai, kapan bikin barang penyok
+
+## trust | RMB
+kamus | RMB, CNY, Yuan, Kuai: ternyata semuanya uang yang sama, bedanya di mana
+kuis | Tebak: penjual di China bilang "shi kuai", kamu harus bayar berapa
+banding | Di China sekarang lebih kepakai uang tunai Yuan atau saldo di HP
+checklist | Bawa Yuan tunai: pecahan apa yang enak dibawa dan kenapa jangan pecahan besar semua
+mitos | "Tukar uang paling enak pas sampai bandara": kenapa banyak yang menyesal
+kesalahan | Cuma lihat kurs paling murah, lupa tanya total akhir yang diterima
+dialog | Cara nanya kurs RMB ke admin supaya jawabannya langsung jelas
+langkah | Terima uang tunai asing: urutan ngecek jumlah dan kondisi sebelum pergi
+opini | Sisa Yuan habis liburan: disimpan, dibelanjakan habis, atau ditukar balik
+kamus | Angka 1 sampai 10 versi jari tangan di pasar China, biar nggak salah harga
+
+## trust | Alipay
+banding | QRIS sudah bisa dipakai scan di China sejak 30 April 2026: bedanya dengan punya saldo Alipay sendiri
+peringatan | Top up Alipay murah banget: ciri penipuan yang polanya itu-itu saja
+langkah | Supplier kirim QR Alipay: apa saja yang dicocokkan sebelum bayar
+kesalahan | Baru daftar Alipay pas sudah di kasir: yang sebaiknya beres dari rumah
+kamus | Tombol aplikasi Alipay yang paling sering dipakai: Scan, Pay, Transport, artinya apa
+dialog | Supplier bilang "Alipay only": balasan yang aman sebelum kirim uang
+mitos | "Punya Alipay berarti bisa bayar semua supplier": apa yang sering mentok
+checklist | Bukti bayar Alipay yang wajib disimpan kalau belanja buat jualan
+kuis | Dua QR di meja kasir: yang kamu scan atau yang discan kasir, bedanya apa
+
+## trust | WeChat Pay
+banding | Alipay vs WeChat Pay buat turis Indonesia: mana yang disiapkan duluan
+kesalahan | WeChat baru dibuat semalam sebelum terbang: kenapa bikin panik
+dialog | Seller kirim QR WeChat dan bilang "fast fast": apa yang dicek dulu
+mitos | "WeChat itu cuma buat chat": yang bisa dilakukan di dalamnya selama di China
+kamus | QR pembayaran dan QR teman di WeChat itu beda, begini cara bedainnya
+peringatan | Akun WeChat supplier tiba-tiba ganti: tanda harus berhenti dulu
+checklist | Yang disiapkan di HP sebelum berangkat ke China selain saldo
+opini | HP lowbat di China itu lebih gawat dari dompet ketinggalan
+
+## trust | Jastip
+kesalahan | Titip skincare dan makanan: detail di kemasan yang sering lupa ditanyakan
+dialog | Format request jastip yang bikin barang nggak salah warna dan ukuran
+banding | Titip lewat jastip vs belanja langsung dari toko luar: kapan pilih yang mana
+opini | Barang jastip kosong di toko: lebih baik ditawari pengganti atau dibatalkan
+kuis | Ukuran sepatu 40 di satu merek belum tentu 40 di merek lain: cara paling gampang ngecek
+peringatan | Jastip minta transfer penuh tanpa rincian: pertanyaan yang harus dijawab dulu
+langkah | Buka jastip pertama kali: dari daftar pesanan sampai barang dibagi
+checklist | Buat jastiper: catatan yang bikin nggak rugi sendiri di akhir trip
+mitos | "Jastip pasti lebih murah": kapan iya, kapan enggak
+kamus | Bahasa jastip: PO, war, hand carry, split, keep, artinya apa
+
+## trust | Mata uang Asia
+kuis | Uang Vietnam nolnya banyak: trik cepat biar nggak salah kasih lembaran
+peringatan | Dua lembar Dong yang warnanya mirip tapi nilainya jauh beda
+banding | Bangkok: kapan tunai Baht tetap dibutuhkan walau banyak yang terima scan
+kamus | Uang Hong Kong diterbitkan beberapa bank, jadi gambarnya beda padahal nilainya sama
+mitos | "Hong Kong dan China uangnya sama": kenapa HKD dan RMB harus disiapkan terpisah
+checklist | Weekend ke Malaysia: pos belanja yang masih enak pakai Ringgit tunai
+kesalahan | Transit di dua negara tapi cuma siapkan satu mata uang
+langkah | Bagi uang liburan ke amplop: cara sederhana biar Baht atau Ringgit nggak habis di hari kedua
+opini | Tim tukar uang jauh hari atau tim mepet berangkat
+
+## trust | Belanja China
+banding | 1688, Taobao, Alibaba: kelihatannya sama, ternyata dibuat buat pembeli yang beda
+kesalahan | Harga di 1688 murah banget, ternyata itu harga minimal order atau varian paling kecil
+kamus | Kata Mandarin di toko online yang wajib dikenal: stok, grosir, gratis ongkir, sampel
+dialog | Pertanyaan pertama ke supplier China yang bikin kelihatan pembeli serius
+langkah | Cari barang pakai foto, bukan kata kunci: cara nemu pabrik dari satu gambar
+checklist | Cek toko supplier 5 menit sebelum order pertama
+mitos | "Foto sama berarti barang sama": kenapa puluhan toko pakai foto yang persis
+opini | Lebih baik 3 produk stok sedikit atau 1 produk stok banyak buat pemula
+peringatan | Supplier ngajak pindah bayar ke rekening pribadi: kenapa harus berhenti dulu
+kuis | Kode ukuran baju China: L mereka di badan kita jadi apa
+
+## trust | Keamanan
+peringatan | Admin palsu pakai logo dan foto yang sama: satu kebiasaan yang bikin aman
+dialog | Chat "transfer sekarang, kuota tinggal satu": cara balas tanpa kebawa panik
+checklist | Sebelum transfer ke siapa pun: cek 20 detik yang sering dilewati
+mitos | "Banyak followers berarti aman": yang lebih bisa dipercaya dari angka followers
+kesalahan | Kirim foto KTP atau kode OTP ke admin: mana yang tidak pernah boleh diberikan
+opini | Jasa yang jujur bilang "belum bisa" lebih layak dipercaya dari yang selalu bilang "bisa"
+langkah | Terlanjur transfer ke penipu: yang dilakukan di jam pertama
+kuis | Dua chat admin, satu asli satu palsu: tebak dari cara mereka minta uang
+
+## best | IMPORT kargo
+kesalahan,checklist | Imlek 6 Februari 2027 bikin gudang dan pabrik China libur: barang apa yang harus jalan dari sekarang | 2027-01-05..2027-01-24
+banding | China, Korea, Jepang, Bangkok: orang Indonesia biasanya belanja apa dari masing-masing
+langkah | Barang dari Bangkok sampai Medan: apa yang terjadi di tiap tahap
+kesalahan | Alamat gudang luar negeri kurang satu baris: kenapa paket bisa nyasar
+mitos | "Import itu harus satu kontainer": ukuran kirim terkecil yang orang sering nggak tahu
+dialog | Pertanyaan yang ditanya importir lama sebelum pilih jalur
+kuis | Tebak negara asal dari barang yang paling sering dititip
+
+## best | Penukaran uang
+banding | Singapura, Malaysia, Thailand: mana yang masih banyak butuh uang tunai
+kuis | USD lecek sering ditolak di luar negeri: lembaran mana yang masih aman
+kesalahan | Tukar uang sekaligus di hari terakhir: apa yang sering terlewat
+kamus | Kurs jual dan kurs beli: kamu sebenarnya kena yang mana
+langkah | Hitung butuh valas berapa buat liburan 4 hari tanpa bawa kebanyakan
+mitos | "Semua money changer sama saja": hal yang membedakan selain kurs
+checklist | Bawa valas ke luar negeri: cara simpan dan pisahkan yang aman
+
+## best | EXPORT
+mitos | "Kirim makanan Indonesia ke luar negeri nggak bisa": tergantung apanya
+checklist | Kirim paket ke anak atau saudara yang kuliah di luar negeri: yang disiapkan
+kesalahan | Tulis isi paket cuma "barang pribadi": kenapa bikin tertahan
+kamus | Packing list dan invoice: dua kertas yang kedengarannya ribet padahal isinya simpel
+opini | Produk UMKM Indonesia mana yang paling pantas dikenal dunia
+dialog | Pembeli luar negeri pertama kali chat: hal yang dijawab sebelum kirim
+
+## best | Alipay
+dialog | Deal sama supplier, tiba-tiba diminta bayar Alipay: 4 hal yang dipastikan dulu
+peringatan | Rate Alipay jauh di bawah pasaran: kenapa itu alarm, bukan rezeki
+langkah | Dari link barang China sampai supplier terima pembayaran: alurnya
+mitos | "Bayar supplier harus punya rekening China"
+banding | Bayar supplier sendiri atau dibantu: kapan pilih yang mana
+checklist | Data supplier yang dicatat sebelum bayar supaya gampang kalau ada masalah
+
+## best | Barang Import
+kuis | 5 barang harian yang kelihatan biasa tapi masuk kategori sensitif waktu dikirim
+kesalahan | Kode marking nggak ditulis di kardus: satu spidol yang menyelamatkan paket
+hitung | Berat volume pakai kardus di rumahmu: ukur, kali, bandingkan
+banding | Udara vs laut buat barang jualan: lihat dari cepat habisnya stok
+checklist | Barang elektronik dari China: yang dicek sebelum order banyak
+mitos | "Barang China pasti jelek": yang sebenarnya menentukan kualitasnya
+
+## best | Ekspedisi terpercaya
+opini | Ongkir paling murah atau admin paling cepat balas: pilih mana
+peringatan | Ciri jasa kirim bodong yang kelihatan dari chat pertama
+langkah | Dari chat "mau kirim" sampai barang diterima: yang kamu lakukan cuma segini
+dialog | "Kak, barangku kapan sampai?": info yang bikin jawabannya jelas
+checklist | Paket sampai dalam kondisi penyok: urutan yang dilakukan sebelum dibuka
+mitos | "Kalau telat pasti hilang": beda paket antre, tertahan, dan benar-benar bermasalah

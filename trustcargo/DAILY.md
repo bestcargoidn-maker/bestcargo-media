@@ -11,9 +11,9 @@ Repo ini publik: jangan commit token, harga, atau data pelanggan.
 ## Slot (WIB) = isi konten
 | Slot | Jam | Isi |
 |---|---|---|
-| pagi | 08.00 | Edukasi/tips: cara jastip, barang larangan, tips packing, berat volume, udara vs laut, tips tukar uang sebelum ke luar negeri, cara aman bayar supplier China |
+| pagi | 08.00 | Edukasi/tips, topiknya dari next_utas.py. Contoh: cara jastip, barang larangan, tips packing, berat volume, udara vs laut, tips tukar uang sebelum ke luar negeri, cara aman bayar supplier China |
 | siang | 12.00 | Promo layanan, pakai `LAYANAN=` dari next_layout.py (kata pertama kolom topik log = nama layanan itu). Urutan putar: Cargo import -> Jastip -> Tukar uang (Baht/Yuan/dll.) -> Alipay -> WeChat Pay -> Jasa ekspedisi |
-| malam | 19.00 | Kepercayaan/FAQ: kenapa Trust Cargo, cara order, berapa lama sampai, keamanan barang & uang, alur jastip, pertanyaan pelanggan |
+| malam | 19.00 | Kepercayaan/FAQ, topiknya dari next_utas.py. Contoh: kenapa Trust Cargo, cara order, berapa lama sampai, keamanan barang & uang, alur jastip, pertanyaan pelanggan |
 
 ## Desain: 24 layout x 29 objek, TIDAK BOLEH DOBEL (permintaan ELTON 25 Des 2026)
 ELTON: "jangan ada design yang ke double", "setiap hari template, dan elementnya selalu berbeda beda, namun warnanya tetap sama", "identitas warna tetap seperti kita", "jangan ada postingan yang sama antara best dan trust, di hari yang sama".
@@ -47,25 +47,26 @@ Kalau tanggal hari ini ada di `automation/data/hari_besar.csv`: slot **pagi** be
 - Jangan ulangi topik yang ada di `trustcargo/log.csv` dalam 14 hari terakhir.
 - WA 0851-1391-8588 sudah otomatis di footer gambar; wajib juga di caption IG dan Threads.
 
-## Threads: utas + topik viral
-- Baris PERTAMA `/tmp/th.txt` = `TOPIK: <satu dari daftar>` (ejaan persis, dikirim sebagai topic tag Threads):
-  `Cargo Import`, `Cargo`, `Jasa Ekspedisi`, `Jastip`, `Alipay`, `WeChat Pay`, `Baht`, `Money Changer`, `Tukar Uang`, `Ekspedisi Terpercaya`. Pilih yang paling cocok dengan topik (mis. tukar Baht -> `Baht`, import China -> `Cargo Import`).
-- Slot pagi dan malam WAJIB utas 3-5 bagian, dipisah baris `---`:
-  bagian 1 = hook yang bikin penasaran (+ gambar otomatis), bagian tengah = 1 poin per bagian bernomor (1/3, 2/3 ...), bagian terakhir = pertanyaan pemancing komentar + WA 0851-1391-8588.
-  Slot siang boleh 1 posting atau utas 2-3 bagian.
-- Gaya ngobrol, tanpa hashtag, tiap bagian maks 450 karakter. Selalu tutup dengan pertanyaan (mis. "Kalian pernah jastip apa aja? 👇", "Tim Alipay atau WeChat Pay?").
+## Threads: utas bervariasi + viral (permintaan ELTON 2 Jan 2027)
+ELTON: "utas lebih bervariasi ya: Logistic, Alipay, RMB, dll", "setiap hari wajib berbeda", "dan utas yang viral".
+Ikuti `utas/UTAS.md` (boleh dipakai walau di luar folder `trustcargo/`). Ringkasnya:
+- `python3 -I utas/next_utas.py trust <SLOT>` menentukan TEMA, SUDUT, dan FORMAT hari ini. Gambar, caption IG, dan utas slot ini semuanya membahas SUDUT itu. Jangan pilih topik sendiri.
+- Slot siang tetap promo `LAYANAN=` dari next_layout.py, sudutnya dari next_utas.py (1 posting atau utas 2-3 bagian). Pagi dan malam WAJIB utas 4-6 bagian.
+- Baris PERTAMA `/tmp/th.txt` = `TOPIK: <pilihan dari TOPIK_THREADS=>`. Bagian dipisah baris `---`.
+- Sebelum posting, naskah WAJIB lolos `--cek`; sesudah terbit WAJIB `--catat`.
+- Slot hari besar tetap tanpa utas (script mencetak `HARI_BESAR`).
 
 ## Langkah (jalankan dari root repo; SLOT = pagi|siang|malam dari perintah jadwal)
 1. `D=$(TZ=Asia/Jakarta date +%F)`. Kalau ada baris yang diawali `$D,<SLOT>,` di `trustcargo/log.csv`, berhenti (jangan dobel).
-2. `python3 -I trustcargo/next_layout.py <SLOT>` -> LAYOUT, WARNA, daftar OBJEK.
+2. `python3 -I trustcargo/next_layout.py <SLOT>` -> LAYOUT, WARNA, daftar OBJEK. Lalu `python3 -I utas/next_utas.py trust <SLOT>` -> TEMA, SUDUT, FORMAT (kecuali slot hari besar).
 3. Tulis spec `/tmp/spec.json`: `{"tag","title","highlight","points"(maks 3, pendek),"cta","obj",...}`. Title maks ~6 kata, highlight maks ~4 kata, tiap point maks ~6 kata.
 4. `python3 -I trustcargo/render.py <LAYOUT> /tmp/spec.json trustcargo/posts/$D-<SLOT>.png --warna <WARNA>`. LIHAT gambarnya; kalau teks terpotong/menumpuk/menabrak objek, pendekkan lalu render ulang.
 5. Caption IG `/tmp/ig.txt`: santai, 3-6 baris, tutup dengan "📲 Chat WA 0851-1391-8588 (wa.me/6285113918588)" + 8-12 hashtag relevan (selalu #trustcargo; contoh: #cargoimport #jasaekspedisi #jastip #alipay #wechatpay #tukarbaht #moneychanger #importchina #kirimbarang).
-   Threads `/tmp/th.txt` sesuai aturan Threads di atas.
+   Threads `/tmp/th.txt` sesuai `utas/UTAS.md`, lalu `python3 -I utas/next_utas.py trust <SLOT> --cek /tmp/th.txt` sampai tercetak OK.
 6. `git add trustcargo/posts/$D-<SLOT>.png && git commit -m "trustcargo $D <SLOT>" && git push origin main` (kalau ditolak: `git pull --rebase origin main`, lalu push lagi).
 7. URL: `https://raw.githubusercontent.com/bestcargoidn-maker/bestcargo-media/main/trustcargo/posts/$D-<SLOT>.png`. Cek `curl -sI` sampai 200.
 8. `python3 -I trustcargo/post.py <URL> /tmp/ig.txt /tmp/th.txt`.
-9. Tambah baris `trustcargo/log.csv`: `tanggal,slot,layout,topik,ig_id,threads_id,warna,obj` (threads_id = id bagian pertama), commit, push.
+9. Tambah baris `trustcargo/log.csv`: `tanggal,slot,layout,topik,ig_id,threads_id,warna,obj` (threads_id = id bagian pertama). Jalankan `python3 -I utas/next_utas.py trust <SLOT> --catat /tmp/th.txt <threads_id>`, lalu commit (log.csv, utas_log.csv, dan utas/bank.txt kalau ditambah) dan push.
    **Facebook (diminta ELTON 22 Des 2026: setiap postingan IG otomatis ikut ke Halaman Facebook):** setelah log di atas di-push, jalankan `python3 -I facebook/sync.py trustcargo`. Skrip menyalin postingan IG baru ke Halaman Trust Cargo, termasuk yang diposting manual. Kalau `facebook/log_trustcargo.csv` berubah, commit dan push. "DILEWATI" berarti token belum dipasang: tidak apa-apa, sebutkan saja di ringkasan. Kalau Facebook gagal, JANGAN ulangi posting IG/Threads; coba skrip ini 1 kali lagi, lalu laporkan pesan error-nya. Skrip dan log ini boleh dipakai walau di luar folder `trustcargo/`.
 10. Error token (kode 190/expired): laporkan bahwa token Trust Cargo perlu dibuat ulang di Meta for Developers. Maksimal 2 kali coba untuk error lain.
 
