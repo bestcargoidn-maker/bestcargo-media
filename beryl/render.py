@@ -45,17 +45,14 @@ h1{font:400 104px/1.04 Marcellus;letter-spacing:-1px;text-wrap:balance}
 .ft img{height:62px}.ft .wa{display:flex;align-items:center;gap:14px;font-weight:700;font-size:35px;white-space:nowrap}.ft svg{width:44px;color:#25a862}
 .tt .ft{margin-bottom:300px}.tt.c{padding-top:110px}
 .f{position:relative;overflow:hidden;flex:none}.f>img{width:100%;height:100%;object-fit:cover;display:block}
-.kr{position:absolute;right:16px;bottom:12px;font-size:17px;font-weight:500;color:#fff;background:#0007;padding:4px 10px;border-radius:6px;white-space:nowrap}
 .isi{padding:0 70px;display:flex;flex-direction:column;gap:26px;flex:1;min-height:0;justify-content:center}
 .aj{display:inline-block;align-self:flex-start;background:var(--ac);color:var(--acfg);font-weight:700;font-size:34px;padding:18px 32px;border-radius:12px}
 ol,ul{list-style:none;display:flex;flex-direction:column}li b{font-weight:700}li span{display:block;color:var(--sub);font-weight:500}
 """
 
 
-def foto(i, style="", kredit=True):
-    r = FOTO[i]
-    k = f'<div class="kr">Foto: {e(r["fotografer"][:28])}, CC BY 2.0</div>' if kredit else ""
-    return f'<div class="f" style="{style}"><img src="{data("foto/" + i + ".jpg", "image/jpeg")}">{k}</div>'
+def foto(i, style=""):
+    return f'<div class="f" style="{style}"><img src="{data("foto/" + i + ".jpg", "image/jpeg")}"></div>'
 
 
 def pecah(x):
@@ -80,18 +77,17 @@ def badan(s, tt):
     L, F, I = s["layout"], s.get("foto", []), s.get("isi", [])
     t = lambda a, b: b if tt else a
     if L == "poster":
-        return (f'<div style="position:absolute;inset:0 0 auto 0;height:{t(800, 1040)}px">{foto(F[0], "height:100%", False)}'
+        return (f'<div style="position:absolute;inset:0 0 auto 0;height:{t(800, 1040)}px">{foto(F[0], "height:100%")}'
                 f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,var(--bg) 99%)"></div></div>'
-                f'<div class="kr" style="top:{t(24, 130)}px;bottom:auto">Foto: {e(FOTO[F[0]]["fotografer"][:28])}, CC BY 2.0</div>'
                 f'<div class="isi" style="justify-content:flex-end;padding-bottom:20px;position:relative">{kepala(s, 100)}{sub(s)}{ajakan(s)}</div>')
     if L == "jendela":
         return (f'<div style="padding:{t(64, 20)}px 70px 0">{foto(F[0], f"height:{t(640, 760)}px;border-radius:470px 470px 20px 20px")}</div>'
                 f'<div class="isi" style="text-align:center;align-items:center">{kepala(s)}{sub(s)}{ajakan(s).replace("class=", "style=align-self:center class=")}</div>')
     if L == "permata":
         return (f'<div style="height:{t(700, 820)}px;position:relative;flex:none"><div style="position:absolute;left:60px;right:-120px;top:{t(-60, 0)}px;height:{t(740, 800)}px;'
-                f'clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)">{foto(F[0], "height:100%", False)}</div>'
+                f'clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)">{foto(F[0], "height:100%")}</div>'
                 f'<div style="position:absolute;left:0;top:{t(430, 520)}px;width:250px;height:280px;background:var(--ac);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.92"></div>'
-                f'<div class="kr" style="bottom:0">Foto: {e(FOTO[F[0]]["fotografer"][:28])}, CC BY 2.0</div></div>'
+                f'</div>'
                 f'<div class="isi">{kepala(s)}{sub(s)}{ajakan(s)}</div>')
     if L == "mozaik":
         H = t(700, 860)
@@ -115,9 +111,8 @@ def badan(s, tt):
                 f'<div style="position:relative;border-top:5px dashed #0a3f3c44;margin:0 50px"><i style="position:absolute;left:-78px;top:-30px;width:56px;height:56px;border-radius:50%;background:var(--bg)"></i><i style="position:absolute;right:-78px;top:-30px;width:56px;height:56px;border-radius:50%;background:var(--bg)"></i></div>'
                 f'<div style="padding:34px 50px 44px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">{k}</div></div>{ajakan(s)}</div>')
     if L == "rute":
-        li = "".join(f'<li style="display:flex;gap:36px;align-items:center;font-size:38px;line-height:1.28">{foto(f, f"width:{t(215, 270)}px;height:{t(215, 270)}px;border-radius:50%;border:8px solid var(--ac)", False)}<div>{pecah(x)}</div></li>' for f, x in zip(F, I))
-        kr = ", ".join(dict.fromkeys(FOTO[f]["fotografer"][:22] for f in F))
-        return (f'<div class="isi" style="gap:40px;padding-top:50px">{kepala(s, 88)}<ol style="gap:{t(28, 44)}px;position:relative">{li}</ol><div style="font-size:18px;color:var(--sub)">Foto: {e(kr)}, CC BY 2.0</div></div>')
+        li = "".join(f'<li style="display:flex;gap:36px;align-items:center;font-size:38px;line-height:1.28">{foto(f, f"width:{t(215, 270)}px;height:{t(215, 270)}px;border-radius:50%;border:8px solid var(--ac)")}<div>{pecah(x)}</div></li>' for f, x in zip(F, I))
+        return (f'<div class="isi" style="gap:40px;padding-top:50px">{kepala(s, 88)}<ol style="gap:{t(28, 44)}px;position:relative">{li}</ol></div>')
     if L == "pilih":
         b = lambda f, h, x: f'<div style="position:relative;flex:1;min-height:0">{foto(f, "height:100%")}<div style="position:absolute;left:36px;bottom:36px;background:#fff;color:{TUA};border-radius:14px;padding:12px 28px 14px;font-size:42px;font-weight:700"><span style="color:{KARANG};font-weight:800">{h}</span>&nbsp; {e(x)}</div></div>'
         return (f'<div style="padding:{t(50, 20)}px 70px 40px;display:flex;flex-direction:column;gap:14px;flex:none">{kepala(s, 84)}</div>'

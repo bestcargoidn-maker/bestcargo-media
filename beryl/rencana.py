@@ -11,9 +11,9 @@ import reel, render  # noqa: E402
 SLOT = {  # slot: (jam WIB, tema, layout yang cocok)
     "pagi": ("07:10", "Inspirasi destinasi: satu tempat, kenapa layak didatangi", ["poster", "jendela", "permata", "mozaik", "tiket"]),
     "tips": ("10:10", "Tips praktis: packing, bandara, dokumen, uang, internet, keamanan", ["nomor", "koper", "daftar", "salahbenar"]),
-    "siang": ("12:40", "Pengetahuan: ide rute, musim terbaik, budaya dan etika, makanan", ["rute", "daftar", "mozaik", "nomor", "permata"]),
+    "siang": ("12:10", "Pengetahuan: ide rute, musim terbaik, budaya dan etika, makanan", ["rute", "daftar", "mozaik", "nomor", "permata"]),
     "sore": ("16:10", "Interaksi: pilih A atau B, tebak tempat, cerita pengikut", ["pilih", "kuis"]),
-    "malam": ("19:40", "Video Reels/TikTok: 4 tempat atau 4 tips, 13-19 detik", ["reel"]),
+    "malam": ("19:10", "Video Reels/TikTok: 4 tempat atau 4 tips, 13-19 detik", ["reel"]),
 }
 UTAMA = ["Jepang", "Korea Selatan", "China"]  # disebut ELTON; muncul lebih sering
 LAIN = ["Turki", "Thailand", "Singapura", "Swiss", "Vietnam", "Indonesia", "Hong Kong", "Yunani", "Taiwan", "Maladewa", "Malaysia", "Dubai"]

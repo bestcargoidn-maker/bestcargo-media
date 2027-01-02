@@ -21,7 +21,6 @@ CSS = R.FONT + f"""*{{margin:0;padding:0;box-sizing:border-box}}body{{width:1080
 .p img{{width:100%;height:100%;object-fit:cover}}.p:after{{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0a3f3c66 0,transparent 20%,transparent 72%,{R.TUA} 99.5%)}}
 .t{{position:absolute;left:80px;right:130px;top:1090px}}.l{{font-weight:700;font-size:40px;color:{R.KUNING};margin-bottom:16px}}
 h1{{font:400 112px/1.03 Marcellus;letter-spacing:-1px;text-wrap:balance}}.d{{font-size:47px;line-height:1.32;color:{R.MINT};font-weight:500;margin-top:22px}}
-.k{{position:absolute;left:80px;top:215px;font-size:20px;background:#0007;padding:5px 12px;border-radius:6px}}
 .n{{position:absolute;left:80px;top:890px;width:150px;height:170px;background:{R.KUNING};color:{R.TUA};clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font:400 92px/1 Marcellus}}
 #E{{text-align:center}}#E img{{position:absolute;left:50%;top:330px;width:330px;margin-left:-165px}}#E h1{{position:absolute;left:90px;right:90px;top:760px;font-size:104px}}
 #E .w{{position:absolute;left:130px;right:130px;top:1120px;height:150px;border-radius:24px;background:{R.KUNING};color:{R.TUA};display:flex;align-items:center;justify-content:center;gap:24px;font-size:68px;font-weight:800}}#E .w svg{{width:80px;color:#128c4a}}
@@ -65,7 +64,7 @@ def periksa(s):
 
 
 def halaman(s):
-    pic = lambda i: f'<div class="p"><img src="{R.data("foto/" + i + ".jpg", "image/jpeg")}"></div><div class="k">Foto: {e(R.FOTO[i]["fotografer"][:28])}, CC BY 2.0</div>'
+    pic = lambda i: f'<div class="p"><img src="{R.data("foto/" + i + ".jpg", "image/jpeg")}"></div>'
     h = f'<div class="s" id="S0">{pic(s["foto"])}<div class="t"><div class="l">{e(s["label"])}</div><h1>{e(s["hook"])}</h1></div></div>'
     for n, a in enumerate(s["adegan"], 1):
         h += f'<div class="s" id="S{n}">{pic(a["foto"])}<div class="n">{n}</div><div class="t"><h1>{e(a["judul"])}</h1><div class="d">{e(a["teks"])}</div></div></div>'
